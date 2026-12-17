@@ -13,7 +13,7 @@ const teamPortraits = siteConfig.team.map((m) => ({
 <footer class="site-footer">
   <!-- Full-Width Split-Typography & Monochrome Strip Centerpiece -->
   <div class="footer-hero-banner">
-    <span class="banner-eyebrow">TEQNIQKS COLLECTIVE · VOL. {String(currentYear).slice(-2)}</span>
+    <span class="banner-eyebrow">TEQNIQKS DWELLING · VOL. {String(currentYear).slice(-2)}</span>
 
     <div class="split-lockup">
       <div class="split-word-top" aria-hidden="true">
@@ -44,7 +44,7 @@ const teamPortraits = siteConfig.team.map((m) => ({
       <div class="footer-col-brand">
         <span class="footer-title">Teqniqks</span>
         <p class="footer-statement">
-          Independent software and design atelier based in Sri Lanka, engineering high-speed
+          Independent software and design dwelling based in Sri Lanka, engineering high-speed
           platforms and open tools for the global web.
         </p>
         <div class="footer-contact-row">
@@ -108,11 +108,13 @@ const teamPortraits = siteConfig.team.map((m) => ({
               GitHub
             </a>
           </li>
-          <li>
-            <a href={linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </li>
+          {linkedin && (
+            <li>
+              <a href={linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </li>
+          )}
           <li>
             <a href={withBase('/privacy')}>Privacy &amp; Zero-Cookie Policy</a>
           </li>

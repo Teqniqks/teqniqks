@@ -18,9 +18,9 @@ Thank you for your interest in contributing to Teqniqks! We welcome open-source 
 Explore our curated open-source repositories and good first issues on `/contributors` (`src/components/OpenForgeShowcase.astro`) and GitHub:
 
 - **git-tulkun:** Procedural pixel-art Tulkun whale generated from GitHub contributions.
-- **pregnantbattery:** Real-time browser hardware battery diagnostic utility.
+- **pregnantbattery:** Local browser dashboard for Android bug-report battery & thermal autopsies.
 - **ByteSift:** Lightweight, offline file organizer using magic-byte inspection.
-- **Dynamic README Creature:** Interactive SVG creature for GitHub READMEs.
+- **DirtyReadme:** Browser-only GitHub Profile README studio with drag-and-drop and templates.
 
 ---
 

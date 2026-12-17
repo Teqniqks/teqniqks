@@ -81,9 +81,15 @@ const workshops: WorkshopCol[] = [
   <div class="swiss-columns">
     {workshops.map((w) => (
       <a href={w.href} class="swiss-col">
-        <!-- High-res AVIF photo revealed instantaneously on hover/focus -->
         <div class="col-backdrop" aria-hidden="true">
-          <img src={w.image} alt="" class="col-bg-img" loading="lazy" decoding="async" />
+          <img
+            src={w.image}
+            alt=""
+            class="col-bg-img"
+            loading="lazy"
+            decoding="async"
+            fetchpriority="low"
+          />
           <div class="col-bg-scrim"></div>
         </div>
 
@@ -125,6 +131,61 @@ const workshops: WorkshopCol[] = [
     ))}
   </div>
 </div>
+
+<script>
+  const workshopCards = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.swiss-columns .swiss-col'),
+  );
+
+  if (workshopCards.length > 0) {
+    const mobileQuery = window.matchMedia('(hover: none), (max-width: 1024px)');
+    let rafId = 0;
+
+    const clearActiveCards = () => {
+      workshopCards.forEach((card) => card.classList.remove('is-scroll-active'));
+    };
+
+    const updateActiveWorkshopCard = () => {
+      rafId = 0;
+      if (!mobileQuery.matches) {
+        clearActiveCards();
+        return;
+      }
+
+      const viewportHeight = window.innerHeight;
+      const viewportCenter = viewportHeight * 0.48;
+      let bestCard: HTMLAnchorElement | null = null;
+      let bestDistance = Infinity;
+
+      for (const card of workshopCards) {
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom <= 80 || rect.top >= viewportHeight - 60) continue;
+        const cardCenter = rect.top + rect.height / 2;
+        const dist = Math.abs(cardCenter - viewportCenter);
+        if (dist < bestDistance) {
+          bestDistance = dist;
+          bestCard = card;
+        }
+      }
+
+      for (const card of workshopCards) {
+        card.classList.toggle('is-scroll-active', card === bestCard);
+      }
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateActiveWorkshopCard);
+    };
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    if (typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', scheduleUpdate);
+    }
+    updateActiveWorkshopCard();
+  }
+</script>
 
 <style>
   .swiss-workshops {
@@ -195,7 +256,7 @@ const workshops: WorkshopCol[] = [
 
   .topbar-chip {
     padding: 5px 12px;
-    border: 1px solid rgba(9, 16, 11, 0.35);
+    border: 1px solid color-mix(in srgb, var(--bg-canvas) 35%, transparent);
     border-radius: 5px;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
@@ -246,6 +307,7 @@ const workshops: WorkshopCol[] = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     filter: grayscale(100%) contrast(1.18) brightness(0.55);
     transform: scale(1.04);
     transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -257,24 +319,27 @@ const workshops: WorkshopCol[] = [
     inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba(9, 16, 11, 0.35) 0%,
-      rgba(9, 16, 11, 0.25) 45%,
-      rgba(9, 16, 11, 0.85) 100%
+      color-mix(in srgb, var(--bg-canvas) 35%, transparent) 0%,
+      color-mix(in srgb, var(--bg-canvas) 25%, transparent) 45%,
+      color-mix(in srgb, var(--bg-canvas) 85%, transparent) 100%
     );
   }
 
   .swiss-col:hover,
-  .swiss-col:focus-visible {
+  .swiss-col:focus-visible,
+  .swiss-col.is-scroll-active {
     background-color: var(--bg-elevated);
   }
 
   .swiss-col:hover .col-backdrop,
-  .swiss-col:focus-visible .col-backdrop {
+  .swiss-col:focus-visible .col-backdrop,
+  .swiss-col.is-scroll-active .col-backdrop {
     opacity: 1;
   }
 
   .swiss-col:hover .col-bg-img,
-  .swiss-col:focus-visible .col-bg-img {
+  .swiss-col:focus-visible .col-bg-img,
+  .swiss-col.is-scroll-active .col-bg-img {
     transform: scale(1);
   }
 
@@ -312,7 +377,9 @@ const workshops: WorkshopCol[] = [
       transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .swiss-col:hover .col-headline {
+  .swiss-col:hover .col-headline,
+  .swiss-col:focus-visible .col-headline,
+  .swiss-col.is-scroll-active .col-headline {
     color: var(--text-accent);
     transform: translateY(-4px);
   }
@@ -337,7 +404,9 @@ const workshops: WorkshopCol[] = [
     color: var(--text-primary);
   }
 
-  .swiss-col:hover .col-pill {
+  .swiss-col:hover .col-pill,
+  .swiss-col:focus-visible .col-pill,
+  .swiss-col.is-scroll-active .col-pill {
     border-color: var(--text-accent);
     color: var(--text-accent);
   }
@@ -380,9 +449,33 @@ const workshops: WorkshopCol[] = [
       transform 150ms ease;
   }
 
-  .swiss-col:hover .col-arrow-circle {
+  .swiss-col:hover .col-arrow-circle,
+  .swiss-col:focus-visible .col-arrow-circle,
+  .swiss-col.is-scroll-active .col-arrow-circle {
     background-color: var(--text-accent);
     transform: translateX(2px);
+  }
+
+  @media (hover: none), (max-width: 1024px) {
+    .col-bg-img {
+      filter: grayscale(85%) contrast(1.12) brightness(0.68);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .col-bg-img,
+    .col-headline {
+      transition: none;
+    }
+
+    .swiss-col:hover .col-bg-img,
+    .swiss-col:focus-visible .col-bg-img,
+    .swiss-col.is-scroll-active .col-bg-img,
+    .swiss-col:hover .col-headline,
+    .swiss-col:focus-visible .col-headline,
+    .swiss-col.is-scroll-active .col-headline {
+      transform: none;
+    }
   }
 
   @media (max-width: 1024px) {

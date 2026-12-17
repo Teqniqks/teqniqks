@@ -1,6 +1,6 @@
 ---
 title: 'git-tulkun'
-tagline: 'Procedural pixel-art Tulkun whale generated from your GitHub contributions and language colors as a looping GIF.'
+tagline: 'Procedural pixel-art Tulkun whale generated from your GitHub contributions and language colors as a looping GIF for your profile README.'
 category: 'opensource'
 liveUrl: 'https://pramudithan.github.io/git-tulkun/'
 repoUrl: 'https://github.com/PramudithaN/git-tulkun'
@@ -9,9 +9,9 @@ owner: 'Pramuditha Nadun'
 ownerHandle: 'PramudithaN'
 languages: ['Rust', 'Python']
 stars: 27
-forks: 2
+forks: 3
 techStack: ['Rust', 'Python', 'GitHub Actions', 'Procedural Pixel Art']
-featuredOrder: 4
+featuredOrder: 3
 ---
 
 ## Structural Overview

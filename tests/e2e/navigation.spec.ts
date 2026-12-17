@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { HomePage } from './pages/HomePage';
 
 const ROUTES: Array<{ path: string; expectedTitle: string }> = [
-  { path: '/', expectedTitle: 'Software & Design Atelier / Teqniqks' },
+  { path: '/', expectedTitle: 'Software & Design Dwelling / Teqniqks' },
   { path: '/work', expectedTitle: 'Work & Production Systems / Teqniqks' },
   { path: '/work/contexaforge', expectedTitle: 'ContexaForge / Teqniqks' },
   { path: '/process', expectedTitle: 'Web Laboratory / Teqniqks' },

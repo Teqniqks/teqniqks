@@ -48,7 +48,7 @@ The homepage (`src/pages/index.astro`) is structured as a single cohesive narrat
 4. **Selected Software & Tooling (`ProjectsFolderStack.astro`, `#work`)**: Production case studies and open-source repositories.
 5. **The Process (`CreativeProcess.astro`, `#process`)**: Interactive non-linear engineering and design loop.
 6. **Mindset & Clarity (`ThoughtsNoise.astro`, `EditorialCanvasCallout.astro`)**: Filtering signal from noise and shipping with clarity.
-7. **The Collective (`TeamSection.astro`, `TeamCalendar.astro`, `TeamPreferences.astro`, `AfkSection.astro`)**: Six specialized engineers, build-time 2-month GitHub Build Calendar (refreshed daily at 00:00 SLST via GitHub Actions), studio music rotation (manual playback, zero autoplay), and off-duty profiles.
+7. **The Dwelling (`TeamSection.astro`, `TeamCalendar.astro`, `TeamPreferences.astro`, `AfkSection.astro`)**: Six specialized engineers, build-time 4-month GitHub Build Calendar (refreshed daily at 00:00 SLST via GitHub Actions), studio music rotation (manual playback, zero autoplay), and off-duty profiles.
 8. **Direct Engagement (`#contact`, `RetroWorkstation.astro`)**: Direct project inquiry without tracking forms or sales funnels.
 9. **Maintenance Mode (`MaintenanceScreen.astro`)**: Toggle `maintenance.enabled: true` in `src/config/site.ts` (or build with `PUBLIC_MAINTENANCE_MODE=true`) to display a status screen across all routes.
 

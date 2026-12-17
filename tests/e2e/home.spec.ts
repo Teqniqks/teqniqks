@@ -9,7 +9,7 @@ test.describe('Home page core flows', () => {
     const home = new HomePage(page);
     await home.goto();
 
-    await expect(page).toHaveTitle('Software & Design Atelier / Teqniqks');
+    await expect(page).toHaveTitle('Software & Design Dwelling / Teqniqks');
     await expect(page.getByRole('heading', { name: 'Four In-House Workshops' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Selected Software & Tooling' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'afk.' })).toBeVisible();

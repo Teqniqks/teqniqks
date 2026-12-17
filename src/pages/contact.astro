@@ -33,19 +33,21 @@ const { email, github, linkedin } = siteConfig.contact;
         <div class="channel-col">
           <span class="channel-label">GitHub Organization</span>
           <a href={github} target="_blank" rel="noopener noreferrer" class="channel-link">
-            github.com/PramudithaN
+            github.com/Teqniqks
           </a>
           <span class="channel-desc">
             Public repositories, issues, and open source discussions.
           </span>
         </div>
-        <div class="channel-col">
-          <span class="channel-label">Professional Network</span>
-          <a href={linkedin} target="_blank" rel="noopener noreferrer" class="channel-link">
-            LinkedIn Verification
-          </a>
-          <span class="channel-desc">Direct connection with collective leadership.</span>
-        </div>
+        {linkedin && (
+          <div class="channel-col">
+            <span class="channel-label">Professional Network</span>
+            <a href={linkedin} target="_blank" rel="noopener noreferrer" class="channel-link">
+              LinkedIn Verification
+            </a>
+            <span class="channel-desc">Direct connection with dwelling leadership.</span>
+          </div>
+        )}
       </div>
 
       <!-- The Four Doors Component -->
@@ -93,7 +95,7 @@ const { email, github, linkedin } = siteConfig.contact;
     border: 1px solid var(--border-hairline-bright);
     padding: var(--space-xl);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: var(--space-xl);
     margin-bottom: var(--space-3xl);
   }

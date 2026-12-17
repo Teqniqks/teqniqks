@@ -79,7 +79,7 @@ const parsedSnapshot = parseGeneratedSnapshot(generatedContributions);
 export const calendarWindow = parsedSnapshot.window;
 
 /**
- * Verified public GitHub activity for the 6 Teqniqks collective members
+ * Verified public GitHub activity for the 6 Teqniqks dwelling members
  * (last 4 months via GitHub GraphQL, synced at build time via `bun run sync:calendar`).
  */
 export const teamContributions: Record<string, CalendarDayData> = Object.fromEntries(
