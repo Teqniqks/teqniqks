@@ -102,7 +102,7 @@ const themeList = Object.values(themes);
 
   fabBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isHidden = popover?.hidden ?? true;
+    const isHidden = Boolean(popover?.hidden ?? true);
     setPopoverOpen(isHidden);
   });
 

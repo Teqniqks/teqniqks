@@ -241,7 +241,7 @@ describe('syncTeamCalendar strict vs offline behavior', () => {
     tempDirs.push(dir);
     const outPath = path.join(dir, 'cal.json');
 
-    globalThis.fetch = (async (_url, init) => {
+    globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? '{}'));
       if (body.variables?.login === 'gihanpandula') {
         return new Response('Rate limited', { status: 403 });
@@ -264,7 +264,7 @@ describe('syncTeamCalendar strict vs offline behavior', () => {
     tempDirs.push(dir);
     const outPath = path.join(dir, 'cal.json');
 
-    globalThis.fetch = (async (_url, init) => {
+    globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
       const body = JSON.parse(String(init?.body ?? '{}'));
       const login = body.variables?.login;
       const from = body.variables?.from;
