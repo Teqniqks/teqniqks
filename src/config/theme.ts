@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * Teqniqks ATELIER / CENTRAL THEME CONFIGURATION
+ * Teqniqks DWELLING / CENTRAL THEME CONFIGURATION
  * ============================================================================
  * Modifying the activeTheme below dynamically restyles the entire website
  * across every section, component, card, button, and subpage.
@@ -55,7 +55,7 @@ export const themes: Record<string, ThemeDefinition> = {
     },
   },
 
-  // Golden Hour (Warm Atelier Amber)
+  // Golden Hour (Warm Dwelling Amber)
   'golden-hour': {
     id: 'golden-hour',
     name: 'Golden Hour',

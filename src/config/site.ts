@@ -13,7 +13,7 @@ export interface SiteConfig {
   contact: {
     email: string;
     github: string;
-    linkedin: string;
+    linkedin?: string;
   };
   team: Array<{
     name: string;
@@ -40,9 +40,9 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'Teqniqks',
-  tagline: 'Software & Design Atelier',
+  tagline: 'Software & Design Dwelling',
   description:
-    'An independent engineering and craft collective. Web engineering, graphic systems, motion design, and open source tooling.',
+    'An independent engineering and craft dwelling. Web engineering, graphic systems, motion design, and open source tooling.',
   url: 'https://teqniqks.com',
   /**
    * MAINTENANCE / REPAIR MODE:
@@ -60,8 +60,8 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     email: 'teqniqks@gmail.com',
-    github: 'https://github.com/PramudithaN',
-    linkedin: 'https://linkedin.com/in/pramuditha-nadun-612b1b204',
+    github: 'https://github.com/Teqniqks',
+    linkedin: '',
   },
   team: [
     {
@@ -111,7 +111,7 @@ export const siteConfig: SiteConfig = {
     {
       name: 'Pathum Sandeepa',
       role: 'Platform & Cloud Engineer',
-      bio: 'Architects Go control planes, Kubernetes operators, multi-tenant TypeScript platforms, and interactive 3D web experiences (iconfigly, Three-JS-3D-Earth).',
+      bio: 'Architects Go control planes, Kubernetes & Docker infrastructure, and browser-only TypeScript developer studios (iconfigly, dirtyReadme).',
       afk: 'Live from the Dev World',
       afkNote: 'Following live coding sessions, tech talks, and builds as they happen.',
       music: {
@@ -128,7 +128,7 @@ export const siteConfig: SiteConfig = {
       },
       githubHandle: 'pathumsandeepa',
       portrait: '/images/team/member-2-f1.avif',
-      stack: ['Go', 'TypeScript', 'Kubernetes', 'PHP'],
+      stack: ['Go', 'TypeScript', 'Kubernetes', 'Docker'],
     },
     {
       name: 'Pramuditha Nadun',
@@ -155,7 +155,7 @@ export const siteConfig: SiteConfig = {
     {
       name: 'Nipun Kariyawasam',
       role: 'Frontend, Astro & AI Researcher',
-      bio: 'Crafts zero-bloat Astro interfaces and TypeScript hardware utilities alongside CNN 3D gaze estimation and Unity AI research (pregnantbattery, synth-gaze-fyp).',
+      bio: 'Crafts zero-bloat Astro interfaces, local Android battery autopsy tools, Unity VR experiences, and CNN 3D gaze estimation research (pregnantbattery, synth-gaze-thesis.tex).',
       afk: 'On a Leo Mission',
       afkNote: 'Giving back through volunteering, community drives, and Leo teamwork.',
       music: {

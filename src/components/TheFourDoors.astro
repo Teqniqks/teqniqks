@@ -62,9 +62,18 @@ const { email, github, linkedin } = siteConfig.contact;
         integrations.
       </p>
       <div class="door-actions">
-        <a href={linkedin} target="_blank" rel="noopener noreferrer" class="door-btn-subtle">
-          LinkedIn Connect
-        </a>
+        {linkedin ? (
+          <a href={linkedin} target="_blank" rel="noopener noreferrer" class="door-btn-subtle">
+            LinkedIn Connect
+          </a>
+        ) : (
+          <a
+            href={`mailto:${email}?subject=Technical%20Alliance%20Teqniqks`}
+            class="door-btn-subtle"
+          >
+            Direct Inquiry
+          </a>
+        )}
       </div>
     </article>
 

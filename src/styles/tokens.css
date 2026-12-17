@@ -123,7 +123,7 @@ body {
   flex-direction: column;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Headings rely on Light 300 / Regular 400 for huge editorial scale */

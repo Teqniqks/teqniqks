@@ -37,7 +37,7 @@ const teamMatch = siteConfig.team.find(
   (m) => m.githubHandle.toLowerCase() === ownerHandle.toLowerCase(),
 );
 const ownerPortrait = withBase(teamMatch?.portrait || '/images/team/member-1-f1.avif');
-const ownerRole = teamMatch?.role || 'Collective Engineer';
+const ownerRole = teamMatch?.role || 'Dwelling Engineer';
 const firstName = owner.split(' ')[0].toUpperCase();
 
 const cleanLines = body

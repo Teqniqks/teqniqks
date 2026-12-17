@@ -74,9 +74,6 @@ const initialInspectorDate = teamContributions[initialTodayStr]
           <h2 id="calendar-heading" class="cal-month-title" data-month={initialMonthAttr}>
             {initialMonthName}
           </h2>
-          <span class="cal-year-sub" id="calYearSub">
-            {initialYear} · LAST {calendarWindow.months} MONTHS OF PUBLIC GITHUB ACTIVITY
-          </span>
         </div>
 
         <button
@@ -116,19 +113,48 @@ const initialInspectorDate = teamContributions[initialTodayStr]
         ))}
       </div>
 
-      <!-- 7-Column Editorial Calendar Grid -->
-      <div class="cal-weekdays" aria-hidden="true">
-        <span>SUN</span>
-        <span>MON</span>
-        <span>TUES</span>
-        <span>WED</span>
-        <span>THURS</span>
-        <span>FRI</span>
-        <span>SAT</span>
-      </div>
+      <!-- 7-Column Editorial Calendar Grid + Mobile Touch Popover -->
+      <div class="cal-grid-wrap" id="calGridWrap">
+        <div class="cal-weekdays" aria-hidden="true">
+          <span>SUN</span>
+          <span>MON</span>
+          <span>TUES</span>
+          <span>WED</span>
+          <span>THURS</span>
+          <span>FRI</span>
+          <span>SAT</span>
+        </div>
 
-      <div class="cal-grid" id="calDaysGrid" role="grid" aria-label="Monthly project contributions">
-        <!-- Populated by lightweight inline script from verified build-time data -->
+        <div
+          class="cal-grid"
+          id="calDaysGrid"
+          role="grid"
+          aria-label="Monthly project contributions"
+        >
+          <!-- Populated by lightweight inline script from verified build-time data -->
+        </div>
+
+        <div
+          class="cal-day-popover"
+          id="calDayPopover"
+          role="dialog"
+          aria-label="Day contribution details"
+          hidden
+        >
+          <div class="popover-head">
+            <span class="popover-date" id="popoverDateLabel"></span>
+            <button
+              type="button"
+              class="popover-close"
+              id="popoverCloseBtn"
+              aria-label="Close day details"
+            >
+              ×
+            </button>
+          </div>
+          <div class="popover-entries" id="popoverEntries"></div>
+          <span class="popover-caret" aria-hidden="true"></span>
+        </div>
       </div>
 
       <!-- Selected Day Breakdown Inspector -->
@@ -204,13 +230,22 @@ const initialInspectorDate = teamContributions[initialTodayStr]
       : pickDefaultDateForMonth(currentYear, currentMonth);
 
   const monthTitleEl = document.getElementById('calendar-heading');
-  const yearSubEl = document.getElementById('calYearSub');
+  const gridWrapEl = document.getElementById('calGridWrap');
   const gridEl = document.getElementById('calDaysGrid');
   const prevBtn = document.getElementById('calPrevBtn');
   const nextBtn = document.getElementById('calNextBtn');
   const filterBtns = document.querySelectorAll('.member-filter-btn');
   const inspectorDateEl = document.getElementById('inspectorDateLabel');
   const inspectorEntriesEl = document.getElementById('inspectorEntries');
+  const popoverEl = document.getElementById('calDayPopover');
+  const popoverDateEl = document.getElementById('popoverDateLabel');
+  const popoverEntriesEl = document.getElementById('popoverEntries');
+  const popoverCloseBtn = document.getElementById('popoverCloseBtn');
+  const mobileMedia = window.matchMedia('(max-width: 760px)');
+
+  function isMobileViewport() {
+    return mobileMedia.matches;
+  }
 
   function pickDefaultDateForMonth(year, month) {
     const prefix = `${year}-${pad(month + 1)}-`;
@@ -256,24 +291,23 @@ const initialInspectorDate = teamContributions[initialTodayStr]
     }
   }
 
-  function renderInspector(dateStr) {
-    if (!inspectorDateEl || !inspectorEntriesEl) return;
-    inspectorDateEl.textContent = dateStr;
+  function buildDayEntriesFragment(dateStr) {
+    const frag = document.createDocumentFragment();
 
     if (dateStr < windowData.start) {
       const msgEl = document.createElement('p');
       msgEl.className = 'inspector-empty';
       msgEl.textContent = `Outside synced ${windowData.months}-month window (history starts ${windowData.start}).`;
-      inspectorEntriesEl.replaceChildren(msgEl);
-      return;
+      frag.appendChild(msgEl);
+      return frag;
     }
 
     if (dateStr > effectiveToday) {
       const msgEl = document.createElement('p');
       msgEl.className = 'inspector-empty';
       msgEl.textContent = 'Upcoming date — no activity recorded yet.';
-      inspectorEntriesEl.replaceChildren(msgEl);
-      return;
+      frag.appendChild(msgEl);
+      return frag;
     }
 
     const dayData = contributionsByDate[dateStr];
@@ -281,8 +315,8 @@ const initialInspectorDate = teamContributions[initialTodayStr]
       const emptyEl = document.createElement('p');
       emptyEl.className = 'inspector-empty';
       emptyEl.textContent = 'No public repository activity recorded on this date.';
-      inspectorEntriesEl.replaceChildren(emptyEl);
-      return;
+      frag.appendChild(emptyEl);
+      return frag;
     }
 
     const filtered =
@@ -294,11 +328,10 @@ const initialInspectorDate = teamContributions[initialTodayStr]
       const emptyEl = document.createElement('p');
       emptyEl.className = 'inspector-empty';
       emptyEl.textContent = 'No contributions for the selected builder on this date.';
-      inspectorEntriesEl.replaceChildren(emptyEl);
-      return;
+      frag.appendChild(emptyEl);
+      return frag;
     }
 
-    const frag = document.createDocumentFragment();
     for (const c of filtered) {
       const color = colorsMap[c.githubHandle] || 'var(--text-accent)';
       const row = document.createElement('div');
@@ -339,7 +372,72 @@ const initialInspectorDate = teamContributions[initialTodayStr]
       frag.appendChild(row);
     }
 
-    inspectorEntriesEl.replaceChildren(frag);
+    return frag;
+  }
+
+  function renderInspector(dateStr) {
+    if (!inspectorDateEl || !inspectorEntriesEl) return;
+    inspectorDateEl.textContent = dateStr;
+    inspectorEntriesEl.replaceChildren(buildDayEntriesFragment(dateStr));
+  }
+
+  function closeMobilePopover() {
+    if (!popoverEl) return;
+    popoverEl.hidden = true;
+    popoverEl.removeAttribute('data-date');
+  }
+
+  function openMobilePopover(cell, dateStr) {
+    if (!isMobileViewport() || !popoverEl || !popoverDateEl || !popoverEntriesEl || !gridWrapEl) {
+      return;
+    }
+
+    popoverDateEl.textContent = dateStr;
+    popoverEntriesEl.replaceChildren(buildDayEntriesFragment(dateStr));
+    popoverEl.setAttribute('data-date', dateStr);
+    popoverEl.hidden = false;
+
+    const wrapRect = gridWrapEl.getBoundingClientRect();
+    const cellRect = cell.getBoundingClientRect();
+    const popWidth = popoverEl.offsetWidth || Math.min(280, wrapRect.width - 16);
+    const popHeight = popoverEl.offsetHeight || 140;
+
+    const cellCenterX = cellRect.left - wrapRect.left + cellRect.width / 2;
+    const minLeft = 8;
+    const maxLeft = Math.max(minLeft, wrapRect.width - popWidth - 8);
+    const left = Math.min(Math.max(cellCenterX - popWidth / 2, minLeft), maxLeft);
+    const caretX = Math.min(Math.max(cellCenterX - left, 14), popWidth - 14);
+
+    const cellTop = cellRect.top - wrapRect.top;
+    const cellBottom = cellRect.bottom - wrapRect.top;
+    const spaceAbove = cellTop - 10;
+    const placeAbove = spaceAbove >= popHeight || spaceAbove >= wrapRect.height - cellBottom - 10;
+
+    let top;
+    if (placeAbove) {
+      top = Math.max(4, cellTop - popHeight - 10);
+      popoverEl.classList.remove('is-below');
+      popoverEl.classList.add('is-above');
+    } else {
+      top = Math.min(Math.max(4, cellBottom + 10), Math.max(4, wrapRect.height - popHeight - 4));
+      popoverEl.classList.remove('is-above');
+      popoverEl.classList.add('is-below');
+    }
+
+    popoverEl.style.left = `${Math.round(left)}px`;
+    popoverEl.style.top = `${Math.round(top)}px`;
+    popoverEl.style.setProperty('--caret-x', `${Math.round(caretX)}px`);
+  }
+
+  function selectDayCell(cell, dateStr) {
+    if (!gridEl) return;
+    const prevCell = gridEl.querySelector('.cal-cell.is-selected');
+    if (prevCell && prevCell !== cell) {
+      prevCell.classList.remove('is-selected');
+    }
+    cell.classList.add('is-selected');
+    selectedDate = dateStr;
+    renderInspector(selectedDate);
   }
 
   function renderCalendar() {
@@ -347,9 +445,6 @@ const initialInspectorDate = teamContributions[initialTodayStr]
     const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
     monthTitleEl.textContent = monthNames[currentMonth];
     monthTitleEl.setAttribute('data-month', `${currentYear}-${pad(currentMonth + 1)}`);
-    if (yearSubEl) {
-      yearSubEl.textContent = `${currentYear} · LAST ${windowData.months} MONTHS OF PUBLIC GITHUB ACTIVITY`;
-    }
     updateNavButtons();
 
     const firstDayOfWeek = new Date(currentYear, currentMonth, 1).getDay(); // 0=Sun
@@ -443,7 +538,76 @@ const initialInspectorDate = teamContributions[initialTodayStr]
     gridEl.replaceChildren(frag);
   }
 
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let isScrubbing = false;
+  let suppressNextClick = false;
+  let lastScrubDate = '';
+
+  function activateTouchAtPoint(clientX, clientY) {
+    if (!isMobileViewport() || !gridEl) return;
+    const hit = document.elementFromPoint(clientX, clientY);
+    if (!(hit instanceof Element)) return;
+    const cell = hit.closest('button.cal-cell[data-date]');
+    if (!(cell instanceof HTMLButtonElement) || cell.disabled) return;
+    const dateStr = cell.getAttribute('data-date');
+    if (!dateStr || dateStr === lastScrubDate) return;
+    lastScrubDate = dateStr;
+    selectDayCell(cell, dateStr);
+    openMobilePopover(cell, dateStr);
+  }
+
+  gridEl?.addEventListener(
+    'touchstart',
+    (e) => {
+      if (!isMobileViewport() || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      isScrubbing = false;
+      lastScrubDate = '';
+    },
+    { passive: true },
+  );
+
+  gridEl?.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!isMobileViewport() || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+
+      if (!isScrubbing) {
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+          isScrubbing = true;
+        } else {
+          return;
+        }
+      }
+
+      e.preventDefault();
+      activateTouchAtPoint(touch.clientX, touch.clientY);
+    },
+    { passive: false },
+  );
+
+  gridEl?.addEventListener('touchend', () => {
+    if (isScrubbing) {
+      suppressNextClick = true;
+      window.setTimeout(() => {
+        suppressNextClick = false;
+      }, 250);
+    }
+    isScrubbing = false;
+    lastScrubDate = '';
+  });
+
   gridEl?.addEventListener('click', (e) => {
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
     const target = e.target;
     if (!(target instanceof Element)) return;
     const cell = target.closest('button.cal-cell[data-date]');
@@ -451,17 +615,43 @@ const initialInspectorDate = teamContributions[initialTodayStr]
     const nextDate = cell.getAttribute('data-date');
     if (!nextDate) return;
 
-    const prevCell = gridEl.querySelector('.cal-cell.is-selected');
-    if (prevCell && prevCell !== cell) {
-      prevCell.classList.remove('is-selected');
+    const alreadyOpenSameCell =
+      isMobileViewport() &&
+      popoverEl &&
+      !popoverEl.hidden &&
+      popoverEl.getAttribute('data-date') === nextDate;
+
+    selectDayCell(cell, nextDate);
+
+    if (isMobileViewport()) {
+      if (alreadyOpenSameCell) {
+        closeMobilePopover();
+      } else {
+        openMobilePopover(cell, nextDate);
+      }
     }
-    cell.classList.add('is-selected');
-    selectedDate = nextDate;
-    renderInspector(selectedDate);
+  });
+
+  popoverCloseBtn?.addEventListener('click', closeMobilePopover);
+
+  document.addEventListener('click', (e) => {
+    if (!isMobileViewport() || !popoverEl || popoverEl.hidden) return;
+    const target = e.target;
+    if (!(target instanceof Node)) return;
+    if (gridWrapEl && !gridWrapEl.contains(target)) {
+      closeMobilePopover();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMobilePopover();
+    }
   });
 
   prevBtn?.addEventListener('click', () => {
     if (isAtMinMonth()) return;
+    closeMobilePopover();
     currentMonth -= 1;
     if (currentMonth < 0) {
       currentMonth = 11;
@@ -474,6 +664,7 @@ const initialInspectorDate = teamContributions[initialTodayStr]
 
   nextBtn?.addEventListener('click', () => {
     if (isAtMaxMonth()) return;
+    closeMobilePopover();
     currentMonth += 1;
     if (currentMonth > 11) {
       currentMonth = 0;
@@ -486,6 +677,7 @@ const initialInspectorDate = teamContributions[initialTodayStr]
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
+      closeMobilePopover();
       filterBtns.forEach((b) => b.classList.remove('is-active'));
       btn.classList.add('is-active');
       activeMember = btn.getAttribute('data-member') || 'all';
@@ -493,6 +685,14 @@ const initialInspectorDate = teamContributions[initialTodayStr]
       renderInspector(selectedDate);
     });
   });
+
+  if (typeof mobileMedia.addEventListener === 'function') {
+    mobileMedia.addEventListener('change', () => {
+      if (!isMobileViewport()) {
+        closeMobilePopover();
+      }
+    });
+  }
 
   renderCalendar();
   renderInspector(selectedDate);
@@ -577,14 +777,7 @@ const initialInspectorDate = teamContributions[initialTodayStr]
     letter-spacing: -0.03em;
     line-height: 1;
     color: var(--text-accent-soft);
-    margin-bottom: 6px;
-  }
-
-  .cal-year-sub {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.1em;
-    color: var(--text-muted);
+    margin-bottom: 4px;
   }
 
   .cal-right-controls {
@@ -643,6 +836,116 @@ const initialInspectorDate = teamContributions[initialTodayStr]
     height: 7px;
     border-radius: 50%;
     background-color: var(--m-color, var(--text-accent));
+  }
+
+  /* Grid Wrapper & Mobile Popover */
+  .cal-grid-wrap {
+    position: relative;
+  }
+
+  .cal-day-popover {
+    position: absolute;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    width: min(280px, calc(100% - 16px));
+    padding: 10px 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-hairline-bright);
+    border-radius: 10px;
+    overflow: visible;
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--bg-canvas) 82%, transparent);
+  }
+
+  .cal-day-popover[hidden] {
+    display: none;
+  }
+
+  .popover-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed var(--border-hairline);
+  }
+
+  .popover-date {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-accent);
+  }
+
+  .popover-close {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .popover-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: min(220px, 40svh);
+    overflow-y: auto;
+  }
+
+  .popover-entries :global(.insp-row) {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 4px 0;
+  }
+
+  .popover-entries :global(.insp-member) {
+    font-size: 0.74rem;
+  }
+
+  .popover-entries :global(.insp-repo-link) {
+    font-size: 0.68rem;
+    padding: 2px 6px;
+  }
+
+  .popover-entries :global(.insp-count) {
+    font-size: 0.66rem;
+  }
+
+  .popover-caret {
+    position: absolute;
+    left: var(--caret-x, 50%);
+    width: 10px;
+    height: 10px;
+    background: var(--bg-elevated);
+    border-left: 1px solid var(--border-hairline-bright);
+    border-top: 1px solid var(--border-hairline-bright);
+    pointer-events: none;
+  }
+
+  .cal-day-popover.is-below .popover-caret {
+    top: -6px;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  .cal-day-popover.is-above .popover-caret {
+    bottom: -6px;
+    transform: translateX(-50%) rotate(225deg);
+  }
+
+  @media (min-width: 761px) {
+    .cal-day-popover {
+      display: none !important;
+    }
   }
 
   /* Weekday Header */
@@ -881,24 +1184,127 @@ const initialInspectorDate = teamContributions[initialTodayStr]
   }
 
   @media (max-width: 760px) {
+    .calendar-section {
+      padding: 0;
+      min-height: 128svh;
+      min-height: 128dvh;
+      scroll-margin-top: 0;
+    }
+
+    .calendar-section .site-container {
+      padding: 0;
+      max-width: none;
+      height: 100%;
+    }
+
+    .calendar-card {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      padding: calc(var(--nav-height, 60px) + 10px) 8px 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: none;
+    }
+
+    .cal-header {
+      margin-bottom: 10px;
+    }
+
+    .cal-month-title {
+      font-size: clamp(1.65rem, 7vw, 2.2rem);
+      margin-bottom: 0;
+    }
+
+    .cal-member-filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 2px 2px 4px;
+      scrollbar-width: none;
+    }
+
+    .cal-member-filters::-webkit-scrollbar {
+      display: none;
+    }
+
+    .member-filter-btn {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      font-size: 0.7rem;
+    }
+
+    .cal-grid-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
     .cal-weekdays span {
       font-size: 0.6rem;
-      padding: 0 3px;
+      padding: 0 2px;
       text-align: center;
     }
 
+    .cal-grid {
+      flex: 1;
+      grid-auto-rows: minmax(0, 1fr);
+    }
+
     :global(.cal-cell) {
-      min-height: 70px;
-      padding: 4px;
+      min-height: 0;
+      padding: 5px 4px;
+      gap: 4px;
+      justify-content: space-between;
+    }
+
+    :global(.cal-cell.has-activity) {
+      background: color-mix(in srgb, var(--text-accent) 7%, transparent);
+    }
+
+    :global(.cal-chips) {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: auto;
+    }
+
+    :global(.cal-chip) {
+      width: auto;
+      padding: 0;
+      background: none;
+      border: none;
+    }
+
+    :global(.chip-dot) {
+      width: 6px;
+      height: 6px;
+    }
+
+    :global(.chip-text) {
+      display: none;
+    }
+
+    :global(.cal-more) {
+      font-size: 0.55rem;
+      padding: 0;
     }
 
     :global(.cal-sticky-note) {
       display: none;
     }
 
-    :global(.insp-row) {
-      grid-template-columns: 1fr;
-      gap: 6px;
+    .cal-day-inspector {
+      display: none;
     }
 
     .cal-brand-mark {
