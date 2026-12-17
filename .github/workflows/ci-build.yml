@@ -25,9 +25,6 @@ jobs:
       - name: Check formatting
         run: bun fmt --no-script --check
 
-      - name: Type-check site & scripts
-        run: bun run check
-
       - name: Test repo scripts
         run: bun test scripts/commitlint.test.ts scripts/pr-check.test.ts scripts/sync-team-calendar.test.ts
 
@@ -37,6 +34,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ALLOW_OFFLINE_CALENDAR: ${{ github.event.pull_request.head.repo.fork == true }}
         run: bun run build
+
+      - name: Type-check site & scripts
+        run: bun run check
 
       - name: Verify build artifacts
         shell: bash
