@@ -26,7 +26,7 @@ jobs:
         run: bun fmt --no-script --check
 
       - name: Test repo scripts
-        run: bun test scripts/commitlint.test.ts scripts/sync-team-calendar.test.ts
+        run: bun test scripts/commitlint.test.ts scripts/pr-check.test.ts scripts/sync-team-calendar.test.ts
 
       - name: Build production site
         env:
@@ -35,8 +35,47 @@ jobs:
           ALLOW_OFFLINE_CALENDAR: ${{ github.event.pull_request.head.repo.fork == true }}
         run: bun run build
 
+      - name: Type-check site & scripts
+        run: bun run check
+
       - name: Verify build artifacts
         shell: bash
         run: |
           test -f dist/index.html
           test -f dist/CNAME
+
+      - name: Resolve Playwright version
+        id: playwright-version
+        shell: bash
+        run: |
+          PW_VER=$(bun -e "console.log(require('./node_modules/@playwright/test/package.json').version)")
+          echo "version=$PW_VER" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+
+      - name: Ensure Playwright Chromium is ready
+        shell: bash
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            bunx playwright install --with-deps chromium
+          elif ! bun -e "import { chromium } from '@playwright/test'; const b = await chromium.launch(); await b.close();"; then
+            echo "Cached Chromium failed to launch; installing browser & OS deps..."
+            bunx playwright install --with-deps chromium
+          fi
+
+      - name: Run Playwright E2E smoke tests (PR)
+        if: github.event_name == 'pull_request'
+        env:
+          PLAYWRIGHT_SKIP_BUILD: '1'
+        run: bun run test:e2e:smoke
+
+      - name: Run full Playwright E2E suite (main)
+        if: github.event_name != 'pull_request'
+        env:
+          PLAYWRIGHT_SKIP_BUILD: '1'
+        run: bun run test:e2e

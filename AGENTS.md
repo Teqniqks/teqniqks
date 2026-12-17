@@ -57,7 +57,8 @@ Guardrails, invariants, and engineering standards for AI coding agents working i
 1. Always run before concluding work:
    ```sh
    bun fmt --no-script --check
-   bun test scripts/commitlint.test.ts scripts/sync-team-calendar.test.ts
+   bun run check
+   bun test scripts/commitlint.test.ts scripts/pr-check.test.ts scripts/sync-team-calendar.test.ts
    bun run build
    ```
-2. For UI, theme, or routing changes, verify via `bun run preview --host 127.0.0.1 --port 4321` (or `bun run test:e2e` once Chromium is installed via `bunx playwright install`): confirm HTTP `200` across routes, `#teqniqksScreenLoader` hides cleanly, zero console/page errors or 404 assets, Theme Switcher persistence, and mobile drawer behavior without horizontal overflow.
+2. For UI, theme, or routing changes, verify via `bun run preview --host 127.0.0.1 --port 4321` or `PLAYWRIGHT_SKIP_BUILD=1 bun run test:e2e:smoke` (or `bun run test:e2e` once Chromium is installed via `bunx playwright install`): confirm HTTP `200` across routes, `#teqniqksScreenLoader` hides cleanly, zero console/page errors or 404 assets, Theme Switcher persistence, and mobile drawer behavior without horizontal overflow.

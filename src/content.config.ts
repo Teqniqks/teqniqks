@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const workCollection = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
@@ -16,7 +17,7 @@ const workCollection = defineCollection({
     stars: z.number().int().default(0),
     forks: z.number().int().default(0),
     techStack: z.array(z.string()),
-    metrics: z.record(z.string()).optional(),
+    metrics: z.record(z.string(), z.string()).optional(),
     featuredOrder: z.number().int(),
   }),
 });

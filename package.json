@@ -12,10 +12,12 @@
     "build": "bun run sync:calendar && astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "check": "astro check",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
     "contexaforge": "bunx github:Peenaka/ContexaForge",
     "test:e2e": "playwright test",
+    "test:e2e:smoke": "playwright test --grep @smoke",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
     "prepare": "git config core.hooksPath .githooks"
@@ -24,9 +26,11 @@
     "astro": "^7.4.13"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.1",
     "@types/bun": "^1.4.5",
     "prettier": "^3.10.1",
-    "prettier-plugin-astro": "^1.1.2"
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6"
   }
 }

@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const skipBuild =
+  process.env.PLAYWRIGHT_SKIP_BUILD === '1' || process.env.PLAYWRIGHT_SKIP_BUILD === 'true';
+
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
@@ -26,7 +29,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'bun run build && bun run preview --host 127.0.0.1 --port 4321',
+    command: skipBuild
+      ? 'bun run preview --host 127.0.0.1 --port 4321 --ignore-lock'
+      : 'bun run build && bun run preview --host 127.0.0.1 --port 4321 --ignore-lock',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
