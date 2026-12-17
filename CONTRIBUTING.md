@@ -35,9 +35,11 @@ Explore our curated open-source repositories and good first issues on `/contribu
    ```bash
    bun run dev
    ```
-4. Check formatting and verify your build passes cleanly:
+4. Check formatting, type-checking, tests, and verify your build passes cleanly:
    ```bash
-   bun run format:check
+   bun fmt --no-script --check
+   bun run check
+   bun test scripts/commitlint.test.ts scripts/pr-check.test.ts scripts/sync-team-calendar.test.ts
    bun run build
    ```
 5. Enable the repository commit hooks (configured automatically on `bun install` via `prepare`):
@@ -63,9 +65,12 @@ All staged files are automatically formatted and re-staged on commit by `.githoo
 
 Direct commits to `main` are blocked locally by `.githooks/pre-commit` and on GitHub via Pull Request rules:
 
-- **Branching:** Always create a branch (`git checkout -b feat/short-name`) and open a Pull Request into `main`.
-- **PR Approvals:** Requires at least **1 approving review** from a reviewer other than the PR author/last pusher, with all review threads resolved.
-- **Required CI Checks:** `Build & Verify Site` and `Validate Conventional Commits` must pass before merging.
+- **Branching:** Always create a branch (`git checkout -b feat/short-name`) and open a Pull Request into `main` using `.github/pull_request_template.md` (see `.github/rulesets/protect-main.json`).
+- **PR Approvals:** Requires at least **1 approving review** from a reviewer other than the PR author/last pusher, stale review dismissal on new pushes, and all review threads resolved.
+- **Merge Strategy & Branch Lifecycle:** Only **squash** and **rebase** merges are allowed (merge commits are disabled); branches must be up to date with `main` (via the GitHub `Update branch` button or rebase), and merged head branches are deleted automatically.
+- **Required CI Checks:**
+  - `Build & Verify Site` (`.github/workflows/ci-build.yml`): runs `bun fmt --no-script --check`, `bun run check` (`astro check`), script unit tests (`commitlint`, `pr-check`, `sync-team-calendar`), `bun run build` (`dist/index.html` + `dist/CNAME`), and Playwright E2E `@smoke` tests on PRs (full suite on `main`).
+  - `Validate Conventional Commits` (`.github/workflows/commit-rules.yml`): validates every commit header in the PR/push via `scripts/commitlint.ts`, and on PRs (`opened`, `edited`, `synchronize`, `reopened`) also validates the PR title format and requires a meaningful PR description beyond template boilerplate via `scripts/pr-check.ts`.
 
 All commits are validated locally by `.githooks/commit-msg` (`scripts/commitlint.ts`) and in CI by `.github/workflows/commit-rules.yml`:
 
