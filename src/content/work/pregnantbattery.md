@@ -11,7 +11,7 @@ languages: ['TypeScript', 'CSS', 'Shell', 'HTML']
 stars: 2
 forks: 0
 techStack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Recharts']
-featuredOrder: 4
+featuredOrder: 5
 ---
 
 ## Structural Overview

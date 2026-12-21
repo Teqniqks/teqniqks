@@ -11,7 +11,7 @@ languages: ['Rust', 'Python']
 stars: 27
 forks: 3
 techStack: ['Rust', 'Python', 'GitHub Actions', 'Procedural Pixel Art']
-featuredOrder: 3
+featuredOrder: 4
 ---
 
 ## Structural Overview
