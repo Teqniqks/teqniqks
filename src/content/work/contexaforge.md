@@ -10,7 +10,7 @@ languages: ['JavaScript']
 stars: 0
 forks: 0
 techStack: ['JavaScript', 'Node.js CLI', 'Zero-Dependency', 'Agent Context']
-featuredOrder: 2
+featuredOrder: 3
 ---
 
 ## Structural Overview
