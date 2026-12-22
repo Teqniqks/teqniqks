@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import TheFourDoors from '../components/TheFourDoors.astro';
 import { siteConfig } from '../config/site';
 
-const { email, github, linkedin } = siteConfig.contact;
+const { email, phone, github, linkedin } = siteConfig.contact;
+const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 ---
 
 <BaseLayout
@@ -29,6 +30,13 @@ const { email, github, linkedin } = siteConfig.contact;
             {email}
           </a>
           <span class="channel-desc">Direct line to senior engineers. 24-hour reply window.</span>
+        </div>
+        <div class="channel-col">
+          <span class="channel-label">Direct Mobile</span>
+          <a href={`tel:${phoneHref}`} class="channel-link">
+            {phone}
+          </a>
+          <span class="channel-desc">Call or message directly to reach our engineering team.</span>
         </div>
         <div class="channel-col">
           <span class="channel-label">GitHub Organization</span>
