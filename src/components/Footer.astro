@@ -2,7 +2,8 @@
 import { siteConfig } from '../config/site';
 import { withBase } from '../utils/url';
 
-const { email, github, linkedin } = siteConfig.contact;
+const { email, phone, github, linkedin } = siteConfig.contact;
+const phoneHref = phone.replace(/\s+/g, '');
 const currentYear = new Date().getFullYear();
 const teamPortraits = siteConfig.team.map((m) => ({
   name: m.name,
@@ -47,11 +48,19 @@ const teamPortraits = siteConfig.team.map((m) => ({
           Independent software and design dwelling based in Sri Lanka, engineering high-speed
           platforms and open tools for the global web.
         </p>
-        <div class="footer-contact-row">
-          <span class="contact-label">DIRECT INQUIRY:</span>
-          <a href={`mailto:${email}`} class="contact-email">
-            {email}
-          </a>
+        <div class="footer-contact-list">
+          <div class="footer-contact-row">
+            <span class="contact-label">DIRECT INQUIRY:</span>
+            <a href={`mailto:${email}`} class="contact-email">
+              {email}
+            </a>
+          </div>
+          <div class="footer-contact-row">
+            <span class="contact-label">MOBILE:</span>
+            <a href={`tel:${phoneHref}`} class="contact-email">
+              {phone}
+            </a>
+          </div>
         </div>
       </div>
 
@@ -283,6 +292,12 @@ const teamPortraits = siteConfig.team.map((m) => ({
     line-height: var(--lh-body);
     max-width: 44ch;
     margin-bottom: var(--space-l);
+  }
+
+  .footer-contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
 
   .footer-contact-row {

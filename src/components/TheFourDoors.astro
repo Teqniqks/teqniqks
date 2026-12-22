@@ -2,7 +2,8 @@
 import { siteConfig } from '../config/site';
 import { withBase } from '../utils/url';
 
-const { email, github, linkedin } = siteConfig.contact;
+const { email, phone, github, linkedin } = siteConfig.contact;
+const phoneHref = phone.replace(/\s+/g, '');
 ---
 
 <section class="doors-section" id="contact-doors" aria-labelledby="doors-heading">
@@ -28,6 +29,9 @@ const { email, github, linkedin } = siteConfig.contact;
       <div class="door-actions">
         <a href={`mailto:${email}?subject=Project%20Inquiry%20Teqniqks`} class="door-btn-primary">
           Send Project Brief
+        </a>
+        <a href={`tel:${phoneHref}`} class="door-btn-subtle">
+          Call {phone}
         </a>
         <button type="button" class="door-copy-btn" id="copyEmailBtn" data-email={email}>
           <span id="copyBtnText">Copy Email</span>

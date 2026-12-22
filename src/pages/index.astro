@@ -14,7 +14,8 @@ import AfkSection from '../components/AfkSection.astro';
 import TeamPreferences from '../components/TeamPreferences.astro';
 import { siteConfig } from '../config/site';
 
-const { email } = siteConfig.contact;
+const { email, phone } = siteConfig.contact;
+const phoneHref = phone.replace(/\s+/g, '');
 ---
 
 <BaseLayout title="Software & Design Dwelling" canonicalPath="/">
@@ -127,6 +128,9 @@ const { email } = siteConfig.contact;
             <button type="button" class="btn-intake-copy" id="copyEmailTrigger" data-email={email}>
               <span id="copyFeedback">Copy {email}</span>
             </button>
+            <a href={`tel:${phoneHref}`} class="btn-intake-copy">
+              Call {phone}
+            </a>
           </div>
         </div>
 

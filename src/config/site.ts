@@ -12,6 +12,7 @@ export interface SiteConfig {
   };
   contact: {
     email: string;
+    phone: string;
     github: string;
     linkedin?: string;
   };
@@ -60,6 +61,7 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     email: 'teqniqks@gmail.com',
+    phone: '+94 072 6232455',
     github: 'https://github.com/Teqniqks',
     linkedin: '',
   },

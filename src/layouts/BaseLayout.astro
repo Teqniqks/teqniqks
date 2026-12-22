@@ -173,6 +173,7 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
                 !href ||
                 href.startsWith('#') ||
                 href.startsWith('mailto:') ||
+                href.startsWith('tel:') ||
                 target.getAttribute('target') === '_blank' ||
                 e.metaKey ||
                 e.ctrlKey ||
