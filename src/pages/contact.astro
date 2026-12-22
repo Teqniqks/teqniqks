@@ -4,7 +4,7 @@ import TheFourDoors from '../components/TheFourDoors.astro';
 import { siteConfig } from '../config/site';
 
 const { email, phone, github, linkedin } = siteConfig.contact;
-const phoneHref = phone.replace(/\s+/g, '');
+const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 ---
 
 <BaseLayout

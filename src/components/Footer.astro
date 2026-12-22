@@ -3,7 +3,7 @@ import { siteConfig } from '../config/site';
 import { withBase } from '../utils/url';
 
 const { email, phone, github, linkedin } = siteConfig.contact;
-const phoneHref = phone.replace(/\s+/g, '');
+const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 const currentYear = new Date().getFullYear();
 const teamPortraits = siteConfig.team.map((m) => ({
   name: m.name,
