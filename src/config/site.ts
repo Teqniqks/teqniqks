@@ -61,7 +61,7 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     email: 'teqniqks@gmail.com',
-    phone: '+94 072 6232455',
+    phone: '+94 070 3661664',
     github: 'https://github.com/Teqniqks',
     linkedin: '',
   },
