@@ -25,21 +25,63 @@ const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 
       <div class="direct-channels-card">
         <div class="channel-col">
-          <span class="channel-label">Project Inquiries</span>
+          <span class="channel-label">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect
+                x="1.5"
+                y="3"
+                width="13"
+                height="10"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M2 4L8 8.5L14 4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Project Inquiries
+          </span>
           <a href={`mailto:${email}`} class="channel-link">
             {email}
           </a>
           <span class="channel-desc">Direct line to senior engineers. 24-hour reply window.</span>
         </div>
         <div class="channel-col">
-          <span class="channel-label">Direct Mobile</span>
+          <span class="channel-label">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M14 11.2V13.2C14 13.75 13.55 14.2 13 14.2C6.92 14.2 2 9.28 2 3.2C2 2.65 2.45 2.2 3 2.2H5C5.5 2.2 5.92 2.57 5.99 3.06C6.08 3.74 6.26 4.4 6.52 5.02C6.65 5.34 6.57 5.71 6.32 5.96L5.3 6.98C6.34 8.81 7.85 10.32 9.68 11.36L10.7 10.34C10.95 10.09 11.32 10.01 11.64 10.14C12.26 10.4 12.92 10.58 13.6 10.67C14.09 10.74 14.46 11.16 14.46 11.66L14 11.2Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Direct Mobile
+          </span>
           <a href={`tel:${phoneHref}`} class="channel-link">
             {phone}
           </a>
           <span class="channel-desc">Call or message directly to reach our engineering team.</span>
         </div>
         <div class="channel-col">
-          <span class="channel-label">GitHub Organization</span>
+          <span class="channel-label">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M5.5 4.5L2 8L5.5 11.5M10.5 4.5L14 8L10.5 11.5M9 3L7 13"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            GitHub Organization
+          </span>
           <a href={github} target="_blank" rel="noopener noreferrer" class="channel-link">
             github.com/Teqniqks
           </a>

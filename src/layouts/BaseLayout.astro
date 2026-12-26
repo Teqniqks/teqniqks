@@ -209,6 +209,82 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
                 });
               }
             }
+
+            // Masked word-by-word slide-up reveal for large section headings
+            if (
+              'IntersectionObserver' in window &&
+              !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ) {
+              var headings = Array.from(document.querySelectorAll('main h2, section h2')).filter(
+                function (h) {
+                  var fs = parseFloat(getComputedStyle(h).fontSize || '0');
+                  var rect = h.getBoundingClientRect();
+                  return fs >= 32 && rect.top > window.innerHeight * 0.9;
+                },
+              );
+
+              if (headings.length > 0) {
+                var headingObserver = new IntersectionObserver(
+                  function (entries) {
+                    entries.forEach(function (entry) {
+                      if (!entry.isIntersecting) return;
+                      headingObserver.unobserve(entry.target);
+                      var words = entry.target.querySelectorAll('.word-reveal-inner');
+                      words.forEach(function (w, k) {
+                        var anim = w.animate(
+                          [{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }],
+                          {
+                            duration: 900,
+                            delay: k * 55,
+                            easing: 'cubic-bezier(0.2, 0.75, 0.15, 1)',
+                            fill: 'forwards',
+                          },
+                        );
+                        anim.onfinish = function () {
+                          w.style.transform = 'none';
+                          w.style.willChange = 'auto';
+                          anim.cancel();
+                        };
+                      });
+                    });
+                  },
+                  { threshold: 0.35 },
+                );
+
+                headings.forEach(function (h) {
+                  var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null);
+                  var textNodes = [];
+                  var node;
+                  while ((node = walker.nextNode())) {
+                    if (node.nodeValue && node.nodeValue.trim()) {
+                      textNodes.push(node);
+                    }
+                  }
+                  textNodes.forEach(function (tn) {
+                    var frag = document.createDocumentFragment();
+                    tn.nodeValue.split(/(\s+)/).forEach(function (part) {
+                      if (!part) return;
+                      if (/^\s+$/.test(part)) {
+                        frag.appendChild(document.createTextNode(part));
+                      } else {
+                        var mask = document.createElement('span');
+                        mask.style.cssText =
+                          'display:inline-block;overflow:hidden;vertical-align:top;padding:0 0.12em 0.1em;margin:0 -0.12em -0.1em;';
+                        var inner = document.createElement('span');
+                        inner.className = 'word-reveal-inner';
+                        inner.style.cssText =
+                          'display:inline-block;transform:translateY(105%);will-change:transform;';
+                        inner.textContent = part;
+                        mask.appendChild(inner);
+                        frag.appendChild(mask);
+                      }
+                    });
+                    if (tn.parentNode) tn.parentNode.replaceChild(frag, tn);
+                  });
+                  headingObserver.observe(h);
+                });
+              }
+            }
           })();
         </script>
       </>

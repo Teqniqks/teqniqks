@@ -2,6 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkshopBackBar from '../components/WorkshopBackBar.astro';
 import { withBase } from '../utils/url';
+
+const workflow = [
+  {
+    step: '01',
+    title: 'Discovery & Spec',
+    body: 'We map your user roles, core workflows, and technical scope into a clear build plan before writing code.',
+  },
+  {
+    step: '02',
+    title: 'UI System & Prototype',
+    body: 'Tokenized components, responsive layouts, and accessible interactions designed for clarity and speed.',
+  },
+  {
+    step: '03',
+    title: 'Full-Stack & API Build',
+    body: 'Clean front-end and back-end engineering, authentication, and third-party integrations with zero bloat.',
+  },
+  {
+    step: '04',
+    title: 'Edge Launch & Handover',
+    body: 'Sub-second deployment, full source code ownership, and documentation so your team can scale.',
+  },
+];
 ---
 
 <BaseLayout
@@ -9,12 +32,12 @@ import { withBase } from '../utils/url';
   description="Custom SaaS platforms, business websites, and edge web applications engineered by Teqniqks."
   canonicalPath="/process"
 >
-  <WorkshopBackBar href="/#workshops" label="Back to Capabilities" />
+  <WorkshopBackBar href="/#solutions" label="Back to Home" />
 
   <section class="cap-page">
     <div class="site-container">
       <div class="cap-page-head" data-reveal>
-        <span class="saas-eyebrow">01 · SAAS &amp; WEB ENGINEERING</span>
+        <span class="saas-eyebrow">SAAS &amp; WEB ENGINEERING</span>
         <h1 class="cap-page-title">
           Custom SaaS platforms and sub-second websites,
           <span class="title-muted">built for real users.</span>
@@ -27,7 +50,20 @@ import { withBase } from '../utils/url';
 
       <div class="cap-feature-grid">
         <article class="cap-feature-card" data-reveal>
-          <span class="accent-bar-top"></span>
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect
+                x="1.5"
+                y="2.5"
+                width="13"
+                height="11"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path d="M1.5 6H14.5M5.5 6V13.5" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </div>
           <h3>Full-Stack SaaS MVPs</h3>
           <p>
             Authentication, role-based access, API integrations, and responsive dashboards tailored
@@ -35,21 +71,57 @@ import { withBase } from '../utils/url';
           </p>
         </article>
         <article class="cap-feature-card" data-reveal style="--reveal-delay: 80ms;">
-          <span class="accent-bar-top"></span>
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M9 1.5L3.5 9H8L7 14.5L12.5 7H8L9 1.5Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
           <h3>High-Speed Business Websites</h3>
           <p>
-            Static and edge-rendered websites engineered for &lt;0.8s first paint on 4G mobile
+            Static and edge-rendered websites engineered for sub-second first paint on 4G mobile
             connections and clean SEO structure.
           </p>
         </article>
         <article class="cap-feature-card" data-reveal style="--reveal-delay: 160ms;">
-          <span class="accent-bar-top"></span>
-          <h3>Zero-Cookie Privacy</h3>
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M8 1.5L2.5 4V7.5C2.5 11 4.8 13.8 8 14.5C11.2 13.8 13.5 11 13.5 7.5V4L8 1.5Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <h3>Privacy-First Architecture</h3>
           <p>
-            Self-hosted fonts and zero behavioral tracking scripts, compliant with Sri Lanka PDPA
-            No. 9 and EU GDPR by design.
+            Self-hosted fonts and zero behavioral tracking scripts, engineered for clean compliance
+            and user trust by default.
           </p>
         </article>
+      </div>
+
+      <div class="workflow-block" data-reveal>
+        <div class="workflow-head">
+          <span class="saas-eyebrow">DELIVERY WORKFLOW</span>
+          <h2>From idea to production in four clear stages.</h2>
+        </div>
+        <div class="workflow-grid">
+          {workflow.map((item) => (
+            <div class="workflow-card">
+              <span class="workflow-step">{item.step}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div class="cap-cta-strip" data-reveal>
@@ -58,7 +130,23 @@ import { withBase } from '../utils/url';
           <p>Direct engineering response within 24 hours.</p>
         </div>
         <a href={withBase('/contact')} class="saas-btn-primary">
-          Start a Project →
+          Start a Project
+          <svg
+            class="btn-arrow-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </a>
       </div>
     </div>
@@ -67,64 +155,186 @@ import { withBase } from '../utils/url';
 
 <style>
   .cap-page {
+    position: relative;
+    overflow: hidden;
     padding: var(--space-xl) 0 var(--space-4xl);
     background-color: var(--bg-canvas);
   }
+
+  .cap-page::before {
+    content: '';
+    position: absolute;
+    width: 520px;
+    height: 300px;
+    top: -80px;
+    right: 8%;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 108, 0, 0.36) 0%,
+      rgba(255, 150, 50, 0.12) 55%,
+      transparent 100%
+    );
+    filter: blur(64px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cap-page .site-container {
+    position: relative;
+    z-index: 1;
+  }
+
   .cap-page-head {
     max-width: 68ch;
     margin-bottom: var(--space-2xl);
   }
+
   .cap-page-title {
     margin-top: 10px;
     font-size: clamp(2.4rem, 5vw, 4.2rem);
     margin-bottom: var(--space-m);
   }
+
   .title-muted {
     display: block;
     color: var(--text-muted);
   }
+
   .cap-page-lead {
-    font-size: var(--step-1);
+    font-size: 1.15rem;
     color: var(--text-secondary);
   }
+
   .cap-feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: var(--space-2xl);
+    gap: var(--space-m);
+    margin-bottom: var(--space-3xl);
   }
+
   .cap-feature-card {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-xl);
-    padding: var(--space-xl);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
   }
-  .cap-feature-card h3 {
-    font-size: 1.45rem;
-  }
-  .cap-cta-strip {
-    background-color: var(--bg-inverse);
-    color: var(--text-on-inverse);
-    border-radius: var(--radius-xl);
-    padding: var(--space-xl);
-    display: flex;
+
+  .card-icon {
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 108, 0, 0.1);
+    color: var(--accent-primary);
+    margin-bottom: var(--space-m);
+  }
+
+  .cap-feature-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .cap-feature-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  .workflow-block {
+    margin-bottom: var(--space-3xl);
+  }
+
+  .workflow-head {
+    margin-bottom: var(--space-l);
+  }
+
+  .workflow-head h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    letter-spacing: -0.03em;
+    margin-top: 8px;
+  }
+
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-m);
+  }
+
+  .workflow-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+  }
+
+  .workflow-step {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .workflow-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  .workflow-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .cap-cta-strip {
+    display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: var(--space-l);
+    padding: var(--space-xl);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
   }
+
   .cap-cta-strip h2 {
-    font-size: 1.75rem;
-    color: var(--text-on-inverse);
+    font-size: 1.4rem;
+    margin-bottom: 4px;
   }
+
   .cap-cta-strip p {
-    color: var(--text-on-inverse-muted);
+    color: var(--text-secondary);
   }
-  @media (max-width: 900px) {
+
+  .saas-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-arrow-icon {
+    transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .saas-btn-primary:hover .btn-arrow-icon {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 960px) {
     .cap-feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .workflow-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .workflow-grid {
       grid-template-columns: 1fr;
     }
   }

@@ -60,7 +60,7 @@ export const siteConfig: SiteConfig = {
     code: 'STATUS 503',
   },
   contact: {
-    email: 'teqniqks@gmail.com',
+    email: 'contact@teqniqks.com',
     phone: '+94 070 3661664',
     github: 'https://github.com/Teqniqks',
     linkedin: '',

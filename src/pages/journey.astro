@@ -1,6 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../utils/url';
+
+const pillars = [
+  {
+    eyebrow: '01 · ARCHITECTURE',
+    title: 'Product & UI Systems',
+    body: 'Tokenized design systems, responsive layouts, and clear user flows built for speed and accessibility from day one.',
+  },
+  {
+    eyebrow: '02 · ENGINEERING',
+    title: 'Full-Stack & APIs',
+    body: 'Multi-tenant SaaS applications, role-based portals, and clean REST or webhook integrations with zero bloated templates.',
+  },
+  {
+    eyebrow: '03 · OWNERSHIP',
+    title: 'Edge Launch & Handover',
+    body: 'Sub-second static and edge deployments with 100% source code ownership, documentation, and zero vendor lock-in.',
+  },
+];
+
+const audiences = [
+  {
+    label: 'COMPANIES',
+    title: 'Custom SaaS & Portals',
+    body: 'Internal tools, multi-tenant platforms, and customer dashboards tailored to your exact operational workflows.',
+  },
+  {
+    label: 'BUSINESSES',
+    title: 'High-Speed Websites',
+    body: 'Conversion-focused marketing sites engineered for sub-second 4G paint, clean SEO, and zero tracking cookies.',
+  },
+  {
+    label: 'FOUNDERS',
+    title: 'MVP Launch Kits',
+    body: 'Rapid product design and full-stack buildouts so you can validate, onboard users, and scale without technical debt.',
+  },
+];
 ---
 
 <BaseLayout
@@ -8,13 +44,13 @@ import { withBase } from '../utils/url';
   description="How Teqniqks builds fast, privacy-first SaaS platforms and websites for companies, businesses, and founders."
   canonicalPath="/journey"
 >
-  <section class="journey-section">
+  <section class="about-section">
     <div class="site-container">
       <div class="page-header" data-reveal>
         <span class="saas-eyebrow">ABOUT TEQNIQKS</span>
         <h1 class="page-title">
-          Built to eliminate software bloat,
-          <span class="title-muted">one launch at a time.</span>
+          Software &amp; web engineering,
+          <span class="title-muted">built for speed and clarity.</span>
         </h1>
         <p class="page-lead">
           Teqniqks is an independent software and design platform helping companies, growing
@@ -22,47 +58,54 @@ import { withBase } from '../utils/url';
         </p>
       </div>
 
-      <div class="timeline-stack">
-        <div class="timeline-node" data-reveal>
-          <div class="node-aside">
-            <span class="node-year">2022 - 2023</span>
-            <span class="node-tag">FOUNDATION</span>
-          </div>
-          <div class="node-card">
-            <h2 class="node-title">Performance First</h2>
-            <p>
-              Frustrated by heavy multi-megabyte web templates failing on real mobile networks, we
-              focused on lean architectures that render in under a second.
-            </p>
-          </div>
+      <div class="metrics-strip" data-reveal>
+        <div class="metric-cell">
+          <span class="metric-value">&lt; 0.8s</span>
+          <span class="metric-label">4G edge first paint</span>
         </div>
-
-        <div class="timeline-node" data-reveal style="--reveal-delay: 80ms;">
-          <div class="node-aside">
-            <span class="node-year">2024 - 2025</span>
-            <span class="node-tag">UNIFIED CRAFT</span>
-          </div>
-          <div class="node-card">
-            <h2 class="node-title">Engineering Meets Design</h2>
-            <p>
-              We combined full-stack web engineering, tokenized UI systems, and 60fps product motion
-              into a single streamlined delivery team with zero outsourcing.
-            </p>
-          </div>
+        <div class="metric-cell">
+          <span class="metric-value">100%</span>
+          <span class="metric-label">Source code ownership</span>
         </div>
+        <div class="metric-cell">
+          <span class="metric-value">0 KB</span>
+          <span class="metric-label">Tracking cookies or bloat</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-value">24h</span>
+          <span class="metric-label">Direct engineer response</span>
+        </div>
+      </div>
 
-        <div class="timeline-node" data-reveal style="--reveal-delay: 160ms;">
-          <div class="node-aside">
-            <span class="node-year">2026 - PRESENT</span>
-            <span class="node-tag">SAAS PLATFORM</span>
-          </div>
-          <div class="node-card">
-            <h2 class="node-title">Solutions for Every Stage</h2>
-            <p>
-              Today, Teqniqks partners directly with companies, businesses, and individuals to
-              deliver custom SaaS platforms, high-converting websites, and cohesive brand kits.
-            </p>
-          </div>
+      <div class="about-block" data-reveal>
+        <div class="block-header">
+          <span class="saas-eyebrow">HOW WE DELIVER</span>
+          <h2 class="block-title">One streamlined team from spec to launch.</h2>
+        </div>
+        <div class="three-col-grid">
+          {pillars.map((item) => (
+            <div class="surface-card">
+              <span class="card-eyebrow">{item.eyebrow}</span>
+              <h3 class="card-title">{item.title}</h3>
+              <p class="card-body">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="about-block" data-reveal>
+        <div class="block-header">
+          <span class="saas-eyebrow">WHO WE SERVE</span>
+          <h2 class="block-title">Built for every stage of growth.</h2>
+        </div>
+        <div class="three-col-grid">
+          {audiences.map((item) => (
+            <div class="surface-card">
+              <span class="card-eyebrow">{item.label}</span>
+              <h3 class="card-title">{item.title}</h3>
+              <p class="card-body">{item.body}</p>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -72,7 +115,23 @@ import { withBase } from '../utils/url';
           <p>Share your scope and get a direct response within 24 hours.</p>
         </div>
         <a href={withBase('/contact')} class="saas-btn-primary">
-          Start a Project →
+          Start a Project
+          <svg
+            class="btn-arrow-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </a>
       </div>
     </div>
@@ -80,89 +139,171 @@ import { withBase } from '../utils/url';
 </BaseLayout>
 
 <style>
-  .journey-section {
+  .about-section {
+    position: relative;
+    overflow: hidden;
     padding: var(--space-3xl) 0 var(--space-4xl);
     background-color: var(--bg-canvas);
   }
+
+  .about-section::before {
+    content: '';
+    position: absolute;
+    width: 520px;
+    height: 300px;
+    top: -80px;
+    right: 8%;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle,
+      rgba(255, 108, 0, 0.38) 0%,
+      rgba(255, 150, 50, 0.14) 55%,
+      transparent 100%
+    );
+    filter: blur(64px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .about-section .site-container {
+    position: relative;
+    z-index: 1;
+  }
+
   .page-header {
     margin-bottom: var(--space-2xl);
     max-width: 68ch;
   }
+
   .page-title {
-    margin-top: 10px;
-    font-size: clamp(2.4rem, 5vw, 4.2rem);
-    margin-bottom: var(--space-m);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    margin: 12px 0 18px;
   }
+
   .title-muted {
     display: block;
     color: var(--text-muted);
   }
+
   .page-lead {
-    font-size: var(--step-1);
+    font-size: 1.125rem;
     color: var(--text-secondary);
   }
-  .timeline-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-l);
+
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-m);
     margin-bottom: var(--space-3xl);
   }
-  .timeline-node {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: var(--space-xl);
-    align-items: start;
-  }
-  .node-aside {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding-top: var(--space-xs);
-  }
-  .node-year {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    color: var(--text-primary);
-    font-weight: 700;
-  }
-  .node-tag {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--accent-strong);
-    font-weight: 700;
-  }
-  .node-card {
+
+  .metric-cell {
     background-color: var(--bg-surface);
     border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-xl);
-    padding: var(--space-xl);
-  }
-  .node-title {
-    font-size: var(--step-2);
-    margin-bottom: var(--space-xs);
-  }
-  .about-cta-box {
-    background-color: var(--bg-inverse);
-    color: var(--text-on-inverse);
-    border-radius: var(--radius-xl);
-    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--accent-primary);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .about-block {
+    margin-bottom: var(--space-3xl);
+  }
+
+  .block-header {
+    margin-bottom: var(--space-l);
+  }
+
+  .block-title {
+    font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+    letter-spacing: -0.03em;
+    margin-top: 8px;
+  }
+
+  .three-col-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-m);
+  }
+
+  .surface-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+  }
+
+  .card-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-primary);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+
+  .card-body {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+
+  .about-cta-box {
+    display: flex;
     justify-content: space-between;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: var(--space-l);
+    padding: var(--space-xl);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
   }
+
   .about-cta-box h2 {
-    font-size: 1.75rem;
-    color: var(--text-on-inverse);
+    font-size: 1.4rem;
+    margin-bottom: 4px;
   }
+
   .about-cta-box p {
-    color: var(--text-on-inverse-muted);
+    color: var(--text-secondary);
   }
-  @media (max-width: 768px) {
-    .timeline-node {
+
+  @media (max-width: 900px) {
+    .metrics-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .three-col-grid {
       grid-template-columns: 1fr;
-      gap: var(--space-s);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .metrics-strip {
+      grid-template-columns: 1fr;
     }
   }
 </style>

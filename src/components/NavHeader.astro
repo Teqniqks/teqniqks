@@ -9,50 +9,27 @@ interface Props {
 const { currentPath = '/' } = Astro.props;
 const currentYear = new Date().getFullYear();
 
-const capabilityTabs = [
+const capabilities = [
   {
-    id: 'saas',
-    label: 'SaaS & Web Apps',
-    kicker: '01 · CUSTOM SOFTWARE',
-    title: 'Full-Stack SaaS & Web Platforms',
-    summary:
-      'Multi-tenant SaaS products, client portals, dashboards, and clean APIs engineered for reliability and speed.',
+    label: 'FOR COMPANIES',
+    title: 'SaaS Applications',
+    summary: 'Custom web apps, dashboards, and client portals built for your workflows.',
+    cta: 'View architecture →',
     href: withBase('/process'),
-    cta: 'Explore SaaS & Web Engineering',
-    highlights: ['Multi-Tenant Apps', 'Client Portals & APIs', 'Sub-0.8s Edge Delivery'],
   },
   {
-    id: 'websites',
-    label: 'Business Websites',
-    kicker: '02 · WEB PRESENCE',
-    title: 'High-Converting Websites',
-    summary:
-      'Fast, responsive marketing and product websites tailored for companies, local businesses, and founders.',
-    href: withBase('/process'),
-    cta: 'Explore Website Builds',
-    highlights: ['Sub-Second 4G Paint', 'Zero-Cookie Privacy', 'WCAG AA Accessible'],
+    label: 'FOR BUSINESSES',
+    title: 'Business Websites',
+    summary: 'Fast, mobile-ready websites engineered to convert visitors into customers.',
+    cta: 'Explore solutions →',
+    href: withBase('/#solutions'),
   },
   {
-    id: 'portals',
-    label: 'Client Portals & APIs',
-    kicker: '03 · WORKFLOWS',
-    title: 'Portals, Dashboards & Integrations',
-    summary:
-      'Role-based customer portals, internal operations tools, and clean API integrations built for daily reliability.',
-    href: withBase('/process'),
-    cta: 'Explore Portal Builds',
-    highlights: ['Role-Based Auth', 'REST & Webhooks', 'Clean Data Flows'],
-  },
-  {
-    id: 'redesign',
-    label: 'Platform Modernization',
-    kicker: '04 · PERFORMANCE',
-    title: 'Speed & Architecture Upgrades',
-    summary:
-      'Transform slow, bloated websites into crisp, sub-second SaaS-grade web experiences with zero tracker overhead.',
-    href: withBase('/process'),
-    cta: 'Explore Modernization',
-    highlights: ['Sub-0.8s Paint', 'Mobile-First UI', 'Zero Bloat'],
+    label: 'UPGRADES',
+    title: 'Speed & Modernization',
+    summary: 'Upgrade slow or outdated platforms into sub-second, maintainable systems.',
+    cta: 'See packages →',
+    href: withBase('/#packages'),
   },
 ];
 ---
@@ -72,7 +49,7 @@ const capabilityTabs = [
   <div class="header-inner">
     <a href={withBase('/')} class="brand-link" aria-label="Teqniqks Home">
       <img
-        src={withBase('/Logo/teqniqks-logo-transparent-light.svg')}
+        src={withBase('/Logo/teqniqks-logo-transparent-light.avif')}
         alt="Teqniqks"
         class="brand-logo-img"
         width="108"
@@ -112,26 +89,6 @@ const capabilityTabs = [
             Packages
           </a>
         </li>
-        <li class="nav-item">
-          <button
-            type="button"
-            class="nav-trigger"
-            aria-expanded="false"
-            aria-controls="megaMenuResources"
-            data-mega-trigger="megaMenuResources"
-          >
-            <span>Resources</span>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path
-                d="M3 4.5L6 7.5L9 4.5"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </li>
       </ul>
     </nav>
 
@@ -140,7 +97,12 @@ const capabilityTabs = [
         About
       </a>
       <a href={withBase('/contact')} class="header-primary-btn">
-        Start a Project
+        <span class="btn-text-mask">
+          <span class="btn-text-track">
+            <span>Start a Project</span>
+            <span aria-hidden="true">Start a Project</span>
+          </span>
+        </span>
       </a>
     </div>
 
@@ -158,57 +120,74 @@ const capabilityTabs = [
     </button>
   </div>
 
-  <!-- Mega-Menu 1: Capabilities -->
+  <!-- Mega-Menu 1: Capabilities (SaaS 3-Card Grid) -->
   <div class="mega-panel" id="megaMenuCapabilities" hidden>
-    <div class="mega-inner mega-capabilities-grid">
-      <div class="mega-tab-rail" role="tablist" aria-label="Capability Disciplines">
-        {capabilityTabs.map((tab, idx) => (
-          <button
-            type="button"
-            role="tab"
-            class={`mega-tab-btn ${idx === 0 ? 'is-active' : ''}`}
-            aria-selected={idx === 0 ? 'true' : 'false'}
-            data-cap-tab={tab.id}
-          >
-            <span class="mega-tab-kicker">{tab.kicker}</span>
-            <span class="mega-tab-label">{tab.label}</span>
-          </button>
-        ))}
-      </div>
-
-      <div class="mega-detail-stage">
-        {capabilityTabs.map((tab, idx) => (
-          <div
-            class={`mega-tab-panel ${idx === 0 ? 'is-active' : ''}`}
-            data-cap-panel={tab.id}
-            hidden={idx !== 0}
-          >
-            <span class="accent-bar-top"></span>
-            <h3 class="mega-panel-title">{tab.title}</h3>
-            <p class="mega-panel-desc">{tab.summary}</p>
-            <div class="mega-chip-row">
-              {tab.highlights.map((item) => (
-                <span class="mega-chip">{item}</span>
-              ))}
-            </div>
-            <a href={tab.href} class="saas-btn-outline mega-panel-cta">
-              {tab.cta} <span aria-hidden="true">→</span>
-            </a>
+    <div class="mega-inner mega-simple-grid">
+      {capabilities.map((item, idx) => (
+        <a href={item.href} class="mega-resource-card">
+          <div class="mega-card-top">
+            <span class="mega-card-icon" aria-hidden="true">
+              {idx === 0 && (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <rect
+                    x="1.5"
+                    y="2.5"
+                    width="13"
+                    height="11"
+                    rx="1.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                  <path d="M1.5 6H14.5M5.5 6V13.5" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              )}
+              {idx === 1 && (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+                  <path
+                    d="M2 8H14M8 2C9.7 3.8 10.5 5.8 10.5 8C10.5 10.2 9.7 12.2 8 14C6.3 12.2 5.5 10.2 5.5 8C5.5 5.8 6.3 3.8 8 2Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                </svg>
+              )}
+              {idx === 2 && (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M9 1.5L3.5 9H8L7 14.5L12.5 7H8L9 1.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              )}
+            </span>
+            <span class="saas-eyebrow">{item.label}</span>
           </div>
-        ))}
-      </div>
-
-      <aside class="mega-promo-card">
-        <span class="saas-tag is-accent">FOR YOUR BUSINESS</span>
-        <h4 class="promo-title">From Brief to Live in Weeks</h4>
-        <p class="promo-copy">
-          Direct collaboration with our engineering and design team, with no agency handoffs, no
-          bloated templates, and full ownership.
-        </p>
-        <a href={withBase('/contact')} class="promo-cta">
-          Request a Quote <span aria-hidden="true">→</span>
+          <strong>{item.title}</strong>
+          <span class="mega-card-summary">{item.summary}</span>
+          <span class="mega-card-cta">
+            {item.cta.replace(' →', '')}
+            <svg
+              class="mega-cta-arrow"
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
         </a>
-      </aside>
+      ))}
     </div>
   </div>
 
@@ -409,8 +388,8 @@ const capabilityTabs = [
     margin: 0 auto;
     height: 72px;
     padding: 0 var(--gutter);
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 20px;
   }
@@ -420,6 +399,7 @@ const capabilityTabs = [
     align-items: center;
     text-decoration: none;
     flex-shrink: 0;
+    justify-self: start;
   }
 
   .brand-logo-img {
@@ -431,6 +411,7 @@ const capabilityTabs = [
   .desktop-nav {
     display: flex;
     align-items: center;
+    justify-self: center;
   }
 
   .nav-pill-group {
@@ -484,6 +465,7 @@ const capabilityTabs = [
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
+    justify-self: end;
   }
 
   .header-secondary-btn {
@@ -502,21 +484,37 @@ const capabilityTabs = [
   }
 
   .header-primary-btn {
+    display: inline-flex;
+    align-items: center;
     padding: 10px 20px;
     border-radius: var(--radius-pill);
     background-color: var(--accent-primary);
     color: var(--text-on-inverse);
     font-size: 0.875rem;
     font-weight: 600;
-    transition:
-      background-color 150ms ease,
-      transform 150ms ease;
+    transition: background-color 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .header-primary-btn:hover {
     background-color: var(--accent-hover);
     color: var(--text-on-inverse);
-    transform: translateY(-1px);
+  }
+
+  .btn-text-mask {
+    display: block;
+    overflow: hidden;
+    height: 1.3em;
+    line-height: 1.3;
+  }
+
+  .btn-text-track {
+    display: flex;
+    flex-direction: column;
+    transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .header-primary-btn:hover .btn-text-track {
+    transform: translateY(-50%);
   }
 
   .mega-panel {
@@ -535,11 +533,10 @@ const capabilityTabs = [
     margin: 0 auto;
   }
 
-  .mega-capabilities-grid {
+  .mega-simple-grid {
     display: grid;
-    grid-template-columns: 270px 1fr 310px;
-    gap: var(--space-xl);
-    align-items: stretch;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
   }
 
   .mega-tab-rail {
@@ -678,15 +675,37 @@ const capabilityTabs = [
     background-color: var(--bg-canvas);
     border: 1px solid var(--border-hairline);
     border-radius: var(--radius-md);
-    padding: 18px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    transition: border-color 150ms ease;
+    gap: 8px;
+    transition:
+      border-color 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .mega-resource-card:hover {
     border-color: var(--accent-primary);
+    box-shadow: 0 8px 24px rgba(17, 19, 24, 0.05);
+  }
+
+  .mega-card-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .mega-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 108, 0, 0.1);
+    color: var(--accent-primary);
+    flex-shrink: 0;
   }
 
   .mega-resource-card strong {
@@ -695,10 +714,29 @@ const capabilityTabs = [
     color: var(--text-primary);
   }
 
-  .mega-resource-card span:last-child {
-    font-size: 0.8125rem;
+  .mega-card-summary {
+    font-size: 0.85rem;
     color: var(--text-secondary);
     line-height: 1.5;
+  }
+
+  .mega-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+
+  .mega-cta-arrow {
+    transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .mega-resource-card:hover .mega-cta-arrow {
+    transform: translateX(3px);
   }
 
   .mobile-toggle {
@@ -773,6 +811,10 @@ const capabilityTabs = [
   }
 
   @media (max-width: 1024px) {
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+    }
     .desktop-nav,
     .header-actions {
       display: none;

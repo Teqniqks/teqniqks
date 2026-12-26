@@ -21,7 +21,23 @@ import { withBase } from '../utils/url';
 
     <div class="hero-cta-row saas-animate-in" style="--anim-delay: 160ms;">
       <a href={withBase('/#contact')} class="saas-btn-primary hero-primary-cta">
-        Start a Project <span aria-hidden="true">→</span>
+        Start a Project
+        <svg
+          class="btn-arrow-icon"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </a>
       <a href={withBase('/#packages')} class="saas-btn-outline">
         View Packages
@@ -29,212 +45,48 @@ import { withBase } from '../utils/url';
     </div>
 
     <div class="hero-stat-pair saas-animate-in" style="--anim-delay: 220ms;">
-      <span>
-        <strong>&lt; 0.8s</strong> 4G static paint
+      <span class="stat-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M9 1.5L3.5 9H8L7 14.5L12.5 7H8L9 1.5Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <strong>Sub-second</strong> load speed
       </span>
-      <span class="stat-sep" aria-hidden="true">
-        |
+      <span class="stat-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M8 1.5L2.5 4V7.5C2.5 11 4.8 13.8 8 14.5C11.2 13.8 13.5 11 13.5 7.5V4L8 1.5Z"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <strong>Privacy-first</strong> zero cookies
       </span>
-      <span>
-        <strong>0 KB</strong> tracking cookies
-      </span>
-      <span class="stat-sep" aria-hidden="true">
-        |
-      </span>
-      <span>
+      <span class="stat-pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
+          <path
+            d="M8 4.5V8L10.5 9.5"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
         <strong>24h</strong> direct engineer reply
       </span>
-    </div>
-
-    <!-- Interactive SaaS Audience Blueprint Switcher (Replaces stacked table) -->
-    <div class="workspace-outer saas-animate-in" style="--anim-delay: 280ms;">
-      <div class="workspace-window">
-        <div class="workspace-header">
-          <div class="ws-brand">
-            <img
-              src={withBase('/Logo/teqniqks-logo-transparent-light.svg')}
-              alt="Teqniqks"
-              class="ws-brand-logo"
-              width="86"
-              height="38"
-            />
-            <span>Platform Preview</span>
-          </div>
-
-          <div class="ws-tabs" role="tablist" aria-label="Select audience blueprint">
-            <button
-              type="button"
-              role="tab"
-              class="ws-tab is-active"
-              aria-selected="true"
-              data-wb-tab="companies"
-            >
-              For Companies
-            </button>
-            <button
-              type="button"
-              role="tab"
-              class="ws-tab"
-              aria-selected="false"
-              data-wb-tab="businesses"
-            >
-              For Businesses
-            </button>
-            <button
-              type="button"
-              role="tab"
-              class="ws-tab"
-              aria-selected="false"
-              data-wb-tab="founders"
-            >
-              For Individuals
-            </button>
-          </div>
-
-          <span class="ws-status-pill">Accepting New Builds</span>
-        </div>
-
-        <div class="ws-showcase-stage">
-          <!-- Panel 1: Companies -->
-          <div class="wb-panel is-active" data-wb-panel="companies">
-            <div class="blueprint-grid">
-              <div class="bp-summary">
-                <span class="saas-tag">CUSTOM SAAS &amp; PORTALS</span>
-                <h2>Multi-tenant web platforms built to scale</h2>
-                <p>
-                  Full-stack SaaS applications, role-based dashboards, and clean API integrations
-                  tailored to your company's exact workflows.
-                </p>
-                <a href={withBase('/contact')} class="bp-link">
-                  Scope a Company Build →
-                </a>
-              </div>
-              <div class="bp-metrics-cards">
-                <div class="bp-card">
-                  <span>DELIVERY WINDOW</span>
-                  <strong>4 - 8 Weeks</strong>
-                </div>
-                <div class="bp-card">
-                  <span>ARCHITECTURE</span>
-                  <strong>Full-Stack + API</strong>
-                </div>
-                <div class="bp-card">
-                  <span>CODE OWNERSHIP</span>
-                  <strong>100% Yours</strong>
-                </div>
-                <div class="bp-card">
-                  <span>PERFORMANCE</span>
-                  <strong>&lt; 0.8s Edge</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 2: Businesses -->
-          <div class="wb-panel" data-wb-panel="businesses" hidden>
-            <div class="blueprint-grid">
-              <div class="bp-summary">
-                <span class="saas-tag is-accent">BUSINESS WEBSITES</span>
-                <h2>High-converting websites that load instantly</h2>
-                <p>
-                  Sub-second marketing websites, booking flows, and product showcases engineered
-                  with zero tracker bloat and full mobile responsiveness.
-                </p>
-                <a href={withBase('/contact')} class="bp-link">
-                  Request Website Quote →
-                </a>
-              </div>
-              <div class="bp-metrics-cards">
-                <div class="bp-card">
-                  <span>DELIVERY WINDOW</span>
-                  <strong>2 - 3 Weeks</strong>
-                </div>
-                <div class="bp-card">
-                  <span>PRIVACY</span>
-                  <strong>0 Cookies</strong>
-                </div>
-                <div class="bp-card">
-                  <span>ACCESSIBILITY</span>
-                  <strong>WCAG AA</strong>
-                </div>
-                <div class="bp-card">
-                  <span>MOBILE SPEED</span>
-                  <strong>4G Optimized</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 3: Individuals -->
-          <div class="wb-panel" data-wb-panel="founders" hidden>
-            <div class="blueprint-grid">
-              <div class="bp-summary">
-                <span class="saas-tag">MVP &amp; FOUNDER SITES</span>
-                <h2>Turn your idea into a live web product</h2>
-                <p>
-                  Rapid MVP launches, product landing pages, and personal web platforms built
-                  directly with engineers—no agency layers or delays.
-                </p>
-                <a href={withBase('/contact')} class="bp-link">
-                  Launch Your Idea →
-                </a>
-              </div>
-              <div class="bp-metrics-cards">
-                <div class="bp-card">
-                  <span>FIRST REPLY</span>
-                  <strong>&lt; 24 Hours</strong>
-                </div>
-                <div class="bp-card">
-                  <span>WEEKLY PROGRESS</span>
-                  <strong>Live Staging</strong>
-                </div>
-                <div class="bp-card">
-                  <span>HOSTING</span>
-                  <strong>Zero Bloat</strong>
-                </div>
-                <div class="bp-card">
-                  <span>HANDOVER</span>
-                  <strong>Documented</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="workspace-step-bar">
-          <span class="step-pill">01 Share your goals</span>
-          <span class="step-line" aria-hidden="true"></span>
-          <span class="step-pill is-highlight">02 We design &amp; engineer</span>
-          <span class="step-line" aria-hidden="true"></span>
-          <span class="step-pill">03 Launch &amp; scale</span>
-        </div>
-      </div>
     </div>
   </div>
 </section>
 
 <script>
-  const wbTabs = Array.from(document.querySelectorAll('[data-wb-tab]'));
-  const wbPanels = Array.from(document.querySelectorAll('[data-wb-panel]'));
-
-  wbTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.getAttribute('data-wb-tab');
-      wbTabs.forEach((t) => {
-        const active = t.getAttribute('data-wb-tab') === target;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      wbPanels.forEach((p) => {
-        if (p instanceof HTMLElement) {
-          const active = p.getAttribute('data-wb-panel') === target;
-          p.classList.toggle('is-active', active);
-          p.hidden = !active;
-        }
-      });
-    });
-  });
-
   const rotator = document.getElementById('heroWordRotator');
   if (rotator && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const words = ['companies.', 'businesses.', 'founders.'];
@@ -252,12 +104,52 @@ import { withBase } from '../utils/url';
 
 <style>
   .saas-hero {
+    position: relative;
+    overflow: hidden;
     background-color: var(--bg-canvas);
-    padding: clamp(3rem, 6vw, 5rem) 0 clamp(3.5rem, 6vw, 5rem);
+    padding: clamp(4rem, 8vw, 7rem) 0 clamp(3.5rem, 6vw, 5.5rem);
     border-bottom: 1px solid var(--border-hairline);
   }
 
+  .saas-hero::before,
+  .saas-hero::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    border-radius: 999px;
+    filter: blur(64px);
+    z-index: 0;
+  }
+
+  .saas-hero::before {
+    width: 520px;
+    height: 340px;
+    top: -100px;
+    left: 12%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 108, 0, 0.42) 0%,
+      rgba(255, 160, 64, 0.16) 55%,
+      transparent 100%
+    );
+  }
+
+  .saas-hero::after {
+    width: 460px;
+    height: 300px;
+    top: -40px;
+    right: 10%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 145, 45, 0.34) 0%,
+      rgba(255, 108, 0, 0.12) 55%,
+      transparent 100%
+    );
+  }
+
   .hero-container {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -266,7 +158,7 @@ import { withBase } from '../utils/url';
 
   .hero-display-title {
     font-family: var(--font-display);
-    font-size: clamp(2.75rem, 6.2vw, 5.15rem);
+    font-size: clamp(2.75rem, 6.2vw, 5.25rem);
     font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.04em;
@@ -284,13 +176,13 @@ import { withBase } from '../utils/url';
     display: inline-block;
     color: var(--accent-primary);
     transition:
-      opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 420ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      transform 420ms cubic-bezier(0.25, 0.1, 0.25, 1);
   }
 
   .hero-word-rotator.is-swapping {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(8px);
   }
 
   .hero-sub {
@@ -311,6 +203,17 @@ import { withBase } from '../utils/url';
 
   .hero-primary-cta {
     padding: 14px 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-arrow-icon {
+    transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .hero-primary-cta:hover .btn-arrow-icon {
+    transform: translateX(4px);
   }
 
   .hero-stat-pair {
@@ -318,10 +221,24 @@ import { withBase } from '../utils/url';
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
     font-size: 0.875rem;
-    color: var(--text-muted);
-    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+    color: var(--text-secondary);
+  }
+
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-pill);
+  }
+
+  .stat-pill svg {
+    color: var(--accent-primary);
+    flex-shrink: 0;
   }
 
   .hero-stat-pair strong {
@@ -332,199 +249,5 @@ import { withBase } from '../utils/url';
 
   .stat-sep {
     color: var(--border-hairline-bright);
-  }
-
-  .workspace-outer {
-    width: 100%;
-    max-width: 1040px;
-    padding: 16px;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-xl);
-  }
-
-  .workspace-window {
-    background-color: var(--bg-canvas);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    text-align: left;
-  }
-
-  .workspace-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--border-hairline);
-  }
-
-  .ws-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .ws-brand-logo {
-    height: 32px;
-    width: auto;
-    display: block;
-  }
-
-  .ws-brand span {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-
-  .ws-tabs {
-    display: inline-flex;
-    gap: 4px;
-    padding: 4px;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-pill);
-  }
-
-  .ws-tab {
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    border: none;
-    background: transparent;
-    font-family: var(--font-body);
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition:
-      background-color 150ms ease,
-      color 150ms ease;
-  }
-
-  .ws-tab.is-active {
-    background-color: var(--bg-inverse);
-    color: var(--text-on-inverse);
-  }
-
-  .ws-status-pill {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: var(--radius-pill);
-    background-color: var(--accent-muted);
-    color: var(--accent-strong);
-  }
-
-  .ws-showcase-stage {
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-  }
-
-  .blueprint-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: clamp(1.5rem, 3vw, 2.5rem);
-    align-items: center;
-  }
-
-  .bp-summary h2 {
-    font-size: clamp(1.6rem, 2.8vw, 2.25rem);
-    margin: 12px 0 10px;
-  }
-
-  .bp-summary p {
-    font-size: 0.95rem;
-    max-width: 44ch;
-    margin-bottom: 16px;
-  }
-
-  .bp-link {
-    font-weight: 700;
-    font-size: 0.9rem;
-    color: var(--accent-strong);
-  }
-
-  .bp-metrics-cards {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .bp-card {
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .bp-card span {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--accent-strong);
-  }
-
-  .bp-card strong {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .workspace-step-bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 12px 20px;
-    background-color: var(--bg-surface);
-    border-top: 1px solid var(--border-hairline);
-    flex-wrap: wrap;
-  }
-
-  .step-pill {
-    padding: 5px 14px;
-    border-radius: var(--radius-pill);
-    background-color: var(--bg-canvas);
-    border: 1px solid var(--border-hairline);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-  }
-
-  .step-pill.is-highlight {
-    background-color: var(--accent-primary);
-    border-color: var(--accent-primary);
-    color: var(--text-on-inverse);
-  }
-
-  .step-line {
-    width: 24px;
-    height: 1px;
-    background-color: var(--border-hairline-bright);
-  }
-
-  @media (max-width: 860px) {
-    .blueprint-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .workspace-outer {
-      padding: 8px;
-    }
-    .bp-metrics-cards {
-      grid-template-columns: 1fr;
-    }
-    .step-line {
-      display: none;
-    }
   }
 </style>
