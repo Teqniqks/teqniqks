@@ -2,15 +2,12 @@ import { expect, test } from '@playwright/test';
 import { HomePage } from './pages/HomePage';
 
 const ROUTES: Array<{ path: string; expectedTitle: string }> = [
-  { path: '/', expectedTitle: 'Software & Design Dwelling / Teqniqks' },
-  { path: '/work', expectedTitle: 'Work & Production Systems / Teqniqks' },
-  { path: '/work/contexaforge', expectedTitle: 'ContexaForge / Teqniqks' },
-  { path: '/process', expectedTitle: 'Web Laboratory / Teqniqks' },
-  { path: '/themes', expectedTitle: 'Graphics Studio / Teqniqks' },
-  { path: '/motion', expectedTitle: 'Motion Bay / Teqniqks' },
-  { path: '/contributors', expectedTitle: 'Open Source Forge / Teqniqks' },
+  { path: '/', expectedTitle: 'Teqniqks · SaaS & Web Platform / Teqniqks' },
+  { path: '/process', expectedTitle: 'SaaS & Web Engineering / Teqniqks' },
+  { path: '/themes', expectedTitle: 'Brand & Design Systems / Teqniqks' },
+  { path: '/motion', expectedTitle: 'Product Motion & Launch Reels / Teqniqks' },
   { path: '/journal', expectedTitle: 'Journal & Technical Docs / Teqniqks' },
-  { path: '/journey', expectedTitle: 'The Journey / Teqniqks' },
+  { path: '/journey', expectedTitle: 'About Teqniqks / Teqniqks' },
   { path: '/contact', expectedTitle: 'Contact & Direct Engagement / Teqniqks' },
   { path: '/privacy', expectedTitle: 'Privacy & Data Architecture / Teqniqks' },
 ];
@@ -26,22 +23,6 @@ test.describe('Site navigation and route integrity', () => {
     }
   });
 
-  test('opens ContexaForge project dossier from Selected Work @regression', async ({ page }) => {
-    const home = new HomePage(page);
-    await home.goto();
-
-    const contexaLink = page.locator('a[href$="/work/contexaforge"]').first();
-    await contexaLink.scrollIntoViewIfNeeded();
-    await contexaLink.click();
-
-    await expect(page).toHaveURL(/\/work\/contexaforge\/?$/);
-    await expect(page.locator('#teqniqksScreenLoader')).toBeHidden();
-    await expect(page).toHaveTitle('ContexaForge / Teqniqks');
-    await expect(
-      page.getByRole('heading', { level: 1, name: 'ContexaForge', exact: true }),
-    ).toBeVisible();
-  });
-
   test('toggles mobile navigation drawer on mobile viewports @regression', async ({
     page,
     isMobile,
@@ -52,7 +33,9 @@ test.describe('Site navigation and route integrity', () => {
     await home.goto();
 
     await home.openMobileMenu();
-    await expect(home.mobileDrawer.getByRole('link', { name: 'WORK', exact: true })).toBeVisible();
+    await expect(
+      home.mobileDrawer.getByRole('link', { name: 'Solutions', exact: true }),
+    ).toBeVisible();
     await home.closeMobileMenu();
   });
 });

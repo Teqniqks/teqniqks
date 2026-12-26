@@ -1,0 +1,255 @@
+---
+import { withBase } from '../utils/url';
+---
+
+<section class="saas-hero" id="teqniqksHero" aria-labelledby="hero-heading">
+  <div class="site-container hero-container">
+    <h1 id="hero-heading" class="hero-display-title saas-animate-in" style="--anim-delay: 0ms;">
+      SaaS platforms and websites,
+      <span class="title-muted">
+        built for{' '}
+        <span class="hero-word-rotator" id="heroWordRotator">
+          companies.
+        </span>
+      </span>
+    </h1>
+
+    <p class="hero-sub saas-animate-in" style="--anim-delay: 90ms;">
+      We design and engineer custom SaaS web applications, client portals, and high-speed websites
+      for companies, growing businesses, and individual founders.
+    </p>
+
+    <div class="hero-cta-row saas-animate-in" style="--anim-delay: 160ms;">
+      <a href={withBase('/#contact')} class="saas-btn-primary hero-primary-cta">
+        Start a Project
+        <svg
+          class="btn-arrow-icon"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+      <a href={withBase('/#packages')} class="saas-btn-outline">
+        View Packages
+      </a>
+    </div>
+
+    <div class="hero-stat-pair saas-animate-in" style="--anim-delay: 220ms;">
+      <span class="stat-item">
+        <strong>Sub-second</strong> load speed
+      </span>
+      <span class="stat-sep" aria-hidden="true">
+        |
+      </span>
+      <span class="stat-item">
+        <strong>Privacy-first</strong> zero cookies
+      </span>
+      <span class="stat-sep" aria-hidden="true">
+        |
+      </span>
+      <span class="stat-item">
+        <strong>24h</strong> direct engineer reply
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const rotator = document.getElementById('heroWordRotator');
+  if (rotator && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = ['companies.', 'businesses.', 'founders.'];
+    let idx = 0;
+    window.setInterval(() => {
+      rotator.classList.add('is-swapping');
+      window.setTimeout(() => {
+        idx = (idx + 1) % words.length;
+        rotator.textContent = words[idx];
+        rotator.classList.remove('is-swapping');
+      }, 320);
+    }, 3200);
+  }
+</script>
+
+<style>
+  .saas-hero {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-canvas);
+    margin-top: -72px;
+    padding: calc(72px + clamp(4rem, 8vw, 7rem)) 0 clamp(3.5rem, 6vw, 5.5rem);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .saas-hero::before,
+  .saas-hero::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    border-radius: 999px;
+    filter: blur(64px);
+    z-index: 0;
+  }
+
+  .saas-hero::before {
+    width: 520px;
+    height: 340px;
+    top: -100px;
+    left: 12%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 108, 0, 0.42) 0%,
+      rgba(255, 160, 64, 0.16) 55%,
+      transparent 100%
+    );
+  }
+
+  .saas-hero::after {
+    width: 460px;
+    height: 300px;
+    top: -40px;
+    right: 10%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 145, 45, 0.34) 0%,
+      rgba(255, 108, 0, 0.12) 55%,
+      transparent 100%
+    );
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-display-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6.2vw, 5.25rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    max-width: 18ch;
+    margin-bottom: var(--space-m);
+  }
+
+  .title-muted {
+    display: block;
+    color: var(--text-muted);
+  }
+
+  .hero-word-rotator {
+    display: inline-block;
+    color: var(--accent-primary);
+    transition:
+      opacity 420ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      transform 420ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .hero-word-rotator.is-swapping {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    color: var(--text-secondary);
+    max-width: 56ch;
+    margin-bottom: var(--space-l);
+  }
+
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: var(--space-l);
+  }
+
+  .hero-primary-cta {
+    padding: 14px 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-arrow-icon {
+    transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .hero-primary-cta:hover .btn-arrow-icon {
+    transform: translateX(4px);
+  }
+
+  .hero-stat-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .stat-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .hero-stat-pair strong {
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .stat-sep {
+    color: var(--border-hairline-bright);
+  }
+
+  @media (max-width: 640px) {
+    .saas-hero {
+      margin-top: -72px;
+      padding: calc(72px + var(--space-xl)) 0 var(--space-xl);
+    }
+
+    .hero-display-title {
+      font-size: clamp(2.15rem, 9.5vw, 2.85rem);
+      line-height: 1.04;
+    }
+
+    .hero-cta-row {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-cta-row a {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-stat-pair {
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-sep {
+      display: none;
+    }
+  }
+</style>

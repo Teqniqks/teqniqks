@@ -1,0 +1,210 @@
+---
+import { withBase } from '../utils/url';
+
+const segments = [
+  {
+    tag: 'COMPANIES & ENTERPRISES',
+    title: 'Custom SaaS & Internal Platforms',
+    desc: 'Full-stack web applications, client portals, role-based dashboards, and API integrations built for scale and reliability.',
+    items: [
+      'Multi-tenant SaaS architectures',
+      'Custom dashboards & workflows',
+      'Edge-ready performance & security',
+    ],
+    href: withBase('/process'),
+    cta: 'Explore SaaS Engineering',
+  },
+  {
+    tag: 'GROWING BUSINESSES',
+    title: 'High-Converting Websites & Portals',
+    desc: 'Fast, responsive business websites, booking and product pages, and clean customer-facing web portals.',
+    items: [
+      'Sub-second static & edge websites',
+      'Clean UI systems built for conversion',
+      'Zero-cookie privacy & mobile speed',
+    ],
+    href: withBase('/process'),
+    cta: 'Explore Business Solutions',
+  },
+  {
+    tag: 'INDIVIDUALS & FOUNDERS',
+    title: 'Rapid MVP & Personal Launches',
+    desc: 'Turn your product idea or personal brand into a polished, live web presence without agency overhead or bloat.',
+    items: [
+      'Focused MVP scoping & launch',
+      'Clean portfolio & creator platforms',
+      'Direct collaboration from day one',
+    ],
+    href: withBase('/contact'),
+    cta: 'Launch Your Idea',
+  },
+];
+---
+
+<section class="audience-section" id="solutions" aria-labelledby="solutions-heading">
+  <div class="site-container">
+    <div class="audience-header" data-reveal>
+      <span class="saas-eyebrow">WHO WE BUILD FOR</span>
+      <h2 id="solutions-heading" class="audience-title">
+        Tailored solutions for
+        <span class="title-muted">every stage of growth.</span>
+      </h2>
+    </div>
+
+    <div class="audience-grid">
+      {segments.map((seg, idx) => (
+        <article class="audience-card" data-reveal style={`--reveal-delay: ${idx * 80}ms;`}>
+          <div class="aud-top">
+            <span class="accent-bar-top"></span>
+            <span class="aud-tag">{seg.tag}</span>
+          </div>
+
+          <h3 class="aud-card-title">{seg.title}</h3>
+          <p class="aud-card-desc">{seg.desc}</p>
+
+          <ul class="aud-list">
+            {seg.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+
+          <a href={seg.href} class="aud-link">
+            {seg.cta} <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .audience-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .audience-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .audience-title {
+    margin-top: 8px;
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  }
+
+  .title-muted {
+    display: block;
+    color: var(--text-muted);
+  }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .audience-card {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.5rem, 2.8vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .audience-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hairline-bright);
+  }
+
+  .aud-top {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .aud-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-strong);
+  }
+
+  .aud-card-title {
+    font-size: 1.5rem;
+    line-height: 1.12;
+  }
+
+  .aud-card-desc {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+  }
+
+  .aud-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-hairline);
+    margin-bottom: auto;
+  }
+
+  .aud-list li {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .aud-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background-color: var(--accent-primary);
+  }
+
+  .aud-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent-strong);
+    margin-top: 8px;
+  }
+
+  .aud-link span {
+    transition: transform 160ms ease;
+  }
+
+  .aud-link:hover span {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 960px) {
+    .audience-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .solutions-section {
+      padding: var(--space-2xl) 0;
+    }
+
+    .audience-card {
+      padding: var(--space-l);
+    }
+  }
+</style>

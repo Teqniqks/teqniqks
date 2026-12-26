@@ -1,0 +1,314 @@
+---
+import { siteConfig } from '../config/site';
+
+const { email, phone } = siteConfig.contact;
+const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
+
+const faqs = [
+  {
+    q: 'Who does Teqniqks build software and websites for?',
+    a: 'We partner with companies, growing businesses, and individual founders looking to launch custom SaaS platforms, customer portals, and fast business websites.',
+  },
+  {
+    q: 'How long does it take to launch a website or SaaS MVP?',
+    a: 'Focused marketing and business websites typically launch in 2 to 3 weeks. Custom SaaS applications and client portals ship in 4 to 8 weeks. Timelines may vary depending on your specific requirements and scope.',
+  },
+  {
+    q: 'How fast do you respond to new project inquiries?',
+    a: 'Within 24 hours directly from our engineering team. We scope your requirements clearly before any commitment.',
+  },
+  {
+    q: 'Do your websites include tracking cookies or bloated scripts?',
+    a: 'No. We build with self-hosted fonts, zero third-party ad pixels, and zero tracking cookies for sub-second speed and PDPA/GDPR compliance.',
+  },
+];
+---
+
+<section class="cta-section" id="contact" aria-labelledby="intake-heading">
+  <div class="site-container">
+    <div class="faq-strip" data-reveal>
+      <div class="faq-intro">
+        <span class="saas-eyebrow">COMMON QUESTIONS</span>
+        <h2 class="faq-heading">Clear answers before we start.</h2>
+      </div>
+      <div class="faq-grid">
+        {faqs.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-q">{item.q}</h3>
+            <p class="faq-a">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="inset-cta-banner" data-reveal>
+      <div class="banner-copy">
+        <span class="banner-kicker">START YOUR BUILD · DIRECT CONSULTATION</span>
+        <h2 id="intake-heading" class="banner-title">
+          Start a Project
+          <span class="banner-title-line">Inquiry</span>
+        </h2>
+        <p class="banner-sub">
+          Tell us what you are building, whether a custom SaaS platform, a high-speed business
+          website, or a customer web portal.
+        </p>
+      </div>
+
+      <div class="banner-actions">
+        <a href={`mailto:${email}?subject=Project%20Inquiry%20Teqniqks`} class="saas-btn-dark">
+          Send Project Brief
+          <svg
+            class="btn-arrow-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+        <button type="button" class="banner-outline-btn" id="copyEmailTrigger" data-email={email}>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect
+              x="5.5"
+              y="5.5"
+              width="8"
+              height="8"
+              rx="1.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <path
+              d="M10.5 3.5V2.5C10.5 1.95 10.05 1.5 9.5 1.5H2.5C1.95 1.5 1.5 1.95 1.5 2.5V9.5C1.5 10.05 1.95 10.5 2.5 10.5H3.5"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span id="copyFeedback">Copy {email}</span>
+        </button>
+        <a href={`tel:${phoneHref}`} class="banner-outline-btn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M14 11.2V13.2C14 13.75 13.55 14.2 13 14.2C6.92 14.2 2 9.28 2 3.2C2 2.65 2.45 2.2 3 2.2H5C5.5 2.2 5.92 2.57 5.99 3.06C6.08 3.74 6.26 4.4 6.52 5.02C6.65 5.34 6.57 5.71 6.32 5.96L5.3 6.98C6.34 8.81 7.85 10.32 9.68 11.36L10.7 10.34C10.95 10.09 11.32 10.01 11.64 10.14C12.26 10.4 12.92 10.58 13.6 10.67C14.09 10.74 14.46 11.16 14.46 11.66L14 11.2Z"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Call {phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { bindCopyEmail } from '../utils/copyEmail';
+
+  bindCopyEmail('copyEmailTrigger', 'copyFeedback', 'Copied to Clipboard!');
+</script>
+
+<style>
+  .cta-section {
+    padding: var(--space-2xl) 0 var(--space-4xl);
+    background-color: var(--bg-canvas);
+  }
+
+  .faq-strip {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+    border-top: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: 0.9fr 1.6fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  .faq-heading {
+    margin-top: 8px;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-l) var(--space-xl);
+  }
+
+  .faq-item {
+    padding-top: 14px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .faq-q {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+
+  .faq-a {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .inset-cta-banner {
+    background-color: var(--accent-primary);
+    background-image:
+      radial-gradient(circle at 88% 12%, rgba(255, 225, 190, 0.36) 0%, transparent 52%),
+      linear-gradient(135deg, #ff7b1a 0%, #ff5c00 50%, #c94400 100%);
+    border-radius: var(--radius-xl);
+    transition:
+      transform 650ms cubic-bezier(0.25, 0.1, 0.25, 1),
+      box-shadow 650ms cubic-bezier(0.25, 0.1, 0.25, 1);
+    padding: clamp(2.25rem, 5vw, 4.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    min-height: 360px;
+  }
+
+  .banner-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.88);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .banner-title {
+    font-size: clamp(2.5rem, 6vw, 5.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.045em;
+    color: var(--text-on-inverse);
+    margin-bottom: var(--space-m);
+    max-width: 14ch;
+    transition: transform 600ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .banner-title-line {
+    display: block;
+  }
+
+  .inset-cta-banner:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(255, 108, 0, 0.22);
+  }
+
+  .inset-cta-banner:hover .banner-title {
+    transform: translateY(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inset-cta-banner,
+    .banner-title {
+      transition: none;
+    }
+    .inset-cta-banner:hover .banner-title {
+      transform: none;
+    }
+  }
+
+  .banner-sub {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 48ch;
+  }
+
+  .banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .saas-btn-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-arrow-icon {
+    transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .saas-btn-dark:hover .btn-arrow-icon {
+    transform: translateX(4px);
+  }
+
+  .banner-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    color: var(--text-on-inverse);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .banner-outline-btn:hover {
+    background-color: var(--text-on-inverse);
+    border-color: var(--text-on-inverse);
+    color: var(--bg-inverse);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 960px) {
+    .faq-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .inset-cta-banner {
+      padding: var(--space-l);
+      min-height: auto;
+    }
+
+    .banner-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .banner-actions a,
+    .banner-actions button {
+      width: 100%;
+      justify-content: center;
+      white-space: nowrap;
+      font-size: 0.875rem;
+      padding: 13px 16px;
+    }
+
+    .banner-actions svg {
+      flex-shrink: 0;
+    }
+  }
+</style>

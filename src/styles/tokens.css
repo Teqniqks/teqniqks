@@ -1,8 +1,16 @@
 /* ==========================================================================
-   TEQNIQKS / MODERN MINIMAL DESIGN SYSTEM
-   Inspired by architectural minimalism, light grotesque typography,
-   hairline grids with corner ticks, and deep editorial breathing room.
+   TEQNIQKS / BOLD GEOMETRIC SAAS DESIGN SYSTEM
+   Self-hosted Outfit (bold geometric display + body) & JetBrains Mono,
+   orange (#FF6C00), white, light gray, and charcoal ink.
    ========================================================================== */
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('/fonts/Outfit-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'Space Grotesk';
@@ -29,61 +37,60 @@
 }
 
 :root {
-  /* --- Forest Canopy Palette --- */
-  --color-forest-dark: #09100b;
-  --color-forest-obsidian: #101912;
-  --color-forest-elevated: #162219;
-  --color-forest-green: #2d4a2b;
-  --color-forest-accent: #52a468;
-  --color-forest-sage: #7d8471;
-  --color-forest-olive: #a4ac86;
-  --color-forest-ivory: #faf9f6;
-  --color-forest-stone: #a3ad9d;
-  --color-forest-ash: #687463;
+  /* --- Core Teqniqks Orange / White / Gray / Charcoal Palette --- */
+  --accent-primary: #ff6c00;
+  --accent-strong: #c85000;
+  --accent-hover: #e65f00;
+  --accent-muted: rgba(255, 108, 0, 0.1);
 
-  /* --- Backward-compatible token aliases --- */
-  --color-raw-amber-vivid: var(--color-forest-accent);
-  --color-raw-amber-sand: var(--color-forest-olive);
-  --color-raw-parchment: var(--color-forest-ivory);
-  --color-raw-stone: var(--color-forest-stone);
-  --color-raw-ash: var(--color-forest-ash);
+  --bg-canvas: #ffffff;
+  --bg-surface: #f5f6f8;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eceef2;
+  --bg-inverse: #111318;
+  --bg-inverse-elevated: #1c2028;
 
-  /* --- Semantic Mappings --- */
-  --bg-canvas: var(--color-forest-dark);
-  --bg-surface: var(--color-forest-obsidian);
-  --bg-elevated: var(--color-forest-elevated);
-
-  --text-primary: var(--color-forest-ivory);
-  --text-secondary: var(--color-forest-stone);
-  --text-muted: var(--color-forest-ash);
-  --text-accent: var(--color-forest-accent);
-  --text-accent-soft: var(--color-forest-olive);
+  --text-primary: #111318;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-accent: var(--accent-strong);
+  --text-accent-soft: var(--accent-primary);
+  --text-on-inverse: #ffffff;
+  --text-on-inverse-muted: #d1d5db;
 
   /* --- Hairlines & Framing --- */
-  --border-hairline: rgba(250, 249, 246, 0.12);
-  --border-hairline-bright: rgba(164, 172, 134, 0.32);
-  --border-focus: var(--color-forest-accent);
+  --border-hairline: rgba(17, 19, 24, 0.1);
+  --border-hairline-bright: rgba(17, 19, 24, 0.2);
+  --border-on-inverse: rgba(255, 255, 255, 0.14);
+  --border-focus: #ff6c00;
 
-  /* --- Typography --- */
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-body: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* --- Backward-compatible aliases for subpages --- */
+  --color-raw-amber-vivid: var(--accent-primary);
+  --color-raw-amber-sand: var(--accent-strong);
+  --color-raw-parchment: var(--text-primary);
+  --color-raw-stone: var(--text-secondary);
+  --color-raw-ash: var(--text-muted);
+
+  /* --- Bold Geometric SaaS Typography --- */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* --- Editorial Scale --- */
-  --step--1: clamp(0.7500rem, 0.72rem + 0.1vw, 0.8125rem);
-  --step-0: clamp(0.8750rem, 0.84rem + 0.2vw, 0.9600rem);
-  --step-1: clamp(1.0500rem, 0.98rem + 0.4vw, 1.2500rem);
-  --step-2: clamp(1.3500rem, 1.20rem + 0.8vw, 1.7000rem);
-  --step-3: clamp(1.8500rem, 1.55rem + 1.5vw, 2.5000rem);
-  --step-4: clamp(2.5000rem, 2.00rem + 2.4vw, 3.8000rem);
-  --step-5: clamp(3.5000rem, 2.80rem + 4.2vw, 6.0000rem);
+  /* --- Fluid Editorial Scale --- */
+  --step--1: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+  --step-1: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --step-2: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --step-3: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --step-4: clamp(2.35rem, 1.85rem + 2.6vw, 4rem);
+  --step-5: clamp(2.85rem, 2.2rem + 3.8vw, 5.5rem);
 
   /* --- Line Heights --- */
-  --lh-tight: 1.04;
-  --lh-heading: 1.12;
-  --lh-body: 1.65;
+  --lh-tight: 0.96;
+  --lh-heading: 1.05;
+  --lh-body: 1.6;
 
-  /* --- Generous Darkspace Spacing --- */
+  /* --- Spacing & Radii --- */
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-s: 0.75rem;
@@ -91,17 +98,25 @@
   --space-l: 1.75rem;
   --space-xl: 2.75rem;
   --space-2xl: 4.5rem;
-  --space-3xl: 7rem;
-  --space-4xl: 10rem;
+  --space-3xl: 6.5rem;
+  --space-4xl: 9rem;
+
+  --radius-tag: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
 
   --content-max-width: 1320px;
-  --gutter: clamp(1.25rem, 1rem + 2.5vw, 3.5rem);
+  --gutter: clamp(1.25rem, 1rem + 2.5vw, 3.25rem);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
   margin: 0;
   padding: 0;
 }
@@ -126,16 +141,22 @@ body {
   overflow-x: clip;
 }
 
-/* Headings rely on Light 300 / Regular 400 for huge editorial scale */
 h1,
-h2,
-h3,
-h4 {
+h2 {
   font-family: var(--font-display);
-  font-weight: 300;
+  font-weight: 800;
   line-height: var(--lh-tight);
   color: var(--text-primary);
   letter-spacing: -0.035em;
+}
+
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--lh-heading);
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
 }
 
 h1 {
@@ -164,15 +185,126 @@ a {
 }
 
 a:hover {
-  color: var(--text-accent);
+  color: var(--accent-strong);
 }
 
 :focus-visible {
-  outline: 1px solid var(--border-focus);
+  outline: 3px solid var(--border-focus);
   outline-offset: 3px;
 }
 
-/* --- Corner Ticks Utility (Topology Signature Framing) --- */
+/* ==========================================================================
+   SHARED SAAS ARCHITECTURAL UTILITIES
+   ========================================================================== */
+
+.site-container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.saas-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  display: inline-block;
+}
+
+.saas-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-tag);
+  background-color: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.saas-tag.is-accent {
+  background-color: var(--accent-primary);
+  color: var(--text-on-inverse);
+}
+
+.accent-bar-top {
+  width: 40px;
+  height: 3px;
+  background-color: var(--accent-primary);
+  display: block;
+}
+
+.accent-bar-top.is-dark {
+  background-color: var(--bg-inverse);
+}
+
+.saas-btn-primary,
+.saas-btn-dark,
+.saas-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.saas-btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--text-on-inverse);
+  border: 1px solid var(--accent-primary);
+}
+
+.saas-btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--text-on-inverse);
+  transform: translateY(-1px);
+}
+
+.saas-btn-dark {
+  background-color: var(--bg-inverse);
+  color: var(--text-on-inverse);
+  border: 1px solid var(--bg-inverse);
+}
+
+.saas-btn-dark:hover {
+  background-color: var(--bg-inverse-elevated);
+  border-color: var(--bg-inverse-elevated);
+  color: var(--text-on-inverse);
+  transform: translateY(-1px);
+}
+
+.saas-btn-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border-hairline-bright);
+}
+
+.saas-btn-outline:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+/* Corner Ticks Utility */
 .framed-box {
   position: relative;
   border: 1px solid var(--border-hairline);
@@ -221,4 +353,56 @@ a:hover {
   border-bottom: 1px solid var(--text-primary);
   border-left: 1px solid var(--text-primary);
   pointer-events: none;
+}
+
+/* Global motion pause support */
+html[data-motion-paused='true'] *,
+html[data-motion-paused='true'] *::before,
+html[data-motion-paused='true'] *::after {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================================================
+   SUBTLE SAAS TEXT & SCROLL-REVEAL ANIMATIONS
+   ========================================================================== */
+
+@keyframes saasFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.saas-animate-in {
+  animation: saasFadeUp 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--anim-delay, 0ms);
+}
+
+html.js-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 760ms cubic-bezier(0.25, 0.1, 0.25, 1),
+    transform 760ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saas-animate-in {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
