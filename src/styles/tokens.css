@@ -382,7 +382,7 @@ html[data-motion-paused='true'] *::after {
   animation-delay: var(--anim-delay, 0ms);
 }
 
-[data-reveal] {
+html.js-reveal-ready [data-reveal] {
   opacity: 0;
   transform: translateY(22px);
   transition:
@@ -391,7 +391,7 @@ html[data-motion-paused='true'] *::after {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-[data-reveal].is-visible {
+html.js-reveal-ready [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
 }
