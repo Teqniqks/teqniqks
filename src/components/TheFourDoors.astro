@@ -2,95 +2,89 @@
 import { siteConfig } from '../config/site';
 import { withBase } from '../utils/url';
 
-const { email, phone, github, linkedin } = siteConfig.contact;
+const { email, phone } = siteConfig.contact;
 const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 ---
 
 <section class="doors-section" id="contact-doors" aria-labelledby="doors-heading">
   <div class="doors-header">
     <h2 id="doors-heading" class="doors-title">
-      Direct Engagement
+      Choose Your Track
     </h2>
     <p class="doors-lead">
-      No sales intermediaries, no automated bots, and zero tracking cookies. Direct conversation
-      with engineers.
+      Direct conversation with our engineering and design team, with no sales bots and zero tracking
+      forms.
     </p>
   </div>
 
   <div class="doors-grid">
-    <!-- Channel 1: Client Projects -->
     <article class="door-card">
-      <div class="door-badge">CLIENTS</div>
-      <h3 class="door-name">Project Inquiries</h3>
+      <div class="door-badge">COMPANIES</div>
+      <h3 class="door-name">Custom SaaS &amp; Apps</h3>
       <p class="door-text">
-        High-velocity web platforms, legacy refactors, custom vector brand systems, or technical
-        motion demos.
+        Multi-tenant SaaS products, internal portals, dashboards, and scalable API systems.
       </p>
       <div class="door-actions">
-        <a href={`mailto:${email}?subject=Project%20Inquiry%20Teqniqks`} class="door-btn-primary">
-          Send Project Brief
+        <a
+          href={`mailto:${email}?subject=Custom%20SaaS%20Inquiry`}
+          class="saas-btn-primary door-btn"
+        >
+          Scope a SaaS Build
         </a>
-        <a href={`tel:${phoneHref}`} class="door-btn-subtle">
+        <a href={`tel:${phoneHref}`} class="saas-btn-outline door-btn">
           Call {phone}
         </a>
-        <button type="button" class="door-copy-btn" id="copyEmailBtn" data-email={email}>
+      </div>
+    </article>
+
+    <article class="door-card">
+      <div class="door-badge">BUSINESSES</div>
+      <h3 class="door-name">Websites &amp; Brand</h3>
+      <p class="door-text">
+        High-converting business websites, tokenized UI kits, and 60fps product launch reels.
+      </p>
+      <div class="door-actions">
+        <a
+          href={`mailto:${email}?subject=Business%20Website%20Inquiry`}
+          class="saas-btn-outline door-btn"
+        >
+          Request Website Quote
+        </a>
+        <button
+          type="button"
+          class="saas-btn-outline door-btn"
+          id="copyEmailBtn"
+          data-email={email}
+        >
           <span id="copyBtnText">Copy Email</span>
         </button>
       </div>
     </article>
 
-    <!-- Channel 2: Open Source -->
     <article class="door-card">
-      <div class="door-badge">DEVELOPERS</div>
-      <h3 class="door-name">Open Tooling</h3>
+      <div class="door-badge">INDIVIDUALS</div>
+      <h3 class="door-name">MVPs &amp; Launches</h3>
       <p class="door-text">
-        Explore public repositories, contribute to active open source utilities, or review our
-        public architectural RFCs.
+        Rapid MVP launches, founder product pages, and clean personal web platforms.
       </p>
       <div class="door-actions">
-        <a href={withBase('/contributors')} class="door-btn-subtle">
-          Contributor Space
-        </a>
-        <a href={github} target="_blank" rel="noopener noreferrer" class="door-btn-subtle">
-          GitHub Org
+        <a
+          href={`mailto:${email}?subject=Founder%20MVP%20Inquiry`}
+          class="saas-btn-outline door-btn"
+        >
+          Launch Your Idea
         </a>
       </div>
     </article>
 
-    <!-- Channel 3: Partnerships -->
     <article class="door-card">
-      <div class="door-badge">PARTNERS</div>
-      <h3 class="door-name">Technical Alliance</h3>
+      <div class="door-badge">RESOURCES</div>
+      <h3 class="door-name">Notes &amp; Standards</h3>
       <p class="door-text">
-        Collaborate on independent infrastructure research, cross-team engineering, or tooling
-        integrations.
+        Read our engineering notes on flat design systems and zero-cookie web architecture.
       </p>
       <div class="door-actions">
-        {linkedin ? (
-          <a href={linkedin} target="_blank" rel="noopener noreferrer" class="door-btn-subtle">
-            LinkedIn Connect
-          </a>
-        ) : (
-          <a
-            href={`mailto:${email}?subject=Technical%20Alliance%20Teqniqks`}
-            class="door-btn-subtle"
-          >
-            Direct Inquiry
-          </a>
-        )}
-      </div>
-    </article>
-
-    <!-- Channel 4: Technical Dispatch -->
-    <article class="door-card">
-      <div class="door-badge">JOURNAL</div>
-      <h3 class="door-name">Engineering Dispatch</h3>
-      <p class="door-text">
-        In-depth architectural breakdowns on zero-cookie privacy, Web APIs, sub-second 4G rendering,
-        and design tokens.
-      </p>
-      <div class="door-actions">
-        <a href={withBase('/journal')} class="door-btn-subtle">
+        <a href={withBase('/journal')} class="saas-btn-outline door-btn">
           Read Journal
         </a>
       </div>
@@ -106,128 +100,62 @@ const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 
 <style>
   .doors-section {
-    padding: var(--space-3xl) 0 var(--space-4xl);
+    padding: var(--space-2xl) 0 var(--space-3xl);
   }
-
   .doors-header {
-    margin-bottom: var(--space-2xl);
+    margin-bottom: var(--space-xl);
   }
-
   .doors-title {
-    font-size: var(--step-4);
-    color: var(--color-raw-parchment);
+    font-size: var(--step-3);
     margin-bottom: var(--space-xs);
   }
-
   .doors-lead {
-    font-size: var(--step-0);
-    color: var(--text-secondary);
     max-width: 55ch;
   }
-
   .doors-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-l);
+    gap: 14px;
   }
-
   .door-card {
-    background-color: var(--bg-elevated);
-    border: 1px solid var(--border-hairline-bright);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xl);
     padding: var(--space-xl);
     display: flex;
     flex-direction: column;
-    transition:
-      transform 150ms ease,
-      border-color 150ms ease;
+    gap: 10px;
   }
-
-  .door-card:hover {
-    border-color: var(--color-raw-amber-sand);
-    transform: translateY(-2px);
-  }
-
   .door-badge {
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    color: var(--color-raw-amber-vivid);
-    font-weight: 600;
-    margin-bottom: var(--space-xs);
-    letter-spacing: 0.05em;
+    color: var(--accent-strong);
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
-
   .door-name {
-    font-size: var(--step-2);
-    color: var(--color-raw-parchment);
-    margin-bottom: var(--space-xs);
+    font-size: 1.4rem;
   }
-
   .door-text {
     font-size: 0.875rem;
-    color: var(--text-secondary);
-    line-height: var(--lh-body);
-    margin-bottom: var(--space-l);
-    flex-grow: 1;
+    margin-bottom: auto;
+    padding-bottom: 12px;
   }
-
   .door-actions {
     display: flex;
     flex-direction: column;
-    gap: var(--space-s);
+    gap: 8px;
   }
-
-  .door-btn-primary {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  .door-btn {
+    width: 100%;
     padding: 10px 14px;
-    background-color: var(--color-raw-amber-vivid);
-    color: #0c0704;
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-decoration: none;
-    text-align: center;
-    transition: background-color 150ms ease;
+    font-size: 0.84rem;
   }
-
-  .door-btn-primary:hover {
-    background-color: var(--color-raw-amber-sand);
-    color: #0c0704;
-  }
-
-  .door-copy-btn,
-  .door-btn-subtle {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 8px 14px;
-    background-color: transparent;
-    border: 1px solid var(--border-hairline-bright);
-    color: var(--color-raw-amber-sand);
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    text-align: center;
-    transition:
-      border-color 150ms ease,
-      color 150ms ease;
-  }
-
-  .door-copy-btn:hover,
-  .door-btn-subtle:hover {
-    border-color: var(--color-raw-amber-vivid);
-    color: var(--color-raw-amber-vivid);
-  }
-
   @media (max-width: 1024px) {
     .doors-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
-
   @media (max-width: 600px) {
     .doors-grid {
       grid-template-columns: 1fr;

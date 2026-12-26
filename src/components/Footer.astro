@@ -9,125 +9,94 @@ const currentYear = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="footer-container">
-    <div class="footer-directory">
-      <!-- Column 1: Brand & Verify Box -->
+    <div class="footer-grid">
+      <!-- Brand Column -->
       <div class="footer-brand-col">
         <a href={withBase('/')} class="footer-brand-lockup" aria-label="Teqniqks Home">
           <img
-            src={withBase('/Logo/teqniqks-logo-transparent-light.svg')}
+            src={withBase('/Logo/teqniqks-logo-transparent-dark.svg')}
             alt="Teqniqks"
             class="footer-logo-img"
-            width="132"
+            width="124"
             height="58"
             loading="lazy"
           />
         </a>
         <p class="footer-statement">
-          Independent software engineering and design systems platform in Sri Lanka. Shipping
-          sub-second web platforms, brand systems, and open-source tools directly with senior
-          engineers.
+          SaaS platforms and high-speed websites built directly for companies, businesses, and
+          founders.
         </p>
 
-        <div class="footer-verify-box">
-          <span class="verify-heading">DIRECT CHANNELS</span>
-          <a href={`mailto:${email}`} class="verify-link">
+        <div class="footer-contact-links">
+          <a href={`mailto:${email}`} class="footer-contact-item">
             {email}
           </a>
-          <a href={`tel:${phoneHref}`} class="verify-link">
+          <a href={`tel:${phoneHref}`} class="footer-contact-item">
             {phone}
           </a>
-          <div class="verify-actions">
-            <a href={github} target="_blank" rel="noopener noreferrer" class="verify-chip">
-              GitHub ↗
-            </a>
-            {linkedin && (
-              <a href={linkedin} target="_blank" rel="noopener noreferrer" class="verify-chip">
-                LinkedIn ↗
-              </a>
-            )}
-            <a href={withBase('/privacy')} class="verify-chip">
-              Zero-Cookie Spec
-            </a>
-          </div>
         </div>
       </div>
 
-      <!-- Column 2: Capabilities -->
+      <!-- Platform -->
       <div class="footer-nav-col">
-        <span class="col-heading">CAPABILITIES</span>
+        <span class="col-heading">PLATFORM</span>
         <ul class="col-links">
           <li>
-            <a href={withBase('/process')}>Web Platforms</a>
+            <a href={withBase('/process')}>SaaS &amp; Web Engineering</a>
           </li>
           <li>
-            <a href={withBase('/themes')}>Design Systems</a>
+            <a href={withBase('/#workshops')}>Platform Architecture</a>
           </li>
           <li>
-            <a href={withBase('/motion')}>Product Motion</a>
-          </li>
-          <li>
-            <a href={withBase('/contributors')}>Open Source Forge</a>
+            <a href={withBase('/#packages')}>Engagement Packages</a>
           </li>
         </ul>
       </div>
 
-      <!-- Column 3: Solutions -->
+      <!-- Solutions -->
       <div class="footer-nav-col">
         <span class="col-heading">SOLUTIONS</span>
         <ul class="col-links">
           <li>
-            <a href={withBase('/process')}>Custom Web Platforms</a>
+            <a href={withBase('/#solutions')}>Companies &amp; Enterprises</a>
           </li>
           <li>
-            <a href={withBase('/themes')}>Brand &amp; UI Systems</a>
+            <a href={withBase('/#solutions')}>Growing Businesses</a>
           </li>
           <li>
-            <a href={withBase('/motion')}>Launch &amp; Product Video</a>
+            <a href={withBase('/#solutions')}>Individuals &amp; Founders</a>
           </li>
           <li>
-            <a href={withBase('/contributors')}>Open Source Tooling</a>
-          </li>
-          <li>
-            <a href={withBase('/contact')}>Dedicated Builds</a>
+            <a href={withBase('/contact')}>Request a Quote</a>
           </li>
         </ul>
       </div>
 
-      <!-- Column 4: Resources -->
-      <div class="footer-nav-col">
-        <span class="col-heading">RESOURCES</span>
-        <ul class="col-links">
-          <li>
-            <a href={withBase('/journal')}>Engineering Journal</a>
-          </li>
-          <li>
-            <a href={withBase('/journal/why-flat-colors-win')}>Flat Surface Design</a>
-          </li>
-          <li>
-            <a href={withBase('/journal/zero-cookie-architecture')}>Zero-Cookie Spec</a>
-          </li>
-          <li>
-            <a href={withBase('/#about')}>Zero-Cookie Architecture</a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Column 5: Company -->
+      <!-- Company & Legal -->
       <div class="footer-nav-col">
         <span class="col-heading">COMPANY</span>
         <ul class="col-links">
           <li>
-            <a href={withBase('/journey')}>The Journey</a>
+            <a href={withBase('/journey')}>About Teqniqks</a>
           </li>
           <li>
-            <a href={withBase('/journey')}>Core Engineers</a>
+            <a href={withBase('/journal')}>Engineering Notes</a>
           </li>
           <li>
-            <a href={withBase('/contact')}>Start a Project</a>
+            <a href={withBase('/privacy')}>Privacy &amp; Zero-Cookie Policy</a>
           </li>
           <li>
-            <a href={withBase('/privacy')}>Privacy &amp; Compliance</a>
+            <a href={github} target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
           </li>
+          {linkedin && (
+            <li>
+              <a href={linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+              </a>
+            </li>
+          )}
         </ul>
       </div>
     </div>
@@ -142,108 +111,65 @@ const currentYear = new Date().getFullYear();
       </a>
     </div>
   </div>
-
-  <!-- Oversized Architectural Brand Watermark -->
-  <div class="footer-watermark" aria-hidden="true">
-    <img
-      src={withBase('/Logo/teqniqks-logo-transparent-light.svg')}
-      alt=""
-      class="footer-watermark-img"
-      loading="lazy"
-    />
-  </div>
 </footer>
 
 <style>
   .site-footer {
     width: 100%;
-    padding: var(--space-3xl) 0 var(--space-l);
-    background-color: var(--bg-surface);
-    border-top: 1px solid var(--border-hairline);
-    position: relative;
-    overflow: hidden;
+    padding: var(--space-3xl) 0 var(--space-xl);
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+    border-top: 1px solid var(--border-on-inverse);
   }
 
   .footer-container {
     max-width: var(--content-max-width);
     margin: 0 auto;
     padding: 0 var(--gutter);
-    position: relative;
-    z-index: 2;
   }
 
-  .footer-directory {
+  .footer-grid {
     display: grid;
-    grid-template-columns: 1.7fr repeat(4, 1fr);
-    gap: var(--space-xl);
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: var(--space-2xl);
     padding-bottom: var(--space-2xl);
-    border-bottom: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-on-inverse);
   }
 
   .footer-brand-lockup {
     display: inline-block;
-    margin-bottom: var(--space-s);
+    margin-bottom: var(--space-m);
   }
 
   .footer-logo-img {
-    height: 54px;
+    height: 44px;
     width: auto;
     display: block;
   }
 
   .footer-statement {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    font-size: 0.92rem;
+    color: var(--text-on-inverse-muted);
     line-height: 1.6;
-    max-width: 38ch;
-    margin-bottom: var(--space-l);
+    max-width: 36ch;
+    margin-bottom: var(--space-m);
   }
 
-  .footer-verify-box {
-    border: 1px solid var(--bg-inverse);
-    border-radius: var(--radius-md);
-    background-color: var(--bg-canvas);
-    padding: var(--space-m);
+  .footer-contact-links {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    max-width: 340px;
   }
 
-  .verify-heading {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--accent-strong);
-  }
-
-  .verify-link {
+  .footer-contact-item {
     font-family: var(--font-mono);
     font-size: 0.8125rem;
-    color: var(--text-primary);
-    font-weight: 600;
+    color: var(--text-on-inverse);
+    transition: color 180ms ease;
   }
 
-  .verify-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 6px;
-  }
-
-  .verify-chip {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--border-hairline-bright);
-    color: var(--text-secondary);
-  }
-
-  .verify-chip:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-strong);
+  .footer-contact-item:hover {
+    color: var(--accent-primary);
   }
 
   .col-heading {
@@ -251,7 +177,7 @@ const currentYear = new Date().getFullYear();
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: var(--text-primary);
+    color: var(--text-on-inverse);
     display: block;
     margin-bottom: var(--space-m);
   }
@@ -265,12 +191,12 @@ const currentYear = new Date().getFullYear();
 
   .col-links a {
     font-size: 0.875rem;
-    color: var(--text-secondary);
-    transition: color 150ms ease;
+    color: var(--text-on-inverse-muted);
+    transition: color 180ms ease;
   }
 
   .col-links a:hover {
-    color: var(--accent-strong);
+    color: var(--accent-primary);
   }
 
   .footer-bottom-bar {
@@ -279,46 +205,32 @@ const currentYear = new Date().getFullYear();
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
-    padding: var(--space-l) 0 var(--space-xl);
+    padding-top: var(--space-l);
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--text-muted);
+    color: var(--text-on-inverse-muted);
   }
 
   .back-to-top {
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--text-on-inverse);
   }
 
-  .footer-watermark {
-    display: flex;
-    justify-content: center;
-    opacity: 0.06;
-    user-select: none;
-    pointer-events: none;
-    margin-top: var(--space-s);
-    margin-bottom: -1.5rem;
+  .back-to-top:hover {
+    color: var(--accent-primary);
   }
 
-  .footer-watermark-img {
-    width: clamp(240px, 38vw, 520px);
-    height: auto;
-    display: block;
-    filter: grayscale(100%);
-  }
-
-  @media (max-width: 1024px) {
-    .footer-directory {
+  @media (max-width: 900px) {
+    .footer-grid {
       grid-template-columns: repeat(2, 1fr);
     }
-
     .footer-brand-col {
       grid-column: 1 / -1;
     }
   }
 
   @media (max-width: 600px) {
-    .footer-directory {
+    .footer-grid {
       grid-template-columns: 1fr;
     }
   }

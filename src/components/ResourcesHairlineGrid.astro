@@ -9,19 +9,19 @@ const journalEntries = (await getCollection('journal')).sort(
 
 <section class="resources-section" id="resources" aria-labelledby="resources-heading">
   <div class="site-container">
-    <div class="resources-header">
+    <div class="resources-header" data-reveal>
       <div>
-        <span class="saas-eyebrow">ENGINEERING DISPATCHES</span>
+        <span class="saas-eyebrow">INSIGHTS &amp; ARCHITECTURE</span>
         <h2 id="resources-heading" class="resources-title">
-          Technical notes &amp; open repositories
+          Engineering notes &amp; standards
         </h2>
       </div>
       <a href={withBase('/journal')} class="resources-all-link">
-        View All Journal Entries <span aria-hidden="true">→</span>
+        View All Articles <span aria-hidden="true">→</span>
       </a>
     </div>
 
-    <div class="resources-hairline-grid">
+    <div class="resources-hairline-grid" data-reveal>
       {journalEntries.slice(0, 2).map((entry) => (
         <article class="resource-cell">
           <div class="resource-meta">
@@ -37,22 +37,23 @@ const journalEntries = (await getCollection('journal')).sort(
           <h3 class="resource-title">{entry.data.title}</h3>
           <p class="resource-desc">{entry.data.description}</p>
           <a href={withBase(`/journal/${entry.id}`)} class="resource-link">
-            Read Dispatch <span aria-hidden="true">→</span>
+            Read Article <span aria-hidden="true">→</span>
           </a>
         </article>
       ))}
 
       <article class="resource-cell">
         <div class="resource-meta">
-          <span class="saas-tag is-accent">OPEN SOURCE</span>
-          <span class="resource-date">48h Maintainer SLA</span>
+          <span class="saas-tag is-accent">COMPLIANCE</span>
+          <span class="resource-date">PDPA &amp; GDPR</span>
         </div>
-        <h3 class="resource-title">Contribute to Teqniqks Open Forge Repositories</h3>
+        <h3 class="resource-title">Zero-Cookie &amp; Privacy-First Web Architecture</h3>
         <p class="resource-desc">
-          Explore public Rust, TypeScript, and Python tools maintained by our core engineering team.
+          Every website and SaaS front-end we deliver ships with zero tracking cookies, self-hosted
+          fonts, and clean data minimization.
         </p>
-        <a href={withBase('/contributors')} class="resource-link">
-          Explore Open Forge <span aria-hidden="true">→</span>
+        <a href={withBase('/privacy')} class="resource-link">
+          Read Privacy Spec <span aria-hidden="true">→</span>
         </a>
       </article>
     </div>

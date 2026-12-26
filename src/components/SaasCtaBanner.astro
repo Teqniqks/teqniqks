@@ -6,31 +6,30 @@ const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 
 const faqs = [
   {
-    q: 'Why do you cap commercial intake at 3 projects per quarter?',
-    a: 'Every client build is led directly by our six in-house engineers from specification to deployment with zero outsourcing or junior handoffs.',
+    q: 'Who does Teqniqks build software and websites for?',
+    a: 'We partner with companies, growing businesses, and individual founders looking to launch custom SaaS platforms, customer portals, and fast business websites.',
+  },
+  {
+    q: 'How long does it take to launch a website or SaaS MVP?',
+    a: 'Focused marketing and business websites typically launch in 2 to 3 weeks. Custom SaaS applications and client portals ship in 4 to 8 weeks.',
   },
   {
     q: 'How fast do you respond to new project inquiries?',
-    a: 'Within 24 hours directly from an engineer. We do not use automated CRM funnels or sales intermediaries.',
+    a: 'Within 24 hours directly from our engineering team. We scope your requirements clearly before any commitment.',
   },
   {
-    q: 'Do your websites use analytics cookies or external font CDNs?',
-    a: 'No. We ship zero tracking cookies, zero third-party ad pixels, and self-host all fonts for strict PDPA No. 9 and EU GDPR compliance.',
-  },
-  {
-    q: 'How does open-source contribution review work?',
-    a: 'Public pull requests across our MIT-licensed repositories receive a core maintainer review within 48 hours.',
+    q: 'Do your websites include tracking cookies or bloated scripts?',
+    a: 'No. We build with self-hosted fonts, zero third-party ad pixels, and zero tracking cookies for sub-second speed and PDPA/GDPR compliance.',
   },
 ];
 ---
 
 <section class="cta-section" id="contact" aria-labelledby="intake-heading">
   <div class="site-container">
-    <!-- Compact Engineering FAQ Strip -->
-    <div class="faq-strip">
+    <div class="faq-strip" data-reveal>
       <div class="faq-intro">
-        <span class="saas-eyebrow">ENGAGEMENT FAQ</span>
-        <h2 class="faq-heading">Direct answers before we start.</h2>
+        <span class="saas-eyebrow">COMMON QUESTIONS</span>
+        <h2 class="faq-heading">Clear answers before we start.</h2>
       </div>
       <div class="faq-grid">
         {faqs.map((item) => (
@@ -42,16 +41,30 @@ const faqs = [
       </div>
     </div>
 
-    <!-- Inset Signal-Orange SaaS CTA Banner -->
-    <div class="inset-cta-banner">
+    <div class="inset-cta-banner" data-reveal>
       <div class="banner-copy">
-        <span class="banner-kicker">WORK WITH US · DIRECT SENIOR ACCESS</span>
+        <span class="banner-kicker">START YOUR BUILD · DIRECT CONSULTATION</span>
         <h2 id="intake-heading" class="banner-title">
-          Start a Project Inquiry
+          <span class="roll-mask">
+            <span class="roll-track">
+              <span class="roll-face">Start a Project</span>
+              <span class="roll-face is-clone" aria-hidden="true">
+                Start a Project
+              </span>
+            </span>
+          </span>
+          <span class="roll-mask" style="--roll-delay: 60ms;">
+            <span class="roll-track">
+              <span class="roll-face">Inquiry</span>
+              <span class="roll-face is-clone" aria-hidden="true">
+                Inquiry
+              </span>
+            </span>
+          </span>
         </h2>
         <p class="banner-sub">
-          We accept 3 select client projects per quarter to guarantee direct senior involvement from
-          initial spec to final deployment.
+          Tell us what you are building, whether a custom SaaS platform, a high-speed business
+          website, or a customer web portal.
         </p>
       </div>
 
@@ -108,7 +121,10 @@ const faqs = [
   }
 
   .faq-q {
-    font-size: 1.02rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
     margin-bottom: 6px;
   }
 
@@ -133,23 +149,62 @@ const faqs = [
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.1em;
-    color: var(--bg-inverse);
+    color: rgba(255, 255, 255, 0.88);
     display: block;
     margin-bottom: 12px;
   }
 
   .banner-title {
     font-size: clamp(2.5rem, 6vw, 5.25rem);
-    line-height: 0.9;
-    letter-spacing: -0.055em;
-    color: var(--bg-inverse);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--text-on-inverse);
     margin-bottom: var(--space-m);
     max-width: 14ch;
   }
 
+  .roll-mask {
+    display: block;
+    overflow: hidden;
+    height: 1.24em;
+    margin-bottom: -0.16em;
+  }
+
+  .roll-mask:last-child {
+    margin-bottom: 0;
+  }
+
+  .roll-track {
+    display: flex;
+    flex-direction: column;
+    transform: translate3d(0, 0, 0);
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: var(--roll-delay, 0ms);
+    will-change: transform;
+  }
+
+  .roll-face {
+    display: block;
+    height: 1.24em;
+    line-height: 1.24;
+  }
+
+  .inset-cta-banner:hover .roll-track {
+    transform: translate3d(0, -50%, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .roll-track {
+      transition: none;
+    }
+    .inset-cta-banner:hover .roll-track {
+      transform: none;
+    }
+  }
+
   .banner-sub {
     font-size: 1.05rem;
-    color: var(--bg-inverse);
+    color: rgba(255, 255, 255, 0.92);
     max-width: 48ch;
   }
 
@@ -167,20 +222,24 @@ const faqs = [
     padding: 13px 22px;
     border-radius: var(--radius-pill);
     background-color: transparent;
-    border: 1.5px solid var(--bg-inverse);
-    color: var(--bg-inverse);
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    color: var(--text-on-inverse);
     font-family: var(--font-body);
     font-size: 0.9375rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition:
       background-color 160ms ease,
-      color 160ms ease;
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
   }
 
   .banner-outline-btn:hover {
-    background-color: var(--bg-inverse);
-    color: var(--text-on-inverse);
+    background-color: var(--text-on-inverse);
+    border-color: var(--text-on-inverse);
+    color: var(--bg-inverse);
+    transform: translateY(-1px);
   }
 
   @media (max-width: 960px) {

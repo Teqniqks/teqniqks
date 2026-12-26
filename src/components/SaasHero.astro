@@ -1,60 +1,34 @@
 ---
 import { withBase } from '../utils/url';
-
-const services = [
-  {
-    title: 'Web Platforms',
-    desc: 'Custom static and edge-rendered web apps engineered for <0.8s 4G first paint and zero tracker bloat.',
-    stack: 'Astro · TypeScript',
-    badge: 'WEB LAB',
-    href: withBase('/process'),
-  },
-  {
-    title: 'Design Systems',
-    desc: 'Tokenized brand identities, UI component kits, social creatives, and print-ready collateral.',
-    stack: 'Tokens · UI Kits',
-    badge: 'GRAPHICS',
-    href: withBase('/themes'),
-  },
-  {
-    title: 'Product Motion',
-    desc: '60fps keyframed product walkthroughs and hardware-decoded web loops under 1.5 MB.',
-    stack: '60fps · Web Loops',
-    badge: 'MOTION BAY',
-    href: withBase('/motion'),
-  },
-  {
-    title: 'Open Tooling',
-    desc: 'Developer CLIs and local-first utilities maintained in-house with a 48-hour PR review SLA.',
-    stack: 'Rust · Python',
-    badge: 'OPEN FORGE',
-    href: withBase('/contributors'),
-  },
-];
 ---
 
 <section class="saas-hero" id="teqniqksHero" aria-labelledby="hero-heading">
   <div class="site-container hero-container">
-    <h1 id="hero-heading" class="hero-display-title">
-      Production software and brand systems,
-      <span class="title-muted">built by one team.</span>
+    <h1 id="hero-heading" class="hero-display-title saas-animate-in" style="--anim-delay: 0ms;">
+      SaaS platforms and websites,
+      <span class="title-muted">
+        built for{' '}
+        <span class="hero-word-rotator" id="heroWordRotator" aria-live="polite">
+          companies.
+        </span>
+      </span>
     </h1>
 
-    <p class="hero-sub">
-      We engineer sub-second web platforms, tokenized design systems, 60fps product motion, and
-      open-source developer tools without agency layers or tracker bloat.
+    <p class="hero-sub saas-animate-in" style="--anim-delay: 90ms;">
+      We design and engineer custom SaaS web applications, client portals, and high-speed websites
+      for companies, growing businesses, and individual founders.
     </p>
 
-    <div class="hero-cta-row">
+    <div class="hero-cta-row saas-animate-in" style="--anim-delay: 160ms;">
       <a href={withBase('/#contact')} class="saas-btn-primary hero-primary-cta">
         Start a Project <span aria-hidden="true">→</span>
       </a>
-      <a href={withBase('/#workshops')} class="saas-btn-outline">
-        Explore Capabilities
+      <a href={withBase('/#packages')} class="saas-btn-outline">
+        View Packages
       </a>
     </div>
 
-    <div class="hero-stat-pair">
+    <div class="hero-stat-pair saas-animate-in" style="--anim-delay: 220ms;">
       <span>
         <strong>&lt; 0.8s</strong> 4G static paint
       </span>
@@ -68,12 +42,12 @@ const services = [
         |
       </span>
       <span>
-        <strong>4</strong> in-house disciplines
+        <strong>24h</strong> direct engineer reply
       </span>
     </div>
 
-    <!-- Interactive SaaS Workspace Preview (No personal project listings) -->
-    <div class="workspace-outer">
+    <!-- Interactive SaaS Audience Blueprint Switcher (Replaces stacked table) -->
+    <div class="workspace-outer saas-animate-in" style="--anim-delay: 280ms;">
       <div class="workspace-window">
         <div class="workspace-header">
           <div class="ws-brand">
@@ -84,143 +58,143 @@ const services = [
               width="86"
               height="38"
             />
-            <span>Engineering Workspace</span>
+            <span>Platform Preview</span>
           </div>
 
-          <div class="ws-tabs" role="tablist" aria-label="Workspace views">
+          <div class="ws-tabs" role="tablist" aria-label="Select audience blueprint">
             <button
               type="button"
               role="tab"
               class="ws-tab is-active"
               aria-selected="true"
-              data-wb-tab="capabilities"
+              data-wb-tab="companies"
             >
-              Capabilities
-            </button>
-            <button type="button" role="tab" class="ws-tab" aria-selected="false" data-wb-tab="sla">
-              Delivery SLA
+              For Companies
             </button>
             <button
               type="button"
               role="tab"
               class="ws-tab"
               aria-selected="false"
-              data-wb-tab="privacy"
+              data-wb-tab="businesses"
             >
-              Zero-Cookie Spec
+              For Businesses
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="ws-tab"
+              aria-selected="false"
+              data-wb-tab="founders"
+            >
+              For Individuals
             </button>
           </div>
 
-          <span class="ws-status-pill">4 Disciplines Active</span>
+          <span class="ws-status-pill">Accepting New Builds</span>
         </div>
 
-        <div class="workspace-body">
-          <aside class="ws-sidebar" aria-label="In-house disciplines">
-            <span class="ws-side-label">IN-HOUSE TEAMS</span>
-            <a href={withBase('/process')} class="ws-side-item is-active">
-              <span class="ws-icon">01</span>
-              <div>
-                <strong>Web Lab</strong>
-                <span>Sub-0.8s platforms</span>
-              </div>
-            </a>
-            <a href={withBase('/themes')} class="ws-side-item">
-              <span class="ws-icon">02</span>
-              <div>
-                <strong>Graphics Studio</strong>
-                <span>Brand &amp; UI kits</span>
-              </div>
-            </a>
-            <a href={withBase('/motion')} class="ws-side-item">
-              <span class="ws-icon">03</span>
-              <div>
-                <strong>Motion Bay</strong>
-                <span>60fps launch reels</span>
-              </div>
-            </a>
-            <a href={withBase('/contributors')} class="ws-side-item">
-              <span class="ws-icon">04</span>
-              <div>
-                <strong>Open Forge</strong>
-                <span>MIT developer CLIs</span>
-              </div>
-            </a>
-
-            <div class="ws-side-metric">
-              <strong>3 / qtr</strong>
-              <span>Capped client builds</span>
-            </div>
-          </aside>
-
-          <div class="ws-main">
-            <!-- Tab 1: Capabilities -->
-            <div class="wb-panel is-active" data-wb-panel="capabilities">
-              <div class="ws-feed-header">
-                <span class="ws-feed-title">In-House Engineering &amp; Design Modules</span>
-                <a href={withBase('/contact')} class="ws-feed-link">
-                  Start a Project →
+        <div class="ws-showcase-stage">
+          <!-- Panel 1: Companies -->
+          <div class="wb-panel is-active" data-wb-panel="companies">
+            <div class="blueprint-grid">
+              <div class="bp-summary">
+                <span class="saas-tag">CUSTOM SAAS &amp; PORTALS</span>
+                <h2>Multi-tenant web platforms built to scale</h2>
+                <p>
+                  Full-stack SaaS applications, role-based dashboards, and clean API integrations
+                  tailored to your company's exact workflows.
+                </p>
+                <a href={withBase('/contact')} class="bp-link">
+                  Scope a Company Build →
                 </a>
               </div>
-              <div class="ws-feed-list">
-                {services.map((item) => (
-                  <a href={item.href} class="ws-feed-row">
-                    <div class="ws-row-info">
-                      <strong>{item.title}</strong>
-                      <span>{item.desc}</span>
-                    </div>
-                    <div class="ws-row-badges">
-                      <span class="ws-lang-chip">{item.stack}</span>
-                      <span class="saas-tag">{item.badge}</span>
-                    </div>
-                  </a>
-                ))}
+              <div class="bp-metrics-cards">
+                <div class="bp-card">
+                  <span>DELIVERY WINDOW</span>
+                  <strong>4 - 8 Weeks</strong>
+                </div>
+                <div class="bp-card">
+                  <span>ARCHITECTURE</span>
+                  <strong>Full-Stack + API</strong>
+                </div>
+                <div class="bp-card">
+                  <span>CODE OWNERSHIP</span>
+                  <strong>100% Yours</strong>
+                </div>
+                <div class="bp-card">
+                  <span>PERFORMANCE</span>
+                  <strong>&lt; 0.8s Edge</strong>
+                </div>
               </div>
             </div>
+          </div>
 
-            <!-- Tab 2: Delivery SLA -->
-            <div class="wb-panel" data-wb-panel="sla" hidden>
-              <div class="ws-feed-header">
-                <span class="ws-feed-title">Direct Senior Engineering SLAs</span>
+          <!-- Panel 2: Businesses -->
+          <div class="wb-panel" data-wb-panel="businesses" hidden>
+            <div class="blueprint-grid">
+              <div class="bp-summary">
+                <span class="saas-tag is-accent">BUSINESS WEBSITES</span>
+                <h2>High-converting websites that load instantly</h2>
+                <p>
+                  Sub-second marketing websites, booking flows, and product showcases engineered
+                  with zero tracker bloat and full mobile responsiveness.
+                </p>
+                <a href={withBase('/contact')} class="bp-link">
+                  Request Website Quote →
+                </a>
               </div>
-              <div class="ws-sla-cards">
-                <div class="ws-sla-card">
-                  <span>CLIENT INTAKE</span>
-                  <strong>3 / Quarter</strong>
-                  <p>Direct senior involvement from initial specification to production launch.</p>
+              <div class="bp-metrics-cards">
+                <div class="bp-card">
+                  <span>DELIVERY WINDOW</span>
+                  <strong>2 - 3 Weeks</strong>
                 </div>
-                <div class="ws-sla-card">
-                  <span>INQUIRY REPLY</span>
+                <div class="bp-card">
+                  <span>PRIVACY</span>
+                  <strong>0 Cookies</strong>
+                </div>
+                <div class="bp-card">
+                  <span>ACCESSIBILITY</span>
+                  <strong>WCAG AA</strong>
+                </div>
+                <div class="bp-card">
+                  <span>MOBILE SPEED</span>
+                  <strong>4G Optimized</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Individuals -->
+          <div class="wb-panel" data-wb-panel="founders" hidden>
+            <div class="blueprint-grid">
+              <div class="bp-summary">
+                <span class="saas-tag">MVP &amp; FOUNDER SITES</span>
+                <h2>Turn your idea into a live web product</h2>
+                <p>
+                  Rapid MVP launches, product landing pages, and personal web platforms built
+                  directly with engineers—no agency layers or delays.
+                </p>
+                <a href={withBase('/contact')} class="bp-link">
+                  Launch Your Idea →
+                </a>
+              </div>
+              <div class="bp-metrics-cards">
+                <div class="bp-card">
+                  <span>FIRST REPLY</span>
                   <strong>&lt; 24 Hours</strong>
-                  <p>Direct technical response with zero sales intermediaries.</p>
                 </div>
-                <div class="ws-sla-card">
-                  <span>OPEN SOURCE PR</span>
-                  <strong>48 Hours</strong>
-                  <p>Core maintainer review window across public MIT repositories.</p>
+                <div class="bp-card">
+                  <span>WEEKLY PROGRESS</span>
+                  <strong>Live Staging</strong>
                 </div>
-              </div>
-            </div>
-
-            <!-- Tab 3: Zero-Cookie Spec -->
-            <div class="wb-panel" data-wb-panel="privacy" hidden>
-              <div class="ws-feed-header">
-                <span class="ws-feed-title">Verifiable Privacy &amp; Speed Guarantees</span>
-              </div>
-              <div class="ws-sla-cards">
-                <div class="ws-sla-card">
-                  <span>HTTP COOKIES</span>
-                  <strong>0 Stored</strong>
-                  <p>Zero behavioral tracking, fingerprinting, or consent banners.</p>
+                <div class="bp-card">
+                  <span>HOSTING</span>
+                  <strong>Zero Bloat</strong>
                 </div>
-                <div class="ws-sla-card">
-                  <span>FONT ORIGIN</span>
-                  <strong>Self-Hosted</strong>
-                  <p>Outfit and JetBrains Mono served directly from static edge.</p>
-                </div>
-                <div class="ws-sla-card">
-                  <span>COMPLIANCE</span>
-                  <strong>PDPA &amp; GDPR</strong>
-                  <p>Built for Sri Lanka PDPA No. 9 of 2022 and EU GDPR by design.</p>
+                <div class="bp-card">
+                  <span>HANDOVER</span>
+                  <strong>Documented</strong>
                 </div>
               </div>
             </div>
@@ -228,11 +202,11 @@ const services = [
         </div>
 
         <div class="workspace-step-bar">
-          <span class="step-pill">01 Share your product spec</span>
+          <span class="step-pill">01 Share your goals</span>
           <span class="step-line" aria-hidden="true"></span>
-          <span class="step-pill is-highlight">02 Engineers build in-house</span>
+          <span class="step-pill is-highlight">02 We design &amp; engineer</span>
           <span class="step-line" aria-hidden="true"></span>
-          <span class="step-pill">03 Ship &amp; verify on edge</span>
+          <span class="step-pill">03 Launch &amp; scale</span>
         </div>
       </div>
     </div>
@@ -260,6 +234,20 @@ const services = [
       });
     });
   });
+
+  const rotator = document.getElementById('heroWordRotator');
+  if (rotator && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = ['companies.', 'businesses.', 'founders.'];
+    let idx = 0;
+    window.setInterval(() => {
+      rotator.classList.add('is-swapping');
+      window.setTimeout(() => {
+        idx = (idx + 1) % words.length;
+        rotator.textContent = words[idx];
+        rotator.classList.remove('is-swapping');
+      }, 320);
+    }, 3200);
+  }
 </script>
 
 <style>
@@ -280,7 +268,7 @@ const services = [
     font-family: var(--font-display);
     font-size: clamp(2.75rem, 6.2vw, 5.15rem);
     font-weight: 800;
-    line-height: 0.96;
+    line-height: 0.98;
     letter-spacing: -0.04em;
     color: var(--text-primary);
     max-width: 18ch;
@@ -290,6 +278,19 @@ const services = [
   .title-muted {
     display: block;
     color: var(--text-muted);
+  }
+
+  .hero-word-rotator {
+    display: inline-block;
+    color: var(--accent-primary);
+    transition:
+      opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-word-rotator.is-swapping {
+    opacity: 0;
+    transform: translateY(4px);
   }
 
   .hero-sub {
@@ -335,7 +336,7 @@ const services = [
 
   .workspace-outer {
     width: 100%;
-    max-width: 1060px;
+    max-width: 1040px;
     padding: 16px;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-hairline);
@@ -396,6 +397,9 @@ const services = [
     font-weight: 600;
     color: var(--text-muted);
     cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
   }
 
   .ws-tab.is-active {
@@ -413,200 +417,63 @@ const services = [
     color: var(--accent-strong);
   }
 
-  .workspace-body {
-    display: grid;
-    grid-template-columns: 240px 1fr;
+  .ws-showcase-stage {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
   }
 
-  .ws-sidebar {
+  .blueprint-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: center;
+  }
+
+  .bp-summary h2 {
+    font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+    margin: 12px 0 10px;
+  }
+
+  .bp-summary p {
+    font-size: 0.95rem;
+    max-width: 44ch;
+    margin-bottom: 16px;
+  }
+
+  .bp-link {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--accent-strong);
+  }
+
+  .bp-metrics-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .bp-card {
     background-color: var(--bg-surface);
-    border-right: 1px solid var(--border-hairline);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
     padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
   }
 
-  .ws-side-label {
+  .bp-card span {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.08em;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-
-  .ws-side-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 9px 10px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    transition:
-      background-color 140ms ease,
-      border-color 140ms ease;
-  }
-
-  .ws-side-item:hover,
-  .ws-side-item.is-active {
-    background-color: var(--bg-canvas);
-    border-color: var(--border-hairline);
-  }
-
-  .ws-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
-    background-color: var(--accent-muted);
-    color: var(--accent-strong);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .ws-side-item strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .ws-side-item span {
-    display: block;
-    font-size: 0.72rem;
-    color: var(--text-muted);
-  }
-
-  .ws-side-metric {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-hairline);
-  }
-
-  .ws-side-metric strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .ws-side-metric span {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-
-  .ws-main {
-    padding: 18px 20px;
-  }
-
-  .ws-feed-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-  }
-
-  .ws-feed-title {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .ws-feed-link {
-    font-size: 0.8125rem;
-    font-weight: 600;
     color: var(--accent-strong);
   }
 
-  .ws-feed-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .ws-feed-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 12px 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-hairline);
-    background-color: var(--bg-canvas);
-    transition: border-color 140ms ease;
-  }
-
-  .ws-feed-row:hover {
-    border-color: var(--accent-primary);
-  }
-
-  .ws-row-info strong {
-    display: block;
+  .bp-card strong {
     font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--text-primary);
-  }
-
-  .ws-row-info span {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-  }
-
-  .ws-row-badges {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-
-  .ws-lang-chip {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--text-muted);
-  }
-
-  .ws-sla-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .ws-sla-card {
-    padding: 18px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-hairline);
-    background-color: var(--bg-surface);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .ws-sla-card span {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    font-weight: 600;
-    color: var(--accent-strong);
-  }
-
-  .ws-sla-card strong {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .ws-sla-card p {
-    font-size: 0.8125rem;
-    line-height: 1.45;
   }
 
   .workspace-step-bar {
@@ -644,14 +511,7 @@ const services = [
   }
 
   @media (max-width: 860px) {
-    .workspace-body {
-      grid-template-columns: 1fr;
-    }
-    .ws-sidebar {
-      border-right: none;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-    .ws-sla-cards {
+    .blueprint-grid {
       grid-template-columns: 1fr;
     }
   }
@@ -660,9 +520,8 @@ const services = [
     .workspace-outer {
       padding: 8px;
     }
-    .ws-feed-row {
-      flex-direction: column;
-      align-items: flex-start;
+    .bp-metrics-cards {
+      grid-template-columns: 1fr;
     }
     .step-line {
       display: none;

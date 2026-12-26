@@ -11,48 +11,48 @@ const currentYear = new Date().getFullYear();
 
 const capabilityTabs = [
   {
-    id: 'web',
-    label: 'Web Platforms',
-    kicker: '01 · WEB LABORATORY',
-    title: 'Sub-Second Web Platforms',
+    id: 'saas',
+    label: 'SaaS & Web Apps',
+    kicker: '01 · CUSTOM SOFTWARE',
+    title: 'Full-Stack SaaS & Web Platforms',
     summary:
-      'Custom static and edge-rendered web applications engineered for <0.8s 4G first paint and 0 KB tracker bloat.',
+      'Multi-tenant SaaS products, client portals, dashboards, and clean APIs engineered for reliability and speed.',
     href: withBase('/process'),
-    cta: 'Explore Web Laboratory',
-    highlights: ['Static & Edge SSG', 'Zero-Cookie Telemetry', 'WCAG AA Accessible'],
+    cta: 'Explore SaaS & Web Engineering',
+    highlights: ['Multi-Tenant Apps', 'Client Portals & APIs', 'Sub-0.8s Edge Delivery'],
   },
   {
-    id: 'design',
-    label: 'Design Systems',
-    kicker: '02 · GRAPHICS STUDIO',
-    title: 'Brand & Visual Systems',
+    id: 'websites',
+    label: 'Business Websites',
+    kicker: '02 · WEB PRESENCE',
+    title: 'High-Converting Websites',
     summary:
-      'Architectural design tokens, product UI kits, social campaign creatives, and print-ready brand collateral.',
-    href: withBase('/themes'),
-    cta: 'Explore Graphics Studio',
-    highlights: ['Tokenized UI Kits', 'Campaign Creatives', 'Print & Packaging'],
+      'Fast, responsive marketing and product websites tailored for companies, local businesses, and founders.',
+    href: withBase('/process'),
+    cta: 'Explore Website Builds',
+    highlights: ['Sub-Second 4G Paint', 'Zero-Cookie Privacy', 'WCAG AA Accessible'],
   },
   {
-    id: 'motion',
-    label: 'Product Motion',
-    kicker: '03 · MOTION BAY',
-    title: '60fps Product Walkthroughs',
+    id: 'portals',
+    label: 'Client Portals & APIs',
+    kicker: '03 · WORKFLOWS',
+    title: 'Portals, Dashboards & Integrations',
     summary:
-      'Hardware-decoded launch videos, UI reveal reels under 1.5 MB, and crisp 9:16 social motion packages.',
-    href: withBase('/motion'),
-    cta: 'Explore Motion Bay',
-    highlights: ['60fps Keyframed', 'Under 1.5MB Web Loops', 'Launch & Demo Reels'],
+      'Role-based customer portals, internal operations tools, and clean API integrations built for daily reliability.',
+    href: withBase('/process'),
+    cta: 'Explore Portal Builds',
+    highlights: ['Role-Based Auth', 'REST & Webhooks', 'Clean Data Flows'],
   },
   {
-    id: 'opensource',
-    label: 'Open Source Forge',
-    kicker: '04 · OPEN FORGE',
-    title: 'Developer CLIs & Utilities',
+    id: 'redesign',
+    label: 'Platform Modernization',
+    kicker: '04 · PERFORMANCE',
+    title: 'Speed & Architecture Upgrades',
     summary:
-      'Public Rust, TypeScript, and Python developer tools maintained in-house with a 48-hour core PR review SLA.',
-    href: withBase('/contributors'),
-    cta: 'Explore Open Forge',
-    highlights: ['48h Maintainer SLA', 'Local-First Privacy', 'MIT Licensed'],
+      'Transform slow, bloated websites into crisp, sub-second SaaS-grade web experiences with zero tracker overhead.',
+    href: withBase('/process'),
+    cta: 'Explore Modernization',
+    highlights: ['Sub-0.8s Paint', 'Mobile-First UI', 'Zero Bloat'],
   },
 ];
 ---
@@ -60,10 +60,10 @@ const capabilityTabs = [
 <div class="site-announcement" role="region" aria-label="Platform announcement">
   <div class="announcement-inner">
     <span class="announcement-text">
-      Teqniqks Software &amp; Design Platform · Direct Senior Delivery &amp; Zero-Bloat Engineering
+      Teqniqks SaaS &amp; Web Platform · Built for Companies, Businesses &amp; Founders
     </span>
-    <a href={withBase('/#workshops')} class="announcement-link">
-      Explore Capabilities <span aria-hidden="true">→</span>
+    <a href={withBase('/#packages')} class="announcement-link">
+      View Engagement Packages <span aria-hidden="true">→</span>
     </a>
   </div>
 </div>
@@ -103,8 +103,13 @@ const capabilityTabs = [
           </button>
         </li>
         <li class="nav-item">
-          <a href={withBase('/#about')} class={`nav-link ${currentPath === '/' ? '' : ''}`}>
-            Architecture
+          <a href={withBase('/#solutions')} class={`nav-link ${currentPath === '/' ? '' : ''}`}>
+            Solutions
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href={withBase('/#packages')} class="nav-link">
+            Packages
           </a>
         </li>
         <li class="nav-item">
@@ -131,13 +136,8 @@ const capabilityTabs = [
     </nav>
 
     <div class="header-actions">
-      <a
-        href={siteConfig.contact.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="header-secondary-btn"
-      >
-        GitHub <span aria-hidden="true">↗</span>
+      <a href={withBase('/journey')} class="header-secondary-btn">
+        About
       </a>
       <a href={withBase('/contact')} class="header-primary-btn">
         Start a Project
@@ -158,7 +158,7 @@ const capabilityTabs = [
     </button>
   </div>
 
-  <!-- Mega-Menu 1: Capabilities (2-Column Tabbed Panel) -->
+  <!-- Mega-Menu 1: Capabilities -->
   <div class="mega-panel" id="megaMenuCapabilities" hidden>
     <div class="mega-inner mega-capabilities-grid">
       <div class="mega-tab-rail" role="tablist" aria-label="Capability Disciplines">
@@ -199,14 +199,14 @@ const capabilityTabs = [
       </div>
 
       <aside class="mega-promo-card">
-        <span class="saas-tag is-accent">DIRECT INTAKE</span>
-        <h4 class="promo-title">3 Builds Per Quarter</h4>
+        <span class="saas-tag is-accent">FOR YOUR BUSINESS</span>
+        <h4 class="promo-title">From Brief to Live in Weeks</h4>
         <p class="promo-copy">
-          Work directly with our engineering team from initial specification through production edge
-          deployment with zero outsourcing.
+          Direct collaboration with our engineering and design team, with no agency handoffs, no
+          bloated templates, and full ownership.
         </p>
         <a href={withBase('/contact')} class="promo-cta">
-          Start a Project <span aria-hidden="true">→</span>
+          Request a Quote <span aria-hidden="true">→</span>
         </a>
       </aside>
     </div>
@@ -217,18 +217,13 @@ const capabilityTabs = [
     <div class="mega-inner mega-resources-grid">
       <a href={withBase('/journal')} class="mega-resource-card">
         <span class="saas-eyebrow">JOURNAL</span>
-        <strong>Engineering Dispatches</strong>
-        <span>Essays on flat design systems and zero-cookie web architecture.</span>
+        <strong>Engineering Notes</strong>
+        <span>Articles on flat design systems and zero-cookie web architecture.</span>
       </a>
       <a href={withBase('/journey')} class="mega-resource-card">
         <span class="saas-eyebrow">COMPANY</span>
-        <strong>The Journey</strong>
-        <span>How Teqniqks built an independent software and design platform since 2022.</span>
-      </a>
-      <a href={withBase('/#about')} class="mega-resource-card">
-        <span class="saas-eyebrow">ARCHITECTURE</span>
-        <strong>Zero-Cookie Spec</strong>
-        <span>Self-hosted fonts, static edge delivery, and zero behavioral tracking.</span>
+        <strong>About Teqniqks</strong>
+        <span>Our mission, engineering standards, and how we partner with clients.</span>
       </a>
       <a href={withBase('/privacy')} class="mega-resource-card">
         <span class="saas-eyebrow">COMPLIANCE</span>
@@ -243,23 +238,18 @@ const capabilityTabs = [
     <div class="drawer-inner">
       <ul class="drawer-nav">
         <li>
+          <a href={withBase('/#solutions')} class="drawer-link">
+            Solutions
+          </a>
+        </li>
+        <li>
           <a href={withBase('/process')} class="drawer-link">
-            Web Platforms
+            SaaS &amp; Web Platforms
           </a>
         </li>
         <li>
-          <a href={withBase('/themes')} class="drawer-link">
-            Design Systems
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/motion')} class="drawer-link">
-            Product Motion
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/contributors')} class="drawer-link">
-            Open Source Forge
+          <a href={withBase('/#packages')} class="drawer-link">
+            Packages
           </a>
         </li>
         <li>
@@ -269,7 +259,7 @@ const capabilityTabs = [
         </li>
         <li>
           <a href={withBase('/journey')} class="drawer-link">
-            The Journey
+            About
           </a>
         </li>
         <li>
@@ -433,7 +423,7 @@ const capabilityTabs = [
   }
 
   .brand-logo-img {
-    height: 44px;
+    height: 36px;
     width: auto;
     display: block;
   }
@@ -680,7 +670,7 @@ const capabilityTabs = [
 
   .mega-resources-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 12px;
   }
 
