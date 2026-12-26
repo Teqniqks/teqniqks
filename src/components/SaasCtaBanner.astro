@@ -287,4 +287,21 @@ const faqs = [
       grid-template-columns: 1fr;
     }
   }
+  @media (max-width: 640px) {
+    .inset-cta-banner {
+      padding: var(--space-l);
+      min-height: auto;
+    }
+
+    .banner-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .banner-actions a,
+    .banner-actions button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
 </style>

@@ -8,30 +8,6 @@ interface Props {
 
 const { currentPath = '/' } = Astro.props;
 const currentYear = new Date().getFullYear();
-
-const capabilities = [
-  {
-    label: 'FOR COMPANIES',
-    title: 'SaaS Applications',
-    summary: 'Custom web apps, dashboards, and client portals built for your workflows.',
-    cta: 'View architecture →',
-    href: withBase('/process'),
-  },
-  {
-    label: 'FOR BUSINESSES',
-    title: 'Business Websites',
-    summary: 'Fast, mobile-ready websites engineered to convert visitors into customers.',
-    cta: 'Explore solutions →',
-    href: withBase('/#solutions'),
-  },
-  {
-    label: 'UPGRADES',
-    title: 'Speed & Modernization',
-    summary: 'Upgrade slow or outdated platforms into sub-second, maintainable systems.',
-    cta: 'See packages →',
-    href: withBase('/#packages'),
-  },
-];
 ---
 
 <div class="site-announcement" role="region" aria-label="Platform announcement">
@@ -120,74 +96,40 @@ const capabilities = [
     </button>
   </div>
 
-  <!-- Mega-Menu 1: Capabilities (SaaS 3-Card Grid) -->
+  <!-- Mega-Menu 1: Capabilities (Choreo-Style, Trimmed to Essentials) -->
   <div class="mega-panel" id="megaMenuCapabilities" hidden>
-    <div class="mega-inner mega-simple-grid">
-      {capabilities.map((item, idx) => (
-        <a href={item.href} class="mega-resource-card">
-          <div class="mega-card-top">
-            <span class="mega-card-icon" aria-hidden="true">
-              {idx === 0 && (
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <rect
-                    x="1.5"
-                    y="2.5"
-                    width="13"
-                    height="11"
-                    rx="1.5"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  />
-                  <path d="M1.5 6H14.5M5.5 6V13.5" stroke="currentColor" stroke-width="1.5" />
-                </svg>
-              )}
-              {idx === 1 && (
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
-                  <path
-                    d="M2 8H14M8 2C9.7 3.8 10.5 5.8 10.5 8C10.5 10.2 9.7 12.2 8 14C6.3 12.2 5.5 10.2 5.5 8C5.5 5.8 6.3 3.8 8 2Z"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  />
-                </svg>
-              )}
-              {idx === 2 && (
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path
-                    d="M9 1.5L3.5 9H8L7 14.5L12.5 7H8L9 1.5Z"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              )}
-            </span>
-            <span class="saas-eyebrow">{item.label}</span>
+    <div class="mega-inner choreo-mega-layout">
+      <div class="choreo-rail" aria-hidden="true">
+        <span>Build</span>
+        <span>Design</span>
+        <span>Launch</span>
+      </div>
+      <div class="choreo-content">
+        <div class="choreo-cols choreo-cols-two">
+          <div class="choreo-col">
+            <span class="choreo-col-head">FOR COMPANIES</span>
+            <ul class="choreo-col-links">
+              <li>
+                <a href={withBase('/process')}>SaaS &amp; Web Engineering</a>
+              </li>
+            </ul>
+            <p class="choreo-col-desc">
+              Custom web apps, dashboards, and portals tailored to your workflows.
+            </p>
           </div>
-          <strong>{item.title}</strong>
-          <span class="mega-card-summary">{item.summary}</span>
-          <span class="mega-card-cta">
-            {item.cta.replace(' →', '')}
-            <svg
-              class="mega-cta-arrow"
-              width="14"
-              height="14"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-                stroke="currentColor"
-                stroke-width="1.75"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </span>
-        </a>
-      ))}
+          <div class="choreo-col">
+            <span class="choreo-col-head">FOR BUSINESSES</span>
+            <ul class="choreo-col-links">
+              <li>
+                <a href={withBase('/#solutions')}>Custom Websites</a>
+              </li>
+            </ul>
+            <p class="choreo-col-desc">
+              Fast, mobile-ready websites and modernizations built for speed.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -259,6 +201,11 @@ const capabilities = [
   const toggle = document.getElementById('mobileToggle');
   const drawer = document.getElementById('mobileDrawer');
   const header = document.getElementById('siteHeader');
+  const syncHeaderScroll = () => {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  syncHeaderScroll();
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
   const megaTriggers = Array.from(document.querySelectorAll('[data-mega-trigger]'));
   const megaPanels = Array.from(document.querySelectorAll('.mega-panel'));
 
@@ -377,10 +324,18 @@ const capabilities = [
     position: sticky;
     top: 0;
     z-index: 900;
-    background-color: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border-bottom: 1px solid var(--border-hairline);
+    background-color: color-mix(in srgb, var(--bg-canvas) 55%, transparent);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid rgba(17, 19, 24, 0.05);
+    transition:
+      background-color 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .site-header.is-scrolled {
+    background-color: color-mix(in srgb, var(--bg-canvas) 92%, transparent);
+    border-bottom-color: var(--border-hairline);
   }
 
   .header-inner {
@@ -517,15 +472,29 @@ const capabilities = [
     transform: translateY(-50%);
   }
 
+  @keyframes popoverIn {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   .mega-panel {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    background-color: var(--bg-surface);
-    border-bottom: 1px solid var(--border-hairline-bright);
-    padding: var(--space-xl) var(--gutter);
+    background-color: var(--bg-canvas);
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+    box-shadow: 0 24px 48px rgba(17, 19, 24, 0.06);
+    padding: 40px var(--gutter) 44px;
     z-index: 890;
+    animation: popoverIn 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .mega-inner {
@@ -533,10 +502,107 @@ const capabilities = [
     margin: 0 auto;
   }
 
-  .mega-simple-grid {
+  .choreo-mega-layout {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .choreo-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border-hairline);
+    padding-right: 32px;
+  }
+
+  .choreo-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .choreo-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 180ms ease;
+    width: fit-content;
+  }
+
+  .choreo-top-link span {
+    color: var(--accent-primary);
+    transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .choreo-top-link:hover {
+    color: var(--accent-primary);
+  }
+
+  .choreo-top-link:hover span {
+    transform: translateX(3px);
+  }
+
+  .choreo-cols {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .choreo-col {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 18px;
+  }
+
+  .choreo-col-head {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+  }
+
+  .choreo-col-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .choreo-col-links a {
+    font-size: 0.925rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .choreo-col-links a:hover {
+    color: var(--accent-primary);
+  }
+
+  .choreo-col-desc {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--text-muted);
   }
 
   .mega-tab-rail {

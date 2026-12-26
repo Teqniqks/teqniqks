@@ -45,41 +45,19 @@ import { withBase } from '../utils/url';
     </div>
 
     <div class="hero-stat-pair saas-animate-in" style="--anim-delay: 220ms;">
-      <span class="stat-pill">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path
-            d="M9 1.5L3.5 9H8L7 14.5L12.5 7H8L9 1.5Z"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+      <span class="stat-item">
         <strong>Sub-second</strong> load speed
       </span>
-      <span class="stat-pill">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path
-            d="M8 1.5L2.5 4V7.5C2.5 11 4.8 13.8 8 14.5C11.2 13.8 13.5 11 13.5 7.5V4L8 1.5Z"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+      <span class="stat-sep" aria-hidden="true">
+        |
+      </span>
+      <span class="stat-item">
         <strong>Privacy-first</strong> zero cookies
       </span>
-      <span class="stat-pill">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5" />
-          <path
-            d="M8 4.5V8L10.5 9.5"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
+      <span class="stat-sep" aria-hidden="true">
+        |
+      </span>
+      <span class="stat-item">
         <strong>24h</strong> direct engineer reply
       </span>
     </div>
@@ -107,7 +85,8 @@ import { withBase } from '../utils/url';
     position: relative;
     overflow: hidden;
     background-color: var(--bg-canvas);
-    padding: clamp(4rem, 8vw, 7rem) 0 clamp(3.5rem, 6vw, 5.5rem);
+    margin-top: -72px;
+    padding: calc(72px + clamp(4rem, 8vw, 7rem)) 0 clamp(3.5rem, 6vw, 5.5rem);
     border-bottom: 1px solid var(--border-hairline);
   }
 
@@ -221,24 +200,15 @@ import { withBase } from '../utils/url';
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 14px;
     font-size: 0.875rem;
-    color: var(--text-secondary);
+    color: var(--text-muted);
   }
 
-  .stat-pill {
+  .stat-item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    background-color: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-pill);
-  }
-
-  .stat-pill svg {
-    color: var(--accent-primary);
-    flex-shrink: 0;
+    gap: 5px;
   }
 
   .hero-stat-pair strong {
@@ -249,5 +219,36 @@ import { withBase } from '../utils/url';
 
   .stat-sep {
     color: var(--border-hairline-bright);
+  }
+
+  @media (max-width: 640px) {
+    .saas-hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+    }
+
+    .hero-display-title {
+      font-size: clamp(2.15rem, 9.5vw, 2.85rem);
+      line-height: 1.04;
+    }
+
+    .hero-cta-row {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .hero-cta-row a {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .hero-stat-pair {
+      gap: 8px;
+    }
+
+    .stat-pill {
+      font-size: 0.8125rem;
+      padding: 6px 10px;
+    }
   }
 </style>
