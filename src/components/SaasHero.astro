@@ -223,7 +223,8 @@ import { withBase } from '../utils/url';
 
   @media (max-width: 640px) {
     .saas-hero {
-      padding: var(--space-2xl) 0 var(--space-xl);
+      margin-top: -72px;
+      padding: calc(72px + var(--space-xl)) 0 var(--space-xl);
     }
 
     .hero-display-title {
@@ -243,12 +244,12 @@ import { withBase } from '../utils/url';
     }
 
     .hero-stat-pair {
-      gap: 8px;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .stat-pill {
-      font-size: 0.8125rem;
-      padding: 6px 10px;
+    .stat-sep {
+      display: none;
     }
   }
 </style>
