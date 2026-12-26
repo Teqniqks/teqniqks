@@ -1,8 +1,36 @@
 ---
-import { getCollection } from 'astro:content';
 import { withBase } from '../utils/url';
 
-const workEntries = await getCollection('work');
+const services = [
+  {
+    title: 'Web Platforms',
+    desc: 'Custom static and edge-rendered web apps engineered for <0.8s 4G first paint and zero tracker bloat.',
+    stack: 'Astro · TypeScript',
+    badge: 'WEB LAB',
+    href: withBase('/process'),
+  },
+  {
+    title: 'Design Systems',
+    desc: 'Tokenized brand identities, UI component kits, social creatives, and print-ready collateral.',
+    stack: 'Tokens · UI Kits',
+    badge: 'GRAPHICS',
+    href: withBase('/themes'),
+  },
+  {
+    title: 'Product Motion',
+    desc: '60fps keyframed product walkthroughs and hardware-decoded web loops under 1.5 MB.',
+    stack: '60fps · Web Loops',
+    badge: 'MOTION BAY',
+    href: withBase('/motion'),
+  },
+  {
+    title: 'Open Tooling',
+    desc: 'Developer CLIs and local-first utilities maintained in-house with a 48-hour PR review SLA.',
+    stack: 'Rust · Python',
+    badge: 'OPEN FORGE',
+    href: withBase('/contributors'),
+  },
+];
 ---
 
 <section class="saas-hero" id="teqniqksHero" aria-labelledby="hero-heading">
@@ -21,8 +49,8 @@ const workEntries = await getCollection('work');
       <a href={withBase('/#contact')} class="saas-btn-primary hero-primary-cta">
         Start a Project <span aria-hidden="true">→</span>
       </a>
-      <a href={withBase('/work')} class="saas-btn-outline">
-        Explore Live Systems
+      <a href={withBase('/#workshops')} class="saas-btn-outline">
+        Explore Capabilities
       </a>
     </div>
 
@@ -40,11 +68,11 @@ const workEntries = await getCollection('work');
         |
       </span>
       <span>
-        <strong>{workEntries.length}</strong> live production systems
+        <strong>4</strong> in-house disciplines
       </span>
     </div>
 
-    <!-- Aven & Patientdesk-inspired Interactive SaaS Workspace Preview -->
+    <!-- Interactive SaaS Workspace Preview (No personal project listings) -->
     <div class="workspace-outer">
       <div class="workspace-window">
         <div class="workspace-header">
@@ -65,9 +93,9 @@ const workEntries = await getCollection('work');
               role="tab"
               class="ws-tab is-active"
               aria-selected="true"
-              data-wb-tab="systems"
+              data-wb-tab="capabilities"
             >
-              Production Systems
+              Capabilities
             </button>
             <button type="button" role="tab" class="ws-tab" aria-selected="false" data-wb-tab="sla">
               Delivery SLA
@@ -87,7 +115,6 @@ const workEntries = await getCollection('work');
         </div>
 
         <div class="workspace-body">
-          <!-- Left Sidebar: 4 In-House Disciplines -->
           <aside class="ws-sidebar" aria-label="In-house disciplines">
             <span class="ws-side-label">IN-HOUSE TEAMS</span>
             <a href={withBase('/process')} class="ws-side-item is-active">
@@ -125,26 +152,25 @@ const workEntries = await getCollection('work');
             </div>
           </aside>
 
-          <!-- Right Main Stage -->
           <div class="ws-main">
-            <!-- Tab 1: Production Systems -->
-            <div class="wb-panel is-active" data-wb-panel="systems">
+            <!-- Tab 1: Capabilities -->
+            <div class="wb-panel is-active" data-wb-panel="capabilities">
               <div class="ws-feed-header">
-                <span class="ws-feed-title">Verified Production Repositories</span>
-                <a href={withBase('/work')} class="ws-feed-link">
-                  All {workEntries.length} systems →
+                <span class="ws-feed-title">In-House Engineering &amp; Design Modules</span>
+                <a href={withBase('/contact')} class="ws-feed-link">
+                  Start a Project →
                 </a>
               </div>
               <div class="ws-feed-list">
-                {workEntries.slice(0, 4).map((entry) => (
-                  <a href={withBase(`/work/${entry.id}`)} class="ws-feed-row">
+                {services.map((item) => (
+                  <a href={item.href} class="ws-feed-row">
                     <div class="ws-row-info">
-                      <strong>{entry.data.title}</strong>
-                      <span>{entry.data.tagline}</span>
+                      <strong>{item.title}</strong>
+                      <span>{item.desc}</span>
                     </div>
                     <div class="ws-row-badges">
-                      <span class="ws-lang-chip">{entry.data.languages[0] ?? 'TypeScript'}</span>
-                      <span class="saas-tag">{entry.data.category}</span>
+                      <span class="ws-lang-chip">{item.stack}</span>
+                      <span class="saas-tag">{item.badge}</span>
                     </div>
                   </a>
                 ))}
@@ -189,7 +215,7 @@ const workEntries = await getCollection('work');
                 <div class="ws-sla-card">
                   <span>FONT ORIGIN</span>
                   <strong>Self-Hosted</strong>
-                  <p>Space Grotesk, Sora, and JetBrains Mono served from static edge.</p>
+                  <p>Outfit and JetBrains Mono served directly from static edge.</p>
                 </div>
                 <div class="ws-sla-card">
                   <span>COMPLIANCE</span>
@@ -201,7 +227,6 @@ const workEntries = await getCollection('work');
           </div>
         </div>
 
-        <!-- Bottom 3-Step Workflow Pills (Aven-inspired) -->
         <div class="workspace-step-bar">
           <span class="step-pill">01 Share your product spec</span>
           <span class="step-line" aria-hidden="true"></span>
@@ -254,9 +279,9 @@ const workEntries = await getCollection('work');
   .hero-display-title {
     font-family: var(--font-display);
     font-size: clamp(2.75rem, 6.2vw, 5.15rem);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 0.96;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.04em;
     color: var(--text-primary);
     max-width: 18ch;
     margin-bottom: var(--space-m);
@@ -308,7 +333,6 @@ const workEntries = await getCollection('work');
     color: var(--border-hairline-bright);
   }
 
-  /* Workspace Preview Frame */
   .workspace-outer {
     width: 100%;
     max-width: 1060px;

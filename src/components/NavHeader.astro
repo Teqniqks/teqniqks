@@ -1,7 +1,6 @@
 ---
 import { siteConfig } from '../config/site';
 import { withBase } from '../utils/url';
-import { getCollection } from 'astro:content';
 
 interface Props {
   currentPath?: string;
@@ -9,7 +8,6 @@ interface Props {
 
 const { currentPath = '/' } = Astro.props;
 const currentYear = new Date().getFullYear();
-const workEntries = await getCollection('work');
 
 const capabilityTabs = [
   {
@@ -43,7 +41,7 @@ const capabilityTabs = [
       'Hardware-decoded launch videos, UI reveal reels under 1.5 MB, and crisp 9:16 social motion packages.',
     href: withBase('/motion'),
     cta: 'Explore Motion Bay',
-    highlights: ['60fps Keyframed UI', 'Under 1.5MB Web Loops', 'Launch & Demo Reels'],
+    highlights: ['60fps Keyframed', 'Under 1.5MB Web Loops', 'Launch & Demo Reels'],
   },
   {
     id: 'opensource',
@@ -62,10 +60,10 @@ const capabilityTabs = [
 <div class="site-announcement" role="region" aria-label="Platform announcement">
   <div class="announcement-inner">
     <span class="announcement-text">
-      Teqniqks Engineering Platform · Direct Senior Delivery &amp; Open Source Tooling
+      Teqniqks Software &amp; Design Platform · Direct Senior Delivery &amp; Zero-Bloat Engineering
     </span>
-    <a href={withBase('/work')} class="announcement-link">
-      Explore Production Systems <span aria-hidden="true">→</span>
+    <a href={withBase('/#workshops')} class="announcement-link">
+      Explore Capabilities <span aria-hidden="true">→</span>
     </a>
   </div>
 </div>
@@ -105,27 +103,7 @@ const capabilityTabs = [
           </button>
         </li>
         <li class="nav-item">
-          <button
-            type="button"
-            class="nav-trigger"
-            aria-expanded="false"
-            aria-controls="megaMenuSystems"
-            data-mega-trigger="megaMenuSystems"
-          >
-            <span>Systems</span>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path
-                d="M3 4.5L6 7.5L9 4.5"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </li>
-        <li class="nav-item">
-          <a href={withBase('/#about')} class="nav-link">
+          <a href={withBase('/#about')} class={`nav-link ${currentPath === '/' ? '' : ''}`}>
             Architecture
           </a>
         </li>
@@ -221,49 +199,20 @@ const capabilityTabs = [
       </div>
 
       <aside class="mega-promo-card">
-        <span class="saas-tag is-accent">OPEN SOURCE</span>
-        <h4 class="promo-title">ContexaForge CLI</h4>
+        <span class="saas-tag is-accent">DIRECT INTAKE</span>
+        <h4 class="promo-title">3 Builds Per Quarter</h4>
         <p class="promo-copy">
-          Zero-dependency Node.js CLI synthesizing tailored agent rules and QA workflows from live
-          codebases.
+          Work directly with our engineering team from initial specification through production edge
+          deployment with zero outsourcing.
         </p>
-        <a href={withBase('/work/contexaforge')} class="promo-cta">
-          Inspect Case Study <span aria-hidden="true">→</span>
+        <a href={withBase('/contact')} class="promo-cta">
+          Start a Project <span aria-hidden="true">→</span>
         </a>
       </aside>
     </div>
   </div>
 
-  <!-- Mega-Menu 2: Production Systems -->
-  <div class="mega-panel" id="megaMenuSystems" hidden>
-    <div class="mega-inner mega-systems-wrap">
-      <div class="mega-systems-head">
-        <div>
-          <span class="saas-eyebrow">PRODUCTION SYSTEMS</span>
-          <h3 class="mega-systems-title">Live Applications &amp; Open Tooling</h3>
-        </div>
-        <a href={withBase('/work')} class="mega-all-link">
-          View All Systems <span aria-hidden="true">→</span>
-        </a>
-      </div>
-      <div class="mega-systems-grid">
-        {workEntries.map((entry) => (
-          <a href={withBase(`/work/${entry.id}`)} class="mega-system-card">
-            <div class="system-card-top">
-              <span class="saas-tag">{entry.data.category}</span>
-              <span class="system-arrow" aria-hidden="true">
-                →
-              </span>
-            </div>
-            <strong class="system-card-name">{entry.data.title}</strong>
-            <span class="system-card-tagline">{entry.data.tagline}</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </div>
-
-  <!-- Mega-Menu 3: Resources -->
+  <!-- Mega-Menu 2: Resources -->
   <div class="mega-panel" id="megaMenuResources" hidden>
     <div class="mega-inner mega-resources-grid">
       <a href={withBase('/journal')} class="mega-resource-card">
@@ -273,8 +222,8 @@ const capabilityTabs = [
       </a>
       <a href={withBase('/journey')} class="mega-resource-card">
         <span class="saas-eyebrow">COMPANY</span>
-        <strong>The Journey &amp; Roster</strong>
-        <span>How six engineers built an independent craft platform since 2022.</span>
+        <strong>The Journey</strong>
+        <span>How Teqniqks built an independent software and design platform since 2022.</span>
       </a>
       <a href={withBase('/#about')} class="mega-resource-card">
         <span class="saas-eyebrow">ARCHITECTURE</span>
@@ -283,7 +232,7 @@ const capabilityTabs = [
       </a>
       <a href={withBase('/privacy')} class="mega-resource-card">
         <span class="saas-eyebrow">COMPLIANCE</span>
-        <strong>Privacy &amp; Zero-Cookie Spec</strong>
+        <strong>Privacy &amp; Compliance</strong>
         <span>Verifiable Sri Lanka PDPA No. 9 &amp; EU GDPR architecture declaration.</span>
       </a>
     </div>
@@ -295,7 +244,7 @@ const capabilityTabs = [
       <ul class="drawer-nav">
         <li>
           <a href={withBase('/process')} class="drawer-link">
-            Capabilities · Web Lab
+            Web Platforms
           </a>
         </li>
         <li>
@@ -311,11 +260,6 @@ const capabilityTabs = [
         <li>
           <a href={withBase('/contributors')} class="drawer-link">
             Open Source Forge
-          </a>
-        </li>
-        <li>
-          <a href={withBase('/work')} class="drawer-link">
-            WORK
           </a>
         </li>
         <li>
@@ -371,7 +315,6 @@ const capabilityTabs = [
     });
   });
 
-  // Tab switching inside Capabilities Mega-Menu
   const capTabs = Array.from(document.querySelectorAll('[data-cap-tab]'));
   const capPanels = Array.from(document.querySelectorAll('[data-cap-panel]'));
   capTabs.forEach((tab) => {
@@ -424,7 +367,6 @@ const capabilityTabs = [
 </script>
 
 <style>
-  /* Announcement Bar */
   .site-announcement {
     background-color: var(--bg-inverse);
     color: var(--text-on-inverse);
@@ -462,7 +404,6 @@ const capabilityTabs = [
     color: var(--text-on-inverse);
   }
 
-  /* Sticky Glassmorphic Header */
   .site-header {
     position: sticky;
     top: 0;
@@ -497,7 +438,6 @@ const capabilityTabs = [
     display: block;
   }
 
-  /* Pill-Grouped Desktop Navigation */
   .desktop-nav {
     display: flex;
     align-items: center;
@@ -589,7 +529,6 @@ const capabilityTabs = [
     transform: translateY(-1px);
   }
 
-  /* Mega-Menus */
   .mega-panel {
     position: absolute;
     top: 100%;
@@ -656,7 +595,7 @@ const capabilityTabs = [
   .mega-tab-label {
     font-family: var(--font-display);
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-primary);
   }
 
@@ -739,72 +678,6 @@ const capabilityTabs = [
     color: var(--accent-primary);
   }
 
-  /* Systems Mega-Menu */
-  .mega-systems-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: var(--space-l);
-    padding-bottom: var(--space-m);
-    border-bottom: 1px solid var(--border-hairline);
-  }
-
-  .mega-systems-title {
-    font-size: 1.5rem;
-    margin-top: 4px;
-  }
-
-  .mega-all-link {
-    font-weight: 600;
-    font-size: 0.875rem;
-    color: var(--accent-strong);
-  }
-
-  .mega-systems-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-  }
-
-  .mega-system-card {
-    background-color: var(--bg-canvas);
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-md);
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: border-color 150ms ease;
-  }
-
-  .mega-system-card:hover {
-    border-color: var(--accent-primary);
-  }
-
-  .system-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .system-arrow {
-    color: var(--accent-strong);
-    font-weight: 600;
-  }
-
-  .system-card-name {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    color: var(--text-primary);
-  }
-
-  .system-card-tagline {
-    font-size: 0.8125rem;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-
-  /* Resources Mega-Menu */
   .mega-resources-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -838,7 +711,6 @@ const capabilityTabs = [
     line-height: 1.5;
   }
 
-  /* Mobile Toggle & Drawer */
   .mobile-toggle {
     display: none;
     width: 44px;
@@ -890,7 +762,7 @@ const capabilityTabs = [
   .drawer-link {
     font-family: var(--font-display);
     font-size: 1.6rem;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-primary);
     text-decoration: none;
   }
