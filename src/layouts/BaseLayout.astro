@@ -3,7 +3,6 @@ import '../styles/tokens.css';
 import NavHeader from '../components/NavHeader.astro';
 import Footer from '../components/Footer.astro';
 import ThemeEngine from '../components/ThemeEngine.astro';
-import ThemeSwitcher from '../components/ThemeSwitcher.astro';
 import MaintenanceScreen from '../components/MaintenanceScreen.astro';
 import { activeTheme } from '../config/theme';
 import { siteConfig } from '../config/site';
@@ -20,7 +19,7 @@ interface Props {
 
 const {
   title,
-  description = 'Teqniqks / Independent digital engineering dwelling in Sri Lanka.',
+  description = 'Teqniqks · Independent software engineering and design systems platform.',
   canonicalPath = '/',
 } = Astro.props;
 
@@ -45,14 +44,7 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
     <!-- Critical Font Preloading -->
     <link
       rel="preload"
-      href={withBase('/fonts/SpaceGrotesk-Variable.woff2')}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href={withBase('/fonts/Sora-Variable.woff2')}
+      href={withBase('/fonts/Outfit-Variable.woff2')}
       as="font"
       type="font/woff2"
       crossorigin
@@ -71,7 +63,7 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
 
     <title>{title} / Teqniqks</title>
 
-    <!-- Global Dynamic Theme Provider -->
+    <!-- Global Architectural SaaS Tokens -->
     <ThemeEngine />
   </head>
   <body>
@@ -81,16 +73,16 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
       </main>
     ) : (
       <>
-        <!-- Theme-Matched Screen Content Loader (shown only if load exceeds 300ms) -->
+        <!-- Light-First Screen Content Loader (shown only if load exceeds 300ms) -->
         <div class="teqniqks-screen-loader is-hidden" id="teqniqksScreenLoader" aria-hidden="true">
           <div class="loader-core">
             <div class="loader-ring"></div>
             <span class="loader-brand">Teqniqks</span>
           </div>
-          <span class="loader-status">LOADING CONTENT</span>
+          <span class="loader-status">LOADING PLATFORM</span>
         </div>
 
-        <!-- Minimal Theme-Matched Route & Load Progress Bar -->
+        <!-- Minimal Flat Route & Load Progress Bar -->
         <div class="teqniqks-route-loader" id="teqniqksRouteLoader" aria-hidden="true"></div>
 
         <!-- Keyboard Accessibility Skip Link -->
@@ -105,7 +97,6 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
         </main>
 
         <Footer />
-        <ThemeSwitcher />
 
         <script is:inline>
           (function () {
@@ -148,12 +139,10 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
                 bar.classList.add('is-loading');
               }
               if (screen) {
-                // Only show full-screen spinner if loading takes longer than 300ms
                 delayTimer = setTimeout(function () {
                   screen.classList.remove('is-hidden');
                 }, 300);
               }
-              // Safety cap so slow third-party resources never block the screen
               safetyTimer = setTimeout(hideLoaders, 1800);
             }
 
@@ -206,8 +195,9 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
     left: 20px;
     z-index: 1000;
     padding: 8px 16px;
-    background-color: var(--color-raw-amber-vivid);
-    color: #080503;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
@@ -226,8 +216,7 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
     width: 0%;
     z-index: 10050;
     pointer-events: none;
-    background: linear-gradient(90deg, var(--text-accent-soft), var(--text-accent));
-    box-shadow: 0 0 10px var(--color-accent-glow, rgba(82, 164, 104, 0.45));
+    background-color: var(--accent-primary);
     opacity: 0;
     transition:
       width 320ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -244,7 +233,6 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
     width: 100%;
   }
 
-  /* Theme-Matched Screen Content Loader */
   .teqniqks-screen-loader {
     position: fixed;
     inset: 0;
@@ -281,24 +269,24 @@ const fullCanonicalUrl = new URL(canonicalPath, siteUrl).toString();
     inset: 0;
     border-radius: 50%;
     border: 2px solid var(--border-hairline);
-    border-top-color: var(--text-accent);
-    border-right-color: var(--text-accent-soft);
+    border-top-color: var(--accent-primary);
+    border-right-color: var(--text-primary);
     animation: teqniqksLoaderSpin 0.85s linear infinite;
   }
 
   .loader-brand {
     font-family: var(--font-display);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
     color: var(--text-primary);
   }
 
   .loader-status {
     font-family: var(--font-mono);
     font-size: 0.65rem;
-    letter-spacing: 0.18em;
-    color: var(--text-accent);
+    letter-spacing: 0.16em;
+    color: var(--accent-strong);
   }
 
   @keyframes teqniqksLoaderSpin {

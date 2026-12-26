@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { HomePage } from './pages/HomePage';
 
 const ROUTES: Array<{ path: string; expectedTitle: string }> = [
-  { path: '/', expectedTitle: 'Software & Design Dwelling / Teqniqks' },
+  { path: '/', expectedTitle: 'Software & Design Platform / Teqniqks' },
   { path: '/work', expectedTitle: 'Work & Production Systems / Teqniqks' },
   { path: '/work/contexaforge', expectedTitle: 'ContexaForge / Teqniqks' },
   { path: '/process', expectedTitle: 'Web Laboratory / Teqniqks' },
@@ -30,8 +30,13 @@ test.describe('Site navigation and route integrity', () => {
     const home = new HomePage(page);
     await home.goto();
 
-    const contexaLink = page.locator('a[href$="/work/contexaforge"]').first();
-    await contexaLink.scrollIntoViewIfNeeded();
+    const contexaTab = page.locator('[data-case-tab="contexaforge"]');
+    await contexaTab.scrollIntoViewIfNeeded();
+    await contexaTab.click();
+
+    const contexaLink = page
+      .locator('[data-case-panel="contexaforge"] a[href$="/work/contexaforge"]')
+      .first();
     await contexaLink.click();
 
     await expect(page).toHaveURL(/\/work\/contexaforge\/?$/);

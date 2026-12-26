@@ -1,0 +1,452 @@
+---
+import { withBase } from '../utils/url';
+---
+
+<section class="capabilities-section" id="workshops" aria-labelledby="workshops-heading">
+  <div class="site-container">
+    <div class="cap-header">
+      <h2 id="workshops-heading" class="cap-title">
+        Everything you need to ship,
+        <span class="title-muted">under one team.</span>
+      </h2>
+      <p class="cap-sub">
+        Start with a custom web platform or brand system. Expand into product motion and open
+        tooling without hiring external agencies.
+      </p>
+
+      <!-- Centered Segmented Pill Switcher (Patientdesk.ai inspired) -->
+      <div class="cap-segmented" role="tablist" aria-label="Capability tracks">
+        <button
+          type="button"
+          role="tab"
+          class="seg-btn is-active"
+          aria-selected="true"
+          data-cap-track="engineering"
+        >
+          Web &amp; Open Tooling
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="seg-btn"
+          aria-selected="false"
+          data-cap-track="design"
+        >
+          Design &amp; Product Motion
+        </button>
+      </div>
+    </div>
+
+    <!-- Track 1: Web & Open Tooling -->
+    <div class="cap-track-panel is-active" data-cap-track-panel="engineering">
+      <div class="track-split-box">
+        <div class="track-workflow-col">
+          <span class="saas-eyebrow">01 · WEB LABORATORY &amp; OPEN FORGE</span>
+          <h3 class="track-heading">Sub-second web platforms &amp; MIT developer CLIs</h3>
+          <p class="track-copy">
+            Every build is engineered in-house with Astro, TypeScript, Rust, and Go for instant 4G
+            rendering and clean maintainability.
+          </p>
+
+          <!-- Node Workflow Chain -->
+          <div class="workflow-nodes" aria-label="Engineering delivery pipeline">
+            <div class="wf-chip is-primary">Spec Received</div>
+            <span class="wf-line" aria-hidden="true">
+              →
+            </span>
+            <div class="wf-chip">Architecture</div>
+            <span class="wf-line" aria-hidden="true">
+              →
+            </span>
+            <div class="wf-chip">Edge Build</div>
+            <span class="wf-line" aria-hidden="true">
+              →
+            </span>
+            <div class="wf-chip is-verified">Verified &lt;0.8s</div>
+          </div>
+
+          <div class="track-links">
+            <a href={withBase('/process')} class="saas-btn-primary">
+              Explore Web Lab →
+            </a>
+            <a href={withBase('/contributors')} class="saas-btn-outline">
+              Explore Open Forge
+            </a>
+          </div>
+        </div>
+
+        <!-- UI Micro-Preview Cards (AI Notetaker / Vorking inspired) -->
+        <div class="track-previews-col">
+          <div class="ui-preview-card">
+            <div class="ui-mock-window">
+              <div class="mock-row">
+                <span class="mock-pill is-accent">PASS</span>
+                <span class="mock-text">First Contentful Paint · 0.42s</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-pill is-accent">PASS</span>
+                <span class="mock-text">Third-Party Trackers · 0 KB</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-pill is-dark">EDGE</span>
+                <span class="mock-text">Static Assets · Self-Hosted</span>
+              </div>
+            </div>
+            <h4>Web Performance Audits</h4>
+            <p>Verified sub-second paint on throttled 4G without heavy JS bundles.</p>
+          </div>
+
+          <div class="ui-preview-card">
+            <div class="ui-mock-window">
+              <div class="mock-code-line">
+                <span class="code-key">contexaforge</span> init --analyze
+              </div>
+              <div class="mock-code-sub">
+                <span>AGENTS.md generated</span>
+                <strong>48h PR SLA</strong>
+              </div>
+            </div>
+            <h4>Open Source Developer CLIs</h4>
+            <p>Public Rust, TypeScript, and Python tools maintained in-house.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Track 2: Design & Product Motion -->
+    <div class="cap-track-panel" data-cap-track-panel="design" hidden>
+      <div class="track-split-box">
+        <div class="track-workflow-col">
+          <span class="saas-eyebrow">02 · GRAPHICS STUDIO &amp; MOTION BAY</span>
+          <h3 class="track-heading">Tokenized brand systems &amp; 60fps launch reels</h3>
+          <p class="track-copy">
+            Cohesive visual identities, social campaign kits, and hardware-decoded UI walkthroughs
+            exported under 1.5 MB for web playback.
+          </p>
+
+          <div class="workflow-nodes" aria-label="Design and motion pipeline">
+            <div class="wf-chip is-primary">Brand Tokens</div>
+            <span class="wf-line" aria-hidden="true">
+              →
+            </span>
+            <div class="wf-chip">UI Components</div>
+            <span class="wf-line" aria-hidden="true">
+              →
+            </span>
+            <div class="wf-chip">60fps Motion</div>
+            <span class="wf-line" aria-hidden="true">
+              →
+            </span>
+            <div class="wf-chip is-verified">&lt;1.5MB Export</div>
+          </div>
+
+          <div class="track-links">
+            <a href={withBase('/themes')} class="saas-btn-primary">
+              Explore Graphics Studio →
+            </a>
+            <a href={withBase('/motion')} class="saas-btn-outline">
+              Explore Motion Bay
+            </a>
+          </div>
+        </div>
+
+        <div class="track-previews-col">
+          <div class="ui-preview-card">
+            <div class="ui-mock-window">
+              <div class="token-swatches">
+                <span class="swatch s-ink">#111318</span>
+                <span class="swatch s-accent">#FF6C00</span>
+                <span class="swatch s-gray">#4B5563</span>
+              </div>
+              <div class="mock-code-sub">
+                <span>Outfit · JetBrains Mono</span>
+                <strong>Flat Tokens</strong>
+              </div>
+            </div>
+            <h4>Design Token Systems</h4>
+            <p>Consistent typography, print collateral, and social campaign kits.</p>
+          </div>
+
+          <div class="ui-preview-card">
+            <div class="ui-mock-window">
+              <div class="mock-row">
+                <span class="mock-pill is-dark">60 FPS</span>
+                <span class="mock-text">Product UI Reveal · 16:9 &amp; 9:16</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-pill is-accent">1.2 MB</span>
+                <span class="mock-text">Hardware-Decoded Web Loop</span>
+              </div>
+            </div>
+            <h4>60fps Product Walkthroughs</h4>
+            <p>Crisp launch videos engineered with zero forced audio autoplay.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const trackBtns = Array.from(document.querySelectorAll('[data-cap-track]'));
+  const trackPanels = Array.from(document.querySelectorAll('[data-cap-track-panel]'));
+
+  trackBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-cap-track');
+      trackBtns.forEach((b) => {
+        const active = b.getAttribute('data-cap-track') === target;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      trackPanels.forEach((p) => {
+        if (p instanceof HTMLElement) {
+          const active = p.getAttribute('data-cap-track-panel') === target;
+          p.classList.toggle('is-active', active);
+          p.hidden = !active;
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .capabilities-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--bg-canvas);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .cap-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .cap-title {
+    font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+    max-width: 20ch;
+    margin-bottom: var(--space-s);
+  }
+
+  .title-muted {
+    display: block;
+    color: var(--text-muted);
+  }
+
+  .cap-sub {
+    max-width: 52ch;
+    margin-bottom: var(--space-l);
+  }
+
+  .cap-segmented {
+    display: inline-flex;
+    padding: 5px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-pill);
+    gap: 4px;
+  }
+
+  .seg-btn {
+    padding: 9px 20px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .seg-btn.is-active {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .track-split-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+  }
+
+  .track-heading {
+    font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+    margin: 10px 0 12px;
+  }
+
+  .track-copy {
+    max-width: 44ch;
+    margin-bottom: var(--space-l);
+  }
+
+  .workflow-nodes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--space-xl);
+  }
+
+  .wf-chip {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .wf-chip.is-primary {
+    background-color: var(--bg-inverse);
+    border-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+  }
+
+  .wf-chip.is-verified {
+    background-color: var(--accent-muted);
+    border-color: var(--accent-primary);
+    color: var(--accent-strong);
+  }
+
+  .wf-line {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .track-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .track-previews-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ui-preview-card {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+  }
+
+  .ui-mock-window {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mock-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-primary);
+  }
+
+  .mock-pill {
+    padding: 2px 7px;
+    border-radius: var(--radius-tag);
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  .mock-pill.is-accent {
+    background-color: var(--accent-muted);
+    color: var(--accent-strong);
+  }
+
+  .mock-pill.is-dark {
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+  }
+
+  .mock-code-line {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-primary);
+  }
+
+  .code-key {
+    color: var(--accent-strong);
+    font-weight: 700;
+  }
+
+  .mock-code-sub {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  .mock-code-sub strong {
+    color: var(--text-primary);
+  }
+
+  .token-swatches {
+    display: flex;
+    gap: 8px;
+  }
+
+  .swatch {
+    flex: 1;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .swatch.s-ink {
+    background-color: var(--bg-inverse);
+  }
+
+  .swatch.s-accent {
+    background-color: var(--accent-primary);
+  }
+
+  .swatch.s-gray {
+    background-color: var(--text-secondary);
+  }
+
+  .ui-preview-card h4 {
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+  }
+
+  .ui-preview-card p {
+    font-size: 0.84rem;
+  }
+
+  @media (max-width: 960px) {
+    .track-split-box {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

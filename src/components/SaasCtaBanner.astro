@@ -1,0 +1,197 @@
+---
+import { siteConfig } from '../config/site';
+
+const { email, phone } = siteConfig.contact;
+const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
+
+const faqs = [
+  {
+    q: 'Why do you cap commercial intake at 3 projects per quarter?',
+    a: 'Every client build is led directly by our six in-house engineers from specification to deployment with zero outsourcing or junior handoffs.',
+  },
+  {
+    q: 'How fast do you respond to new project inquiries?',
+    a: 'Within 24 hours directly from an engineer. We do not use automated CRM funnels or sales intermediaries.',
+  },
+  {
+    q: 'Do your websites use analytics cookies or external font CDNs?',
+    a: 'No. We ship zero tracking cookies, zero third-party ad pixels, and self-host all fonts for strict PDPA No. 9 and EU GDPR compliance.',
+  },
+  {
+    q: 'How does open-source contribution review work?',
+    a: 'Public pull requests across our MIT-licensed repositories receive a core maintainer review within 48 hours.',
+  },
+];
+---
+
+<section class="cta-section" id="contact" aria-labelledby="intake-heading">
+  <div class="site-container">
+    <!-- Compact Engineering FAQ Strip -->
+    <div class="faq-strip">
+      <div class="faq-intro">
+        <span class="saas-eyebrow">ENGAGEMENT FAQ</span>
+        <h2 class="faq-heading">Direct answers before we start.</h2>
+      </div>
+      <div class="faq-grid">
+        {faqs.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-q">{item.q}</h3>
+            <p class="faq-a">{item.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Inset Signal-Orange SaaS CTA Banner -->
+    <div class="inset-cta-banner">
+      <div class="banner-copy">
+        <span class="banner-kicker">WORK WITH US · DIRECT SENIOR ACCESS</span>
+        <h2 id="intake-heading" class="banner-title">
+          Start a Project Inquiry
+        </h2>
+        <p class="banner-sub">
+          We accept 3 select client projects per quarter to guarantee direct senior involvement from
+          initial spec to final deployment.
+        </p>
+      </div>
+
+      <div class="banner-actions">
+        <a href={`mailto:${email}?subject=Project%20Inquiry%20Teqniqks`} class="saas-btn-dark">
+          Send Project Brief <span aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="banner-outline-btn" id="copyEmailTrigger" data-email={email}>
+          <span id="copyFeedback">Copy {email}</span>
+        </button>
+        <a href={`tel:${phoneHref}`} class="banner-outline-btn">
+          Call {phone}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { bindCopyEmail } from '../utils/copyEmail';
+
+  bindCopyEmail('copyEmailTrigger', 'copyFeedback', 'Copied to Clipboard!');
+</script>
+
+<style>
+  .cta-section {
+    padding: var(--space-2xl) 0 var(--space-4xl);
+    background-color: var(--bg-canvas);
+  }
+
+  .faq-strip {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+    border-top: 1px solid var(--border-hairline);
+    display: grid;
+    grid-template-columns: 0.9fr 1.6fr;
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+
+  .faq-heading {
+    margin-top: 8px;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-l) var(--space-xl);
+  }
+
+  .faq-item {
+    padding-top: 14px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .faq-q {
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+  }
+
+  .faq-a {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  .inset-cta-banner {
+    background-color: var(--accent-primary);
+    border-radius: var(--radius-xl);
+    padding: clamp(2.25rem, 5vw, 4.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    min-height: 360px;
+  }
+
+  .banner-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--bg-inverse);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .banner-title {
+    font-size: clamp(2.5rem, 6vw, 5.25rem);
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+    color: var(--bg-inverse);
+    margin-bottom: var(--space-m);
+    max-width: 14ch;
+  }
+
+  .banner-sub {
+    font-size: 1.05rem;
+    color: var(--bg-inverse);
+    max-width: 48ch;
+  }
+
+  .banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .banner-outline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: var(--radius-pill);
+    background-color: transparent;
+    border: 1.5px solid var(--bg-inverse);
+    color: var(--bg-inverse);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .banner-outline-btn:hover {
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+  }
+
+  @media (max-width: 960px) {
+    .faq-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

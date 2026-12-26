@@ -1,5 +1,7 @@
 ---
+import { siteConfig } from '../config/site';
 import { withBase } from '../utils/url';
+import { getCollection } from 'astro:content';
 
 interface Props {
   currentPath?: string;
@@ -7,34 +9,162 @@ interface Props {
 
 const { currentPath = '/' } = Astro.props;
 const currentYear = new Date().getFullYear();
+const workEntries = await getCollection('work');
 
-const navLinks = [
-  { href: withBase('/#about'), label: 'ABOUT', section: 'about' },
-  { href: withBase('/#workshops'), label: 'WORKSHOPS', section: 'workshops' },
-  { href: withBase('/#work'), label: 'WORK', section: 'work' },
-  { href: withBase('/#process'), label: 'PROCESS', section: 'process' },
-  { href: withBase('/#team'), label: 'TEAM', section: 'team' },
-  { href: withBase('/#contact'), label: 'CONTACT', section: 'contact' },
+const capabilityTabs = [
+  {
+    id: 'web',
+    label: 'Web Platforms',
+    kicker: '01 · WEB LABORATORY',
+    title: 'Sub-Second Web Platforms',
+    summary:
+      'Custom static and edge-rendered web applications engineered for <0.8s 4G first paint and 0 KB tracker bloat.',
+    href: withBase('/process'),
+    cta: 'Explore Web Laboratory',
+    highlights: ['Static & Edge SSG', 'Zero-Cookie Telemetry', 'WCAG AA Accessible'],
+  },
+  {
+    id: 'design',
+    label: 'Design Systems',
+    kicker: '02 · GRAPHICS STUDIO',
+    title: 'Brand & Visual Systems',
+    summary:
+      'Architectural design tokens, product UI kits, social campaign creatives, and print-ready brand collateral.',
+    href: withBase('/themes'),
+    cta: 'Explore Graphics Studio',
+    highlights: ['Tokenized UI Kits', 'Campaign Creatives', 'Print & Packaging'],
+  },
+  {
+    id: 'motion',
+    label: 'Product Motion',
+    kicker: '03 · MOTION BAY',
+    title: '60fps Product Walkthroughs',
+    summary:
+      'Hardware-decoded launch videos, UI reveal reels under 1.5 MB, and crisp 9:16 social motion packages.',
+    href: withBase('/motion'),
+    cta: 'Explore Motion Bay',
+    highlights: ['60fps Keyframed UI', 'Under 1.5MB Web Loops', 'Launch & Demo Reels'],
+  },
+  {
+    id: 'opensource',
+    label: 'Open Source Forge',
+    kicker: '04 · OPEN FORGE',
+    title: 'Developer CLIs & Utilities',
+    summary:
+      'Public Rust, TypeScript, and Python developer tools maintained in-house with a 48-hour core PR review SLA.',
+    href: withBase('/contributors'),
+    cta: 'Explore Open Forge',
+    highlights: ['48h Maintainer SLA', 'Local-First Privacy', 'MIT Licensed'],
+  },
 ];
 ---
 
-<header class={`site-header ${currentPath === '/' ? 'is-hero-light' : ''}`} id="siteHeader">
+<div class="site-announcement" role="region" aria-label="Platform announcement">
+  <div class="announcement-inner">
+    <span class="announcement-text">
+      Teqniqks Engineering Platform · Direct Senior Delivery &amp; Open Source Tooling
+    </span>
+    <a href={withBase('/work')} class="announcement-link">
+      Explore Production Systems <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</div>
+
+<header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <a href={withBase('/')} class="brand-link" aria-label="Teqniqks">
-      <span class="brand-title">Teqniqks</span>
+    <a href={withBase('/')} class="brand-link" aria-label="Teqniqks Home">
+      <img
+        src={withBase('/Logo/teqniqks-logo-transparent-light.svg')}
+        alt="Teqniqks"
+        class="brand-logo-img"
+        width="108"
+        height="48"
+      />
     </a>
 
     <nav class="desktop-nav" aria-label="Primary Navigation">
-      <ul class="nav-list">
-        {navLinks.map((link) => (
-          <li class="nav-item">
-            <a href={link.href} class="nav-link" data-section={link.section}>
-              {link.label}
-            </a>
-          </li>
-        ))}
+      <ul class="nav-pill-group">
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-trigger"
+            aria-expanded="false"
+            aria-controls="megaMenuCapabilities"
+            data-mega-trigger="megaMenuCapabilities"
+          >
+            <span>Capabilities</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M3 4.5L6 7.5L9 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-trigger"
+            aria-expanded="false"
+            aria-controls="megaMenuSystems"
+            data-mega-trigger="megaMenuSystems"
+          >
+            <span>Systems</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M3 4.5L6 7.5L9 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </li>
+        <li class="nav-item">
+          <a href={withBase('/#about')} class="nav-link">
+            Architecture
+          </a>
+        </li>
+        <li class="nav-item">
+          <button
+            type="button"
+            class="nav-trigger"
+            aria-expanded="false"
+            aria-controls="megaMenuResources"
+            data-mega-trigger="megaMenuResources"
+          >
+            <span>Resources</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path
+                d="M3 4.5L6 7.5L9 4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </li>
       </ul>
     </nav>
+
+    <div class="header-actions">
+      <a
+        href={siteConfig.contact.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="header-secondary-btn"
+      >
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+      <a href={withBase('/contact')} class="header-primary-btn">
+        Start a Project
+      </a>
+    </div>
 
     <!-- Mobile Menu Trigger -->
     <button
@@ -50,20 +180,163 @@ const navLinks = [
     </button>
   </div>
 
+  <!-- Mega-Menu 1: Capabilities (2-Column Tabbed Panel) -->
+  <div class="mega-panel" id="megaMenuCapabilities" hidden>
+    <div class="mega-inner mega-capabilities-grid">
+      <div class="mega-tab-rail" role="tablist" aria-label="Capability Disciplines">
+        {capabilityTabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class={`mega-tab-btn ${idx === 0 ? 'is-active' : ''}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-cap-tab={tab.id}
+          >
+            <span class="mega-tab-kicker">{tab.kicker}</span>
+            <span class="mega-tab-label">{tab.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="mega-detail-stage">
+        {capabilityTabs.map((tab, idx) => (
+          <div
+            class={`mega-tab-panel ${idx === 0 ? 'is-active' : ''}`}
+            data-cap-panel={tab.id}
+            hidden={idx !== 0}
+          >
+            <span class="accent-bar-top"></span>
+            <h3 class="mega-panel-title">{tab.title}</h3>
+            <p class="mega-panel-desc">{tab.summary}</p>
+            <div class="mega-chip-row">
+              {tab.highlights.map((item) => (
+                <span class="mega-chip">{item}</span>
+              ))}
+            </div>
+            <a href={tab.href} class="saas-btn-outline mega-panel-cta">
+              {tab.cta} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <aside class="mega-promo-card">
+        <span class="saas-tag is-accent">OPEN SOURCE</span>
+        <h4 class="promo-title">ContexaForge CLI</h4>
+        <p class="promo-copy">
+          Zero-dependency Node.js CLI synthesizing tailored agent rules and QA workflows from live
+          codebases.
+        </p>
+        <a href={withBase('/work/contexaforge')} class="promo-cta">
+          Inspect Case Study <span aria-hidden="true">→</span>
+        </a>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Mega-Menu 2: Production Systems -->
+  <div class="mega-panel" id="megaMenuSystems" hidden>
+    <div class="mega-inner mega-systems-wrap">
+      <div class="mega-systems-head">
+        <div>
+          <span class="saas-eyebrow">PRODUCTION SYSTEMS</span>
+          <h3 class="mega-systems-title">Live Applications &amp; Open Tooling</h3>
+        </div>
+        <a href={withBase('/work')} class="mega-all-link">
+          View All Systems <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="mega-systems-grid">
+        {workEntries.map((entry) => (
+          <a href={withBase(`/work/${entry.id}`)} class="mega-system-card">
+            <div class="system-card-top">
+              <span class="saas-tag">{entry.data.category}</span>
+              <span class="system-arrow" aria-hidden="true">
+                →
+              </span>
+            </div>
+            <strong class="system-card-name">{entry.data.title}</strong>
+            <span class="system-card-tagline">{entry.data.tagline}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Mega-Menu 3: Resources -->
+  <div class="mega-panel" id="megaMenuResources" hidden>
+    <div class="mega-inner mega-resources-grid">
+      <a href={withBase('/journal')} class="mega-resource-card">
+        <span class="saas-eyebrow">JOURNAL</span>
+        <strong>Engineering Dispatches</strong>
+        <span>Essays on flat design systems and zero-cookie web architecture.</span>
+      </a>
+      <a href={withBase('/journey')} class="mega-resource-card">
+        <span class="saas-eyebrow">COMPANY</span>
+        <strong>The Journey &amp; Roster</strong>
+        <span>How six engineers built an independent craft platform since 2022.</span>
+      </a>
+      <a href={withBase('/#about')} class="mega-resource-card">
+        <span class="saas-eyebrow">ARCHITECTURE</span>
+        <strong>Zero-Cookie Spec</strong>
+        <span>Self-hosted fonts, static edge delivery, and zero behavioral tracking.</span>
+      </a>
+      <a href={withBase('/privacy')} class="mega-resource-card">
+        <span class="saas-eyebrow">COMPLIANCE</span>
+        <strong>Privacy &amp; Zero-Cookie Spec</strong>
+        <span>Verifiable Sri Lanka PDPA No. 9 &amp; EU GDPR architecture declaration.</span>
+      </a>
+    </div>
+  </div>
+
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" hidden>
     <div class="drawer-inner">
       <ul class="drawer-nav">
-        {navLinks.map((link) => (
-          <li>
-            <a href={link.href} class="drawer-link">
-              {link.label}
-            </a>
-          </li>
-        ))}
+        <li>
+          <a href={withBase('/process')} class="drawer-link">
+            Capabilities · Web Lab
+          </a>
+        </li>
+        <li>
+          <a href={withBase('/themes')} class="drawer-link">
+            Design Systems
+          </a>
+        </li>
+        <li>
+          <a href={withBase('/motion')} class="drawer-link">
+            Product Motion
+          </a>
+        </li>
+        <li>
+          <a href={withBase('/contributors')} class="drawer-link">
+            Open Source Forge
+          </a>
+        </li>
+        <li>
+          <a href={withBase('/work')} class="drawer-link">
+            WORK
+          </a>
+        </li>
+        <li>
+          <a href={withBase('/journal')} class="drawer-link">
+            Journal
+          </a>
+        </li>
+        <li>
+          <a href={withBase('/journey')} class="drawer-link">
+            The Journey
+          </a>
+        </li>
+        <li>
+          <a href={withBase('/contact')} class="drawer-link is-accent">
+            Start a Project →
+          </a>
+        </li>
       </ul>
       <div class="drawer-meta">
-        <span class="drawer-edition">Dwelling Edition {currentYear}</span>
+        <span>{siteConfig.contact.email}</span>
+        <span class="drawer-edition">Teqniqks Platform · {currentYear}</span>
       </div>
     </div>
   </div>
@@ -73,16 +346,73 @@ const navLinks = [
   const toggle = document.getElementById('mobileToggle');
   const drawer = document.getElementById('mobileDrawer');
   const header = document.getElementById('siteHeader');
+  const megaTriggers = Array.from(document.querySelectorAll('[data-mega-trigger]'));
+  const megaPanels = Array.from(document.querySelectorAll('.mega-panel'));
+
+  function closeAllMegaMenus() {
+    megaTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    megaPanels.forEach((panel) => {
+      if (panel instanceof HTMLElement) panel.hidden = true;
+    });
+  }
+
+  megaTriggers.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const targetId = btn.getAttribute('data-mega-trigger');
+      const targetPanel = targetId ? document.getElementById(targetId) : null;
+      const isCurrentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      closeAllMegaMenus();
+      if (!isCurrentlyOpen && targetPanel instanceof HTMLElement) {
+        btn.setAttribute('aria-expanded', 'true');
+        targetPanel.hidden = false;
+      }
+    });
+  });
+
+  // Tab switching inside Capabilities Mega-Menu
+  const capTabs = Array.from(document.querySelectorAll('[data-cap-tab]'));
+  const capPanels = Array.from(document.querySelectorAll('[data-cap-panel]'));
+  capTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.getAttribute('data-cap-tab');
+      capTabs.forEach((t) => {
+        const active = t.getAttribute('data-cap-tab') === id;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      capPanels.forEach((p) => {
+        if (p instanceof HTMLElement) {
+          const active = p.getAttribute('data-cap-panel') === id;
+          p.classList.toggle('is-active', active);
+          p.hidden = !active;
+        }
+      });
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (header && e.target instanceof Node && !header.contains(e.target)) {
+      closeAllMegaMenus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllMegaMenus();
+    }
+  });
 
   if (toggle && drawer) {
     toggle.addEventListener('click', () => {
+      closeAllMegaMenus();
       const isOpen = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!isOpen));
       drawer.hidden = isOpen;
       document.body.style.overflow = isOpen ? '' : 'hidden';
     });
 
-    // Close on link click
     drawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         toggle.setAttribute('aria-expanded', 'false');
@@ -91,224 +421,482 @@ const navLinks = [
       });
     });
   }
-
-  // Adaptive navbar: match light frosted hero when at top of homepage
-  const hero = document.getElementById('teqniqksHero');
-  if (header && hero && 'IntersectionObserver' in window) {
-    const heroObserver = new IntersectionObserver(
-      (entries) => {
-        header.classList.toggle('is-hero-light', entries[0]?.isIntersecting ?? false);
-      },
-      { rootMargin: '-72px 0px 0px 0px', threshold: 0 },
-    );
-    heroObserver.observe(hero);
-  } else if (header && !hero) {
-    header.classList.remove('is-hero-light');
-  }
-
-  // Scroll-spy for one-page homepage sections
-  const desktopNavLinks = document.querySelectorAll('.desktop-nav .nav-link[data-section]');
-  const sectionIds = Array.from(desktopNavLinks)
-    .map((el) => el.getAttribute('data-section'))
-    .filter(Boolean) as string[];
-  const observedSections = sectionIds
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => el !== null);
-
-  if (observedSections.length > 0 && 'IntersectionObserver' in window) {
-    const setActiveLink = (activeId: string) => {
-      desktopNavLinks.forEach((link) => {
-        link.classList.toggle('is-active', link.getAttribute('data-section') === activeId);
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0 && visible[0].target.id) {
-          setActiveLink(visible[0].target.id);
-        }
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] },
-    );
-
-    observedSections.forEach((sec) => observer.observe(sec));
-  }
 </script>
 
 <style>
+  /* Announcement Bar */
+  .site-announcement {
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+    border-bottom: 1px solid var(--border-on-inverse);
+    padding: 10px var(--gutter);
+  }
+
+  .announcement-inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+
+  .announcement-text {
+    color: var(--text-on-inverse-muted);
+    font-weight: 500;
+  }
+
+  .announcement-link {
+    color: var(--accent-primary);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 150ms ease;
+  }
+
+  .announcement-link:hover {
+    color: var(--text-on-inverse);
+  }
+
+  /* Sticky Glassmorphic Header */
   .site-header {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
     z-index: 900;
-    padding: var(--space-m) var(--gutter);
-    background-color: rgba(8, 5, 3, 0.75);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
     border-bottom: 1px solid var(--border-hairline);
-    transition:
-      background-color 250ms ease,
-      border-color 250ms ease,
-      color 250ms ease;
-  }
-
-  .site-header.is-hero-light {
-    background-color: rgba(218, 214, 206, 0.38);
-    border-bottom-color: rgba(23, 21, 19, 0.08);
-  }
-
-  .site-header.is-hero-light .brand-title,
-  .site-header.is-hero-light .nav-link:hover {
-    color: #171513;
-  }
-
-  .site-header.is-hero-light .brand-sub,
-  .site-header.is-hero-light .nav-link,
-  .site-header.is-hero-light .location-indicator {
-    color: #46413b;
-  }
-
-  .site-header.is-hero-light .location-dot {
-    background-color: #2d4a2b;
-  }
-
-  .site-header.is-hero-light .mobile-toggle .bar {
-    background-color: #171513;
   }
 
   .header-inner {
     max-width: var(--content-max-width);
     margin: 0 auto;
+    height: 72px;
+    padding: 0 var(--gutter);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .brand-logo-img {
+    height: 44px;
+    width: auto;
+    display: block;
+  }
+
+  /* Pill-Grouped Desktop Navigation */
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .nav-pill-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-pill);
+    list-style: none;
+  }
+
+  .nav-trigger,
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .nav-trigger:hover,
+  .nav-link:hover,
+  .nav-trigger[aria-expanded='true'] {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  .nav-trigger svg {
+    transition: transform 150ms ease;
+  }
+
+  .nav-trigger[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .header-secondary-btn {
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline-bright);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: border-color 150ms ease;
+  }
+
+  .header-secondary-btn:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+  }
+
+  .header-primary-btn {
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-primary);
+    color: var(--text-on-inverse);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      background-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .header-primary-btn:hover {
+    background-color: var(--accent-hover);
+    color: var(--text-on-inverse);
+    transform: translateY(-1px);
+  }
+
+  /* Mega-Menus */
+  .mega-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-hairline-bright);
+    padding: var(--space-xl) var(--gutter);
+    z-index: 890;
+  }
+
+  .mega-inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+  }
+
+  .mega-capabilities-grid {
+    display: grid;
+    grid-template-columns: 270px 1fr 310px;
+    gap: var(--space-xl);
+    align-items: stretch;
+  }
+
+  .mega-tab-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-right: 1px solid var(--border-hairline);
+    padding-right: var(--space-l);
+  }
+
+  .mega-tab-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .mega-tab-btn:hover,
+  .mega-tab-btn.is-active {
+    background-color: var(--bg-canvas);
+    border-color: var(--border-hairline);
+  }
+
+  .mega-tab-btn.is-active {
+    border-left: 3px solid var(--accent-primary);
+  }
+
+  .mega-tab-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .mega-tab-label {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .mega-detail-stage {
+    padding: 4px var(--space-m);
+    display: flex;
+    align-items: center;
+  }
+
+  .mega-panel-title {
+    font-size: 1.75rem;
+    margin: 14px 0 10px;
+  }
+
+  .mega-panel-desc {
+    font-size: 0.9375rem;
+    max-width: 46ch;
+    margin-bottom: var(--space-m);
+  }
+
+  .mega-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--space-l);
+  }
+
+  .mega-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+  }
+
+  .mega-panel-cta {
+    padding: 10px 18px;
+    font-size: 0.875rem;
+  }
+
+  .mega-promo-card {
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .promo-title {
+    font-size: 1.35rem;
+    color: var(--text-on-inverse);
+  }
+
+  .promo-copy {
+    font-size: 0.875rem;
+    color: var(--text-on-inverse-muted);
+    line-height: 1.55;
+  }
+
+  .promo-cta {
+    padding: 9px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-on-inverse);
+    color: var(--text-on-inverse);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    transition:
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .promo-cta:hover {
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  /* Systems Mega-Menu */
+  .mega-systems-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: var(--space-l);
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .mega-systems-title {
+    font-size: 1.5rem;
+    margin-top: 4px;
+  }
+
+  .mega-all-link {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--accent-strong);
+  }
+
+  .mega-systems-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .mega-system-card {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 150ms ease;
+  }
+
+  .mega-system-card:hover {
+    border-color: var(--accent-primary);
+  }
+
+  .system-card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
-  .brand-link {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    text-decoration: none;
-    color: var(--text-primary);
+  .system-arrow {
+    color: var(--accent-strong);
+    font-weight: 600;
   }
 
-  .brand-title {
+  .system-card-name {
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-size: 1.05rem;
     color: var(--text-primary);
   }
 
-  .brand-sub {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--color-raw-amber-sand);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .desktop-nav .nav-list {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xl);
-    list-style: none;
-  }
-
-  .nav-link {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+  .system-card-tagline {
+    font-size: 0.8125rem;
     color: var(--text-secondary);
-    text-decoration: none;
-    transition: color 150ms ease;
-    padding: 4px 0;
+    line-height: 1.45;
   }
 
-  .nav-link:hover {
+  /* Resources Mega-Menu */
+  .mega-resources-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .mega-resource-card {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 150ms ease;
+  }
+
+  .mega-resource-card:hover {
+    border-color: var(--accent-primary);
+  }
+
+  .mega-resource-card strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
     color: var(--text-primary);
   }
 
-  .nav-link.is-active {
-    color: var(--text-accent);
+  .mega-resource-card span:last-child {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
   }
 
-  .header-meta {
-    display: flex;
-    align-items: center;
-  }
-
-  .location-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    color: var(--color-raw-amber-sand);
-    letter-spacing: 0.05em;
-  }
-
-  .location-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--color-raw-amber-vivid);
-  }
-
+  /* Mobile Toggle & Drawer */
   .mobile-toggle {
     display: none;
-    background: transparent;
-    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg-canvas);
+    border: 1px solid var(--border-hairline-bright);
     cursor: pointer;
-    padding: 6px;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 5px;
   }
 
   .mobile-toggle .bar {
-    width: 22px;
-    height: 1.5px;
+    width: 18px;
+    height: 1.75px;
     background-color: var(--text-primary);
-    transition: transform 150ms ease;
   }
 
-  /* Mobile Drawer */
   .mobile-drawer {
     position: fixed;
-    top: 56px;
+    top: 72px;
     left: 0;
     right: 0;
     bottom: 0;
-    height: calc(100vh - 56px);
     background-color: var(--bg-canvas);
+    border-top: 1px solid var(--border-hairline);
     z-index: 899;
-    padding: var(--space-2xl) var(--gutter);
+    padding: var(--space-xl) var(--gutter);
+    overflow-y: auto;
   }
 
   .drawer-inner {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 100%;
+    min-height: 100%;
+    gap: var(--space-xl);
   }
 
   .drawer-nav {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: var(--space-l);
+    gap: var(--space-m);
   }
 
   .drawer-link {
     font-family: var(--font-display);
-    font-size: var(--step-3);
-    font-weight: 300;
+    font-size: 1.6rem;
+    font-weight: 600;
     color: var(--text-primary);
     text-decoration: none;
+  }
+
+  .drawer-link.is-accent {
+    color: var(--accent-strong);
   }
 
   .drawer-meta {
@@ -316,23 +904,19 @@ const navLinks = [
     padding-top: var(--space-m);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    color: var(--text-secondary);
+    color: var(--text-muted);
   }
 
-  .drawer-capacity {
-    color: var(--color-raw-amber-sand);
-  }
-
-  @media (max-width: 860px) {
+  @media (max-width: 1024px) {
     .desktop-nav,
-    .desktop-only {
+    .header-actions {
       display: none;
     }
     .mobile-toggle {
-      display: flex;
+      display: inline-flex;
     }
   }
 </style>

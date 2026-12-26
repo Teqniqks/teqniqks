@@ -1,0 +1,153 @@
+---
+import { getCollection } from 'astro:content';
+import { withBase } from '../utils/url';
+
+const journalEntries = (await getCollection('journal')).sort(
+  (a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime(),
+);
+---
+
+<section class="resources-section" id="resources" aria-labelledby="resources-heading">
+  <div class="site-container">
+    <div class="resources-header">
+      <div>
+        <span class="saas-eyebrow">ENGINEERING DISPATCHES</span>
+        <h2 id="resources-heading" class="resources-title">
+          Technical notes &amp; open repositories
+        </h2>
+      </div>
+      <a href={withBase('/journal')} class="resources-all-link">
+        View All Journal Entries <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="resources-hairline-grid">
+      {journalEntries.slice(0, 2).map((entry) => (
+        <article class="resource-cell">
+          <div class="resource-meta">
+            <span class="saas-tag">{entry.data.type}</span>
+            <time datetime={entry.data.publishedDate.toISOString()} class="resource-date">
+              {entry.data.publishedDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })}
+            </time>
+          </div>
+          <h3 class="resource-title">{entry.data.title}</h3>
+          <p class="resource-desc">{entry.data.description}</p>
+          <a href={withBase(`/journal/${entry.id}`)} class="resource-link">
+            Read Dispatch <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+
+      <article class="resource-cell">
+        <div class="resource-meta">
+          <span class="saas-tag is-accent">OPEN SOURCE</span>
+          <span class="resource-date">48h Maintainer SLA</span>
+        </div>
+        <h3 class="resource-title">Contribute to Teqniqks Open Forge Repositories</h3>
+        <p class="resource-desc">
+          Explore public Rust, TypeScript, and Python tools maintained by our core engineering team.
+        </p>
+        <a href={withBase('/contributors')} class="resource-link">
+          Explore Open Forge <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .resources-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--bg-canvas);
+  }
+
+  .resources-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: var(--space-xl);
+  }
+
+  .resources-title {
+    margin-top: 8px;
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+  }
+
+  .resources-all-link {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--accent-strong);
+  }
+
+  .resources-hairline-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .resource-cell {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-right: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .resource-cell:last-child {
+    border-right: none;
+  }
+
+  .resource-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .resource-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .resource-title {
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+    line-height: 1.2;
+  }
+
+  .resource-desc {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    flex-grow: 1;
+  }
+
+  .resource-link {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent-strong);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .resources-hairline-grid {
+      grid-template-columns: 1fr;
+    }
+    .resource-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .resource-cell:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

@@ -1,16 +1,12 @@
 ---
 /**
  * ============================================================================
- * THEME ENGINE COMPONENT (Teqniqks DWELLING)
+ * THEME ENGINE COMPONENT (TEQNIQKS ARCHITECTURAL SAAS)
  * ============================================================================
- * Central theme provider component.
- * Modifying `activeTheme` in `src/config/theme.ts` immediately updates
- * the typography, colors, borders, and visual atmosphere across the entire site.
+ * Static build-time CSS variable injector derived from `src/config/theme.ts`.
  */
-import { activeTheme, themes } from '../config/theme';
+import { activeTheme } from '../config/theme';
 const { colors } = activeTheme;
-const serializedThemes = JSON.stringify(themes);
-const defaultThemeId = activeTheme.id;
 ---
 
 <style
@@ -18,138 +14,55 @@ const defaultThemeId = activeTheme.id;
   set:html={`
   :root {
     --theme-accent: ${colors.accent};
-    --theme-accent-soft: ${colors.accentSoft};
-    --theme-accent-glow: ${colors.accentGlow};
+    --theme-accent-strong: ${colors.accentStrong};
+    --theme-accent-hover: ${colors.accentHover};
     --theme-accent-muted: ${colors.accentMuted};
     --theme-bg-canvas: ${colors.bgCanvas};
     --theme-bg-surface: ${colors.bgSurface};
     --theme-bg-elevated: ${colors.bgElevated};
-    --theme-bg-scrim: ${colors.bgScrim};
+    --theme-bg-subtle: ${colors.bgSubtle};
+    --theme-bg-inverse: ${colors.bgInverse};
+    --theme-bg-inverse-elevated: ${colors.bgInverseElevated};
     --theme-text-primary: ${colors.textPrimary};
     --theme-text-secondary: ${colors.textSecondary};
     --theme-text-muted: ${colors.textMuted};
+    --theme-text-on-inverse: ${colors.textOnInverse};
+    --theme-text-on-inverse-muted: ${colors.textOnInverseMuted};
     --theme-border-hairline: ${colors.borderHairline};
     --theme-border-bright: ${colors.borderBright};
+    --theme-border-on-inverse: ${colors.borderOnInverse};
     --theme-border-focus: ${colors.borderFocus};
 
-    /* Primary backward-compatible & dynamic tokens */
-    --color-raw-amber-vivid: ${colors.accent};
-    --color-raw-amber-sand: ${colors.accentSoft};
-    --color-accent-glow: ${colors.accentGlow};
-    --color-accent-muted: ${colors.accentMuted};
+    --accent-primary: ${colors.accent};
+    --accent-strong: ${colors.accentStrong};
+    --accent-hover: ${colors.accentHover};
+    --accent-muted: ${colors.accentMuted};
 
     --bg-canvas: ${colors.bgCanvas};
     --bg-surface: ${colors.bgSurface};
     --bg-elevated: ${colors.bgElevated};
+    --bg-subtle: ${colors.bgSubtle};
+    --bg-inverse: ${colors.bgInverse};
+    --bg-inverse-elevated: ${colors.bgInverseElevated};
 
     --text-primary: ${colors.textPrimary};
     --text-secondary: ${colors.textSecondary};
     --text-muted: ${colors.textMuted};
-    --text-accent: ${colors.accent};
-    --text-accent-soft: ${colors.accentSoft};
+    --text-accent: ${colors.accentStrong};
+    --text-accent-soft: ${colors.accent};
+    --text-on-inverse: ${colors.textOnInverse};
+    --text-on-inverse-muted: ${colors.textOnInverseMuted};
 
     --border-hairline: ${colors.borderHairline};
     --border-hairline-bright: ${colors.borderBright};
+    --border-on-inverse: ${colors.borderOnInverse};
     --border-focus: ${colors.borderFocus};
-  }
 
-  /* Universal component theme hooks */
-  html, body {
-    background-color: var(--bg-canvas) !important;
-    color: var(--text-primary) !important;
-  }
-
-  .site-header:not(.is-hero-light) {
-    background-color: color-mix(in srgb, var(--bg-canvas) 88%, transparent) !important;
-    border-bottom: 1px solid var(--border-hairline) !important;
-  }
-
-  /* Kicker / Headings */
-  .section-kicker {
-    color: var(--theme-accent) !important;
-  }
-
-  .section-heading {
-    color: var(--text-primary) !important;
+    --color-raw-amber-vivid: ${colors.accent};
+    --color-raw-amber-sand: ${colors.accentStrong};
+    --color-raw-parchment: ${colors.textPrimary};
+    --color-raw-stone: ${colors.textSecondary};
+    --color-raw-ash: ${colors.textMuted};
   }
 `}
 />
-
-<script is:inline define:vars={{ serializedThemes, defaultThemeId }}>
-  (function () {
-    const allThemes = JSON.parse(serializedThemes);
-    window.__TEQNIQKS_THEMES__ = allThemes;
-
-    window.__applyTeqniqksTheme__ = function (themeId, persist = true) {
-      const def = allThemes[themeId] || allThemes[defaultThemeId];
-      if (!def) return;
-      const c = def.colors;
-      const root = document.documentElement.style;
-      const map = {
-        '--theme-accent': c.accent,
-        '--theme-accent-soft': c.accentSoft,
-        '--theme-accent-glow': c.accentGlow,
-        '--theme-accent-muted': c.accentMuted,
-        '--theme-bg-canvas': c.bgCanvas,
-        '--theme-bg-surface': c.bgSurface,
-        '--theme-bg-elevated': c.bgElevated,
-        '--theme-bg-scrim': c.bgScrim,
-        '--theme-text-primary': c.textPrimary,
-        '--theme-text-secondary': c.textSecondary,
-        '--theme-text-muted': c.textMuted,
-        '--theme-border-hairline': c.borderHairline,
-        '--theme-border-bright': c.borderBright,
-        '--theme-border-focus': c.borderFocus,
-        '--color-forest-dark': c.bgCanvas,
-        '--color-forest-obsidian': c.bgSurface,
-        '--color-forest-elevated': c.bgElevated,
-        '--color-forest-accent': c.accent,
-        '--color-forest-olive': c.accentSoft,
-        '--color-forest-ivory': c.textPrimary,
-        '--color-forest-stone': c.textSecondary,
-        '--color-forest-ash': c.textMuted,
-        '--color-raw-amber-vivid': c.accent,
-        '--color-raw-amber-sand': c.accentSoft,
-        '--color-raw-parchment': c.textPrimary,
-        '--color-raw-stone': c.textSecondary,
-        '--color-raw-ash': c.textMuted,
-        '--color-accent-glow': c.accentGlow,
-        '--color-accent-muted': c.accentMuted,
-        '--bg-canvas': c.bgCanvas,
-        '--bg-surface': c.bgSurface,
-        '--bg-elevated': c.bgElevated,
-        '--text-primary': c.textPrimary,
-        '--text-secondary': c.textSecondary,
-        '--text-muted': c.textMuted,
-        '--text-accent': c.accent,
-        '--text-accent-soft': c.accentSoft,
-        '--border-hairline': c.borderHairline,
-        '--border-hairline-bright': c.borderBright,
-        '--border-focus': c.borderFocus,
-      };
-      for (const [k, v] of Object.entries(map)) {
-        root.setProperty(k, v);
-      }
-      document.documentElement.setAttribute('data-theme', def.id);
-      const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', c.bgCanvas);
-      if (persist) {
-        try {
-          localStorage.setItem('teqniqks-theme', def.id);
-        } catch {}
-      }
-      window.dispatchEvent(
-        new CustomEvent('teqniqks:theme-change', { detail: { id: def.id, colors: c } }),
-      );
-    };
-
-    try {
-      const saved = localStorage.getItem('teqniqks-theme');
-      if (saved && allThemes[saved]) {
-        window.__applyTeqniqksTheme__(saved, false);
-      } else {
-        document.documentElement.setAttribute('data-theme', defaultThemeId);
-      }
-    } catch {}
-  })();
-</script>
