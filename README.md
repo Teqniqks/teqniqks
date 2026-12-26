@@ -12,64 +12,63 @@
 [![Bun](https://img.shields.io/badge/BUN-%3E%3D1.4.5-000000?style=for-the-badge&logo=bun&logoColor=FBF0DF)](https://bun.sh/)
 [![Astro](https://img.shields.io/badge/ASTRO-7.4-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![TypeScript](https://img.shields.io/badge/TYPESCRIPT-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Playwright](https://img.shields.io/badge/PLAYWRIGHT-1.65-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)](https://playwright.dev/)
 [![License: MIT](https://img.shields.io/badge/LICENSE-MIT-4c1?style=for-the-badge)](LICENSE)
 
-[teqniqks.com](https://teqniqks.com/) · [GitHub](https://github.com/Teqniqks/teqniqks) · [teqniqks@gmail.com](mailto:teqniqks@gmail.com) · [Contributing](CONTRIBUTING.md) · [Agent Guide](AGENTS.md)
+[teqniqks.com](https://teqniqks.com/) · [GitHub](https://github.com/Teqniqks/teqniqks) · [contact@teqniqks.com](mailto:contact@teqniqks.com) · [Contributing](CONTRIBUTING.md) · [Agent Guide](AGENTS.md)
 
 </div>
 
-> Built with static-first Astro architecture, strict TypeScript, zero tracking cookies, self-hosted typography, and an 8-palette global theme engine.
+> Built with static-first Astro architecture, strict TypeScript, zero tracking cookies, self-hosted variable typography, and a light-first architectural SaaS palette anchored in Teqniqks brand orange (`#FF6C00`).
 
 ---
 
 ## 1. Technical Stack & Standards
 
-- **Runtime & Package Manager:** [Bun](https://bun.sh/) (`>=1.4.5`)
-- **Framework:** [Astro](https://astro.build/) (Static Site Generation & Content Layer)
-- **Language:** Strict TypeScript
+- **Runtime & Package Manager:** [Bun](https://bun.sh/) (`>=1.4.5`, sole lockfile `bun.lock`)
+- **Framework:** [Astro](https://astro.build/) (`^7.4.13`, Static Site Generation & Content Layer)
+- **Language:** Strict TypeScript (`^6`)
 - **Styling:** CSS custom properties in `src/styles/tokens.css` and `src/config/theme.ts`
-- **Typography:** Self-hosted variable WOFF2 fonts (`Space Grotesk`, `Sora`, `JetBrains Mono`)
+- **Typography:** Self-hosted variable WOFF2 fonts (`Outfit`, `Space Grotesk`, `Sora`, `JetBrains Mono`)
 - **Formatting:** Built-in `bun fmt` (with `.prettierrc` + `prettier-plugin-astro` for `.astro` components)
-- **Privacy:** Zero cookies, zero third-party analytics, and full alignment with Sri Lanka PDPA No. 9 of 2022 and EU GDPR
+- **Testing:** Bun unit tests (`scripts/*.test.ts`) and Playwright end-to-end tests (`tests/e2e/`)
+- **Privacy:** Zero cookies, zero third-party analytics, zero external font CDNs, aligned with Sri Lanka PDPA No. 9 of 2022 and EU GDPR
 
 ---
 
 ## 2. Architecture & Page Flow
 
-The homepage (`src/pages/index.astro`) is structured as a single cohesive narrative scroll:
+The homepage (`src/pages/index.astro`) is composed of five modular sections inside `BaseLayout.astro`:
 
-1. **Spatial Parallax Hero (`ParallaxHero.astro`)**: Multi-depth hardware-accelerated arrival canvas.
-2. **Who We Are (`WhoWeAre.astro`, `#about`)**: Engineering and craft manifesto.
-3. **Four In-House Workshops (`WorkshopsFolders.astro`, `#workshops`)**: Entry points into Teqniqks' four disciplines:
-   - **01 · Websites (`/process`)**: `WebsiteShowcase.astro` (Web Laboratory)
-   - **02 · Graphic Design (`/themes`)**: `GraphicsStudioShowcase.astro` (Marketing posters, flyers, social media posters, and brand identity)
-   - **03 · Videos & Motion (`/motion`)**: `MotionBayShowcase.astro` (Motion Bay, 2-axis matrix, and 4-stage production pipeline)
-   - **04 · Contribute (`/contributors`)**: `OpenForgeShowcase.astro` (Open Forge contribution guide and repositories)
-4. **Selected Software & Tooling (`ProjectsFolderStack.astro`, `#work`)**: Production case studies and open-source repositories.
-5. **The Process (`CreativeProcess.astro`, `#process`)**: Interactive non-linear engineering and design loop.
-6. **Mindset & Clarity (`ThoughtsNoise.astro`, `EditorialCanvasCallout.astro`)**: Filtering signal from noise and shipping with clarity.
-7. **The Dwelling (`TeamSection.astro`, `TeamCalendar.astro`, `TeamPreferences.astro`, `AfkSection.astro`)**: Six specialized engineers, build-time 4-month GitHub Build Calendar (refreshed daily at 00:00 SLST via GitHub Actions), studio music rotation (manual playback, zero autoplay), and off-duty profiles.
-8. **Direct Engagement (`#contact`, `RetroWorkstation.astro`)**: Direct project inquiry without tracking forms or sales funnels.
-9. **Maintenance Mode (`MaintenanceScreen.astro`)**: Toggle `maintenance.enabled: true` in `src/config/site.ts` (or build with `PUBLIC_MAINTENANCE_MODE=true`) to display a status screen across all routes.
+1. **Hero (`SaasHero.astro`)**: Light-first architectural arrival band with primary value proposition and navigation actions.
+2. **Tech Proof Strip (`TechProofStrip.astro`)**: Engineering stack and delivery standards overview.
+3. **Solutions by Audience (`SolutionsByAudience.astro`)**: Tailored capabilities and entry points across Teqniqks disciplines.
+4. **Engagement Packages (`EngagementPackages.astro`)**: Structured engagement tiers and collaboration scope.
+5. **Call to Action (`SaasCtaBanner.astro`)**: Direct project inquiry band without tracking forms or sales funnels.
 
-To update team members, intake capacity, maintenance mode, or contact info, edit `src/config/site.ts`.
+Additional static routes in `src/pages/`:
+
+- `/process` (`process.astro`)
+- `/themes` (`themes.astro`)
+- `/motion` (`motion.astro`)
+- `/journey` (`journey.astro`)
+- `/journal` (`journal/`) - Zod-validated Markdown content collection
+- `/contact` (`contact.astro`)
+- `/privacy` (`privacy.astro`)
+
+**Maintenance Mode (`MaintenanceScreen.astro`):** Toggle `maintenance.enabled: true` in `src/config/site.ts` (or build with `PUBLIC_MAINTENANCE_MODE=true`) to render the status screen across all routes.
+
+To update team members, maintenance mode, or contact details, edit `src/config/site.ts`.
 
 ---
 
-## 3. Dynamic Global Theme Engine
+## 3. Theme System
 
-A floating theme switcher (`ThemeSwitcher.astro` + `ThemeEngine.astro`) is available on every route, backed by 8 curated palettes in `src/config/theme.ts`:
+The active palette is defined in `src/config/theme.ts` and applied via `ThemeEngine.astro` and `src/styles/tokens.css`:
 
-- **Forest Canopy** _(default)_
-- **Golden Hour**
-- **Tech Innovation**
-- **Modern Minimalist**
-- **Midnight Galaxy**
-- **Crimson Noir**
-- **Oceanic Teal**
-- **Nordic Cobalt**
+- **Teqniqks Brand Orange (`teqniqks-orange`)**: Light-first architectural SaaS palette anchored in `#FF6C00`, crisp white (`#FFFFFF`), cool light gray surfaces (`#F5F6F8`), and deep charcoal ink (`#111318`).
 
-Selecting a palette updates CSS custom properties, canvas elements, and `<meta name="theme-color">` immediately, persisting the selection in `localStorage`.
+All components reference semantic CSS custom properties rather than arbitrary hex codes or gradients.
 
 ---
 
@@ -81,6 +80,7 @@ Selecting a palette updates CSS custom properties, canvas elements, and `<meta n
 │   ├── commit-msg                 # Invokes scripts/commitlint.ts
 │   └── pre-commit                 # Invokes scripts/pre-commit.ts (branch guard + bun fmt --staged)
 ├── .github/
+│   ├── pull_request_template.md
 │   ├── rulesets/protect-main.json
 │   └── workflows/
 │       ├── ci-build.yml           # Format check, repo tests, Astro build & dist/ verification
@@ -89,36 +89,47 @@ Selecting a palette updates CSS custom properties, canvas elements, and `<meta n
 ├── .vscode/
 ├── public/
 │   ├── CNAME                      # Custom domain (teqniqks.com)
-│   ├── fonts/                     # Self-hosted variable Space Grotesk, Sora & JetBrains Mono (.woff2)
-│   └── images/                    # Hero layers, team silhouettes, music covers, workshops
+│   ├── favicon.avif
+│   ├── fonts/                     # Self-hosted variable Outfit, Space Grotesk, Sora & JetBrains Mono (.woff2)
+│   ├── images/                    # Hero layers, team portraits, music covers, workshops
+│   └── Logo/                      # Transparent SVG and AVIF brand marks
 ├── scripts/
 │   ├── commitlint.ts              # Commit message validator (feat, fix, housekeep + mandatory scope)
 │   ├── commitlint.test.ts         # Unit tests for commitlint
+│   ├── pr-check.ts                # Pull request validation helper
+│   ├── pr-check.test.ts           # Unit tests for PR check script
 │   ├── pre-commit.ts              # Blocks main/master commits and formats staged files
 │   ├── sync-team-calendar.ts      # Fetches last 4 months of GitHub GraphQL contributions at build time
 │   └── sync-team-calendar.test.ts # Unit tests for calendar event pagination fallback
 ├── src/
-│   ├── components/                # Modular Astro UI & interactive canvas components
+│   ├── components/                # Modular Astro UI components (SaasHero, NavHeader, Footer, etc.)
 │   ├── config/
-│   │   ├── site.ts                # Team profiles & contact info
-│   │   └── theme.ts               # 8 global theme definitions
-│   ├── content/                   # Zod-validated Markdown collections (work, journal)
+│   │   ├── site.ts                # Team profiles, maintenance mode & contact info
+│   │   └── theme.ts               # Architectural SaaS theme definition
+│   ├── content/
+│   │   └── journal/               # Zod-validated Markdown journal articles
 │   ├── data/                      # Build-time GitHub activity consumer & generated JSON snapshot
 │   ├── layouts/
-│   │   └── BaseLayout.astro       # Shared document shell, NavHeader, Footer & ThemeSwitcher
-│   ├── pages/                     # Static routes (/, /process, /themes, /motion, /contributors, /work, /journal, /journey, /contact, /privacy)
-│   └── styles/
-│       └── tokens.css             # Base CSS custom properties & typography scale
+│   │   └── BaseLayout.astro       # Shared document shell, NavHeader, Footer & ThemeEngine
+│   ├── pages/                     # Static routes (/, /process, /themes, /motion, /journey, /journal, /contact, /privacy)
+│   ├── styles/
+│   │   └── tokens.css             # Base CSS custom properties & typography scale
+│   ├── utils/
+│   │   ├── copyEmail.ts           # Clipboard copy helper for contact email
+│   │   └── url.ts                 # withBase() internal path helper
+│   └── content.config.ts          # Astro Content Layer schema definitions
 ├── tests/
 │   └── e2e/                       # Playwright end-to-end test suite
 ├── .gitignore
 ├── .prettierignore
 ├── .prettierrc
-├── astro.config.mjs               # Configured with site: 'https://teqniqks.com', base: '/' (outputs ./dist)
+├── AGENTS.md                      # Engineering guardrails and standards for AI agents
+├── astro.config.mjs               # Static output configuration for teqniqks.com
 ├── bun.lock
 ├── bunfig.toml                    # Bun runtime & formatter configuration
 ├── CONTRIBUTING.md                # Contribution, formatting, and commit guidelines
 ├── LICENSE
+├── mise.toml                      # Tool version management config
 ├── package.json
 ├── playwright.config.ts
 ├── README.md
@@ -127,7 +138,7 @@ Selecting a palette updates CSS custom properties, canvas elements, and `<meta n
 
 ---
 
-## 5. Development & Deployment
+## 5. Development & Verification
 
 ### Local Development
 
@@ -138,13 +149,15 @@ bun run dev
 
 `dev` automatically generates `src/data/teamCalendar.generated.json` if missing before starting the Astro dev server.
 
-### Formatting & Tests
+### Formatting, Type Checking & Tests
 
 ```bash
-bun run format          # Format repository with bun fmt
-bun run format:check    # Verify formatting without writing
-bun test scripts/commitlint.test.ts scripts/sync-team-calendar.test.ts
-bun run test:e2e
+bun fmt --no-script --check    # Verify formatting without writing
+bun run format                 # Format repository with bun fmt
+bun run check                  # Run Astro & TypeScript diagnostics
+bun test scripts/commitlint.test.ts scripts/pr-check.test.ts scripts/sync-team-calendar.test.ts
+bun run test:e2e:smoke         # Run @smoke Playwright E2E tests
+bun run test:e2e               # Run full Playwright E2E suite
 ```
 
 ### Build & Deploy via GitHub Actions
