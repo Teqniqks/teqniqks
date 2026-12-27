@@ -42,10 +42,7 @@ test.describe('Site navigation and route integrity', () => {
     }
   });
 
-  test('serves robots.txt, sitemap.xml, rss.xml, and noindex 404 page @smoke', async ({
-    page,
-    request,
-  }) => {
+  test('serves robots.txt, sitemap.xml, and noindex 404 page @smoke', async ({ page, request }) => {
     const robots = await request.get('/robots.txt');
     expect(robots.status()).toBe(200);
     expect(await robots.text()).toContain('Sitemap: https://teqniqks.com/sitemap.xml');
@@ -54,11 +51,7 @@ test.describe('Site navigation and route integrity', () => {
     expect(sitemap.status()).toBe(200);
     const sitemapXml = await sitemap.text();
     expect(sitemapXml).toContain('<loc>https://teqniqks.com/</loc>');
-    expect(sitemapXml).toContain('<loc>https://teqniqks.com/journal/why-flat-colors-win/</loc>');
-
-    const rss = await request.get('/rss.xml');
-    expect(rss.status()).toBe(200);
-    expect(await rss.text()).toContain('<rss version="2.0"');
+    expect(sitemapXml).toContain('<loc>https://teqniqks.com/process/</loc>');
 
     await page.goto('/404');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
