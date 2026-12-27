@@ -29,7 +29,7 @@
 - **Framework:** [Astro](https://astro.build/) (`^7.4.13`, Static Site Generation & Content Layer)
 - **Language:** Strict TypeScript (`^6`)
 - **Styling:** CSS custom properties in `src/styles/tokens.css` and `src/config/theme.ts`
-- **Typography:** Self-hosted variable WOFF2 fonts (`Outfit`, `Space Grotesk`, `Sora`, `JetBrains Mono`)
+- **Typography:** Self-hosted variable WOFF2 fonts (`Plus Jakarta Sans`, `JetBrains Mono`)
 - **Formatting:** Built-in `bun fmt` (with `.prettierrc` + `prettier-plugin-astro` for `.astro` components)
 - **Testing:** Bun unit tests (`scripts/*.test.ts`) and Playwright end-to-end tests (`tests/e2e/`)
 - **Privacy:** Zero cookies, zero third-party analytics, zero external font CDNs, aligned with Sri Lanka PDPA No. 9 of 2022 and EU GDPR
@@ -90,7 +90,7 @@ All components reference semantic CSS custom properties rather than arbitrary he
 ├── public/
 │   ├── CNAME                      # Custom domain (teqniqks.com)
 │   ├── favicon.avif
-│   ├── fonts/                     # Self-hosted variable Outfit, Space Grotesk, Sora & JetBrains Mono (.woff2)
+│   ├── fonts/                     # Self-hosted variable Plus Jakarta Sans & JetBrains Mono (.woff2)
 │   ├── images/                    # Hero layers, team portraits, music covers, workshops
 │   └── Logo/                      # Transparent SVG and AVIF brand marks
 ├── scripts/

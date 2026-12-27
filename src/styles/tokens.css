@@ -1,29 +1,13 @@
 /* ==========================================================================
    TEQNIQKS / BOLD GEOMETRIC SAAS DESIGN SYSTEM
-   Self-hosted Outfit (bold geometric display + body) & JetBrains Mono,
+   Self-hosted Plus Jakarta Sans (display + body) & JetBrains Mono,
    orange (#FF6C00), white, light gray, and charcoal ink.
    ========================================================================== */
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('/fonts/Outfit-Variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/SpaceGrotesk-Variable.woff2') format('woff2');
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Sora';
-  src: url('/fonts/Sora-Variable.woff2') format('woff2');
-  font-weight: 100 800;
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/PlusJakartaSans-Variable.woff2') format('woff2');
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
@@ -72,8 +56,8 @@
   --color-raw-ash: var(--text-muted);
 
   /* --- Bold Geometric SaaS Typography --- */
-  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
-  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* --- Fluid Editorial Scale --- */
@@ -86,8 +70,8 @@
   --step-5: clamp(2.85rem, 2.2rem + 3.8vw, 5.5rem);
 
   /* --- Line Heights --- */
-  --lh-tight: 0.96;
-  --lh-heading: 1.05;
+  --lh-tight: 1.02;
+  --lh-heading: 1.15;
   --lh-body: 1.6;
 
   /* --- Spacing & Radii --- */
@@ -147,12 +131,12 @@ h2 {
   font-weight: 800;
   line-height: var(--lh-tight);
   color: var(--text-primary);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
 }
 
 h3,
 h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: 600;
   line-height: var(--lh-heading);
   color: var(--text-primary);
