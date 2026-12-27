@@ -1,7 +1,5 @@
 ---
-import { siteConfig } from '../config/site';
-
-const { email } = siteConfig.contact;
+import { withBase } from '../utils/url';
 
 const packages = [
   {
@@ -17,7 +15,7 @@ const packages = [
     ],
     featured: false,
     cta: 'Request Website Quote',
-    subject: 'Starter%20Website%20Inquiry',
+    topic: 'Business Website',
   },
   {
     badge: 'MOST POPULAR',
@@ -32,7 +30,7 @@ const packages = [
     ],
     featured: true,
     cta: 'Scope Your SaaS Build',
-    subject: 'Custom%20SaaS%20Build%20Inquiry',
+    topic: 'Custom SaaS',
   },
   {
     badge: 'SCALE & SUPPORT',
@@ -47,7 +45,7 @@ const packages = [
     ],
     featured: false,
     cta: 'Request Redesign Quote',
-    subject: 'Platform%20Redesign%20Inquiry',
+    topic: 'Platform Redesign',
   },
 ];
 ---
@@ -87,7 +85,8 @@ const packages = [
           </ul>
 
           <a
-            href={`mailto:${email}?subject=${pkg.subject}`}
+            href={withBase('/#intake-heading')}
+            data-select-topic={pkg.topic}
             class={pkg.featured ? 'saas-btn-primary pkg-cta' : 'saas-btn-outline pkg-cta'}
           >
             {pkg.cta} <span aria-hidden="true">→</span>

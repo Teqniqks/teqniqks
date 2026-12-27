@@ -1,8 +1,5 @@
 ---
-import { siteConfig } from '../config/site';
-
-const { email, phone } = siteConfig.contact;
-const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
+import TalkToUsSection from './TalkToUsSection.astro';
 
 const faqs = [
   {
@@ -41,81 +38,11 @@ const faqs = [
       </div>
     </div>
 
-    <div class="inset-cta-banner" data-reveal>
-      <div class="banner-copy">
-        <span class="banner-kicker">START YOUR BUILD · DIRECT CONSULTATION</span>
-        <h2 id="intake-heading" class="banner-title">
-          Start a Project
-          <span class="banner-title-line">Inquiry</span>
-        </h2>
-        <p class="banner-sub">
-          Tell us what you are building, whether a custom SaaS platform, a high-speed business
-          website, or a customer web portal.
-        </p>
-      </div>
-
-      <div class="banner-actions">
-        <a href={`mailto:${email}?subject=Project%20Inquiry%20Teqniqks`} class="saas-btn-dark">
-          Send Project Brief
-          <svg
-            class="btn-arrow-icon"
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </a>
-        <button type="button" class="banner-outline-btn" id="copyEmailTrigger" data-email={email}>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect
-              x="5.5"
-              y="5.5"
-              width="8"
-              height="8"
-              rx="1.5"
-              stroke="currentColor"
-              stroke-width="1.5"
-            />
-            <path
-              d="M10.5 3.5V2.5C10.5 1.95 10.05 1.5 9.5 1.5H2.5C1.95 1.5 1.5 1.95 1.5 2.5V9.5C1.5 10.05 1.95 10.5 2.5 10.5H3.5"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-            />
-          </svg>
-          <span id="copyFeedback">Copy {email}</span>
-        </button>
-        <a href={`tel:${phoneHref}`} class="banner-outline-btn">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M14 11.2V13.2C14 13.75 13.55 14.2 13 14.2C6.92 14.2 2 9.28 2 3.2C2 2.65 2.45 2.2 3 2.2H5C5.5 2.2 5.92 2.57 5.99 3.06C6.08 3.74 6.26 4.4 6.52 5.02C6.65 5.34 6.57 5.71 6.32 5.96L5.3 6.98C6.34 8.81 7.85 10.32 9.68 11.36L10.7 10.34C10.95 10.09 11.32 10.01 11.64 10.14C12.26 10.4 12.92 10.58 13.6 10.67C14.09 10.74 14.46 11.16 14.46 11.66L14 11.2Z"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-          Call {phone}
-        </a>
-      </div>
+    <div class="inset-cta-banner" id="intake-heading" data-reveal>
+      <TalkToUsSection idPrefix="home-talk" variant="orange" />
     </div>
   </div>
 </section>
-
-<script>
-  import { bindCopyEmail } from '../utils/copyEmail';
-
-  bindCopyEmail('copyEmailTrigger', 'copyFeedback', 'Copied to Clipboard!');
-</script>
 
 <style>
   .cta-section {
@@ -162,11 +89,13 @@ const faqs = [
   }
 
   .inset-cta-banner {
+    scroll-margin-top: 96px;
     background-color: var(--accent-primary);
     background-image:
       radial-gradient(circle at 88% 12%, rgba(255, 225, 190, 0.36) 0%, transparent 52%),
       linear-gradient(135deg, #ff7b1a 0%, #ff5c00 50%, #c94400 100%);
     border-radius: var(--radius-xl);
+    padding: clamp(1.5rem, 3vw, 2.75rem);
     transition:
       transform 650ms cubic-bezier(0.25, 0.1, 0.25, 1),
       box-shadow 650ms cubic-bezier(0.25, 0.1, 0.25, 1);

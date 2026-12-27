@@ -1,10 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site';
+import { withBase } from '../utils/url';
+
+const { email } = siteConfig.contact;
+
+const highlights = [
+  {
+    metric: '0',
+    label: 'HTTP Cookies',
+    note: 'No cookie banners because nothing is stored to track you.',
+  },
+  {
+    metric: '0',
+    label: 'Ad & Analytics Scripts',
+    note: 'No Google Tag Manager, Meta Pixel, or external font CDNs.',
+  },
+  {
+    metric: 'Direct',
+    label: 'Engineering Inbox',
+    note: 'Messages go straight to our team, never sold or shared.',
+  },
+  {
+    metric: 'PDPA + GDPR',
+    label: 'Aligned Architecture',
+    note: 'Data minimization by design under Sri Lanka PDPA and EU GDPR.',
+  },
+];
+
+const sections = [
+  { id: 'cookies', num: '01', title: 'Zero Cookies & Local Tracking' },
+  { id: 'scripts', num: '02', title: 'Self-Hosted Fonts & Zero Trackers' },
+  { id: 'intake', num: '03', title: 'Project Inquiries & Data Use' },
+  { id: 'compliance', num: '04', title: 'Legal Frameworks (PDPA & GDPR)' },
+  { id: 'licenses', num: '05', title: 'Open Source Licensing' },
+];
 ---
 
 <BaseLayout
   title="Privacy & Data Architecture"
-  description="Compliance disclosure and zero-cookie technical architecture declaration for Teqniqks under EU GDPR and Sri Lanka PDPA."
+  description="Plain-language privacy and compliance declaration for Teqniqks under EU GDPR and Sri Lanka PDPA."
   canonicalPath="/privacy"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -13,172 +48,464 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <section class="privacy-section">
     <div class="site-container">
-      <div class="page-header">
-        <h1 class="page-title">Privacy & Compliance Declaration</h1>
+      <!-- Header -->
+      <header class="privacy-header">
+        <span class="saas-eyebrow">PRIVACY &amp; DATA ARCHITECTURE</span>
+        <h1 class="page-title">Privacy &amp; Compliance Declaration</h1>
         <p class="page-lead">
-          We consider surveillance capitalism and dark patterns antithetical to good software
-          engineering. This site is engineered to collect zero personal surveillance data.
+          We build software without surveillance or dark patterns. Here is a plain-language
+          breakdown of how this website handles your data.
         </p>
+      </header>
+
+      <!-- At-a-Glance Summary Strip -->
+      <div class="summary-grid" aria-label="Privacy summary">
+        {highlights.map((item) => (
+          <div class="summary-card">
+            <span class="summary-metric">{item.metric}</span>
+            <h2 class="summary-label">{item.label}</h2>
+            <p class="summary-note">{item.note}</p>
+          </div>
+        ))}
       </div>
 
-      <div class="privacy-card-stack">
-        <!-- 1. Zero Cookies -->
-        <article class="privacy-block">
-          <h2 class="block-title">1. Zero Cookies & Zero Local Tracking Storage</h2>
-          <p>
-            This website stores <strong>strictly zero HTTP cookies</strong> on your device. We do
-            not use <code>localStorage</code>, <code>sessionStorage</code>, or IndexedDB for
-            behavioral tracking or device fingerprinting. You will never encounter a cookie consent
-            banner on this site because there are no cookies to consent to.
-          </p>
-        </article>
+      <!-- Main Two-Column Content -->
+      <div class="privacy-layout">
+        <aside class="privacy-aside" aria-label="Page sections">
+          <div class="aside-card">
+            <span class="aside-heading">ON THIS PAGE</span>
+            <nav class="aside-nav">
+              {sections.map((sec) => (
+                <a href={`#${sec.id}`} class="aside-link">
+                  <span class="aside-num">{sec.num}</span>
+                  <span>{sec.title}</span>
+                </a>
+              ))}
+            </nav>
 
-        <!-- 2. Third-Party Scripts & Fonts -->
-        <article class="privacy-block">
-          <h2 class="block-title">2. Zero Third-Party Surveillance Scripts</h2>
-          <p>
-            All typefaces (Plus Jakarta Sans and JetBrains Mono) are self-hosted directly from our
-            static edge origin. We make zero calls to Google Fonts, Adobe Typekit, Google Tag
-            Manager, Meta Pixel, or third-party advertising exchanges. Your IP address is never
-            leaked to foreign ad brokers when loading our pages.
-          </p>
-        </article>
+            <div class="aside-divider" aria-hidden="true"></div>
 
-        <!-- 3. Formless Communications -->
-        <article class="privacy-block">
-          <h2 class="block-title">3. Contact Channels & Data Retention</h2>
-          <p>
-            We operate without online intake forms or customer relationship management (CRM)
-            database backends. When you contact us via email, your message arrives directly in our
-            secure email inbox. We do not sell, rent, or distribute your email address or project
-            details to any third party.
-          </p>
-        </article>
+            <p class="aside-contact-label">Privacy questions?</p>
+            <a href={`mailto:${email}?subject=Privacy%20Inquiry`} class="aside-email">
+              {email}
+            </a>
+            <a href={withBase('/#intake-heading')} class="saas-btn-outline aside-btn">
+              Contact Team
+            </a>
+          </div>
+        </aside>
 
-        <!-- 4. Legal Frameworks -->
-        <article class="privacy-block">
-          <h2 class="block-title">4. Regulatory Applicability</h2>
-          <p>
-            Our infrastructure and data practices align with the highest standards of international
-            digital privacy:
-          </p>
-          <ul class="compliance-bullets">
-            <li>
-              <strong>Sri Lanka Personal Data Protection Act (PDPA No. 9 of 2022):</strong> We
-              uphold data minimization principles, processing no personal data without direct
-              communicative intent.
-            </li>
-            <li>
-              <strong>EU General Data Protection Regulation (GDPR):</strong> By storing zero
-              tracking cookies and making zero external tracking API calls, we respect the
-              fundamental privacy rights of visitors from the European Economic Area.
-            </li>
-          </ul>
-          <p class="legal-disclaimer">
-            <em>
-              Legal Notice: This disclosure represents our verifiable technical architecture and
+        <div class="privacy-stack">
+          <!-- 01 -->
+          <article class="privacy-card" id="cookies">
+            <div class="card-top">
+              <span class="card-badge">01</span>
+              <h2 class="card-title">Zero Cookies &amp; Zero Local Tracking Storage</h2>
+            </div>
+            <p class="card-summary">
+              We store strictly zero HTTP cookies on your device, and we never fingerprint your
+              browser.
+            </p>
+            <ul class="card-list">
+              <li>
+                No <code>localStorage</code>, <code>sessionStorage</code>, or IndexedDB entries are
+                used for behavioral tracking.
+              </li>
+              <li>
+                You will never see a cookie consent popup on this site because there are no cookies
+                to consent to.
+              </li>
+            </ul>
+          </article>
+
+          <!-- 02 -->
+          <article class="privacy-card" id="scripts">
+            <div class="card-top">
+              <span class="card-badge">02</span>
+              <h2 class="card-title">Self-Hosted Fonts &amp; Zero Surveillance Scripts</h2>
+            </div>
+            <p class="card-summary">
+              Every font and asset is served directly from our own static origin without third-party
+              ad networks.
+            </p>
+            <ul class="card-list">
+              <li>
+                All typefaces (Plus Jakarta Sans and JetBrains Mono) are self-hosted for sub-second
+                speed and privacy.
+              </li>
+              <li>
+                We make zero calls to Google Fonts, Adobe Typekit, Google Tag Manager, Meta Pixel,
+                or ad exchanges, so your IP address is never shared with ad brokers.
+              </li>
+            </ul>
+          </article>
+
+          <!-- 03 -->
+          <article class="privacy-card" id="intake">
+            <div class="card-top">
+              <span class="card-badge">03</span>
+              <h2 class="card-title">Project Inquiries &amp; Data Retention</h2>
+            </div>
+            <p class="card-summary">
+              We only receive information that you intentionally send to us when starting a project
+              conversation.
+            </p>
+            <ul class="card-list">
+              <li>
+                When you submit the project inquiry form or message us via email or WhatsApp, your
+                message is routed directly to our engineering inbox.
+              </li>
+              <li>
+                We do not run behavioral CRM trackers, and we never sell, rent, or distribute your
+                contact details or project brief to any third party.
+              </li>
+            </ul>
+          </article>
+
+          <!-- 04 -->
+          <article class="privacy-card" id="compliance">
+            <div class="card-top">
+              <span class="card-badge">04</span>
+              <h2 class="card-title">Regulatory Alignment (PDPA &amp; GDPR)</h2>
+            </div>
+            <p class="card-summary">
+              Our zero-cookie architecture aligns with international data-minimization standards.
+            </p>
+            <div class="framework-grid">
+              <div class="framework-box">
+                <h3 class="framework-name">Sri Lanka PDPA (No. 9 of 2022)</h3>
+                <p>
+                  We uphold strict data minimization principles, processing personal details only
+                  when you directly initiate a conversation with us.
+                </p>
+              </div>
+              <div class="framework-box">
+                <h3 class="framework-name">EU GDPR</h3>
+                <p>
+                  By storing zero tracking cookies and making zero external tracking API calls, we
+                  respect the privacy rights of visitors across the EEA.
+                </p>
+              </div>
+            </div>
+            <p class="legal-note">
+              Legal Notice: This declaration describes our verifiable technical architecture and
               does not constitute formal legal counsel. For contractual legal questions, please
               consult a licensed attorney.
-            </em>
-          </p>
-        </article>
+            </p>
+          </article>
 
-        <!-- 5. Open Source Licenses -->
-        <article class="privacy-block">
-          <h2 class="block-title">5. Open Source Licensing</h2>
-          <p>
-            The software, architectural components, and open utilities authored by Teqniqks are
-            released under standard permissive open source licenses (MIT License / SIL Open Font
-            License). Please consult individual project repositories on GitHub for specific license
-            notices.
-          </p>
-        </article>
+          <!-- 05 -->
+          <article class="privacy-card" id="licenses">
+            <div class="card-top">
+              <span class="card-badge">05</span>
+              <h2 class="card-title">Open Source Licensing</h2>
+            </div>
+            <p class="card-summary">
+              Public utilities and architectural components authored by Teqniqks are released under
+              permissive open source licenses (MIT License / SIL Open Font License). Consult
+              individual repositories on GitHub for specific license notices.
+            </p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .site-container {
-    max-width: var(--content-max-width);
-    margin: 0 auto;
-    padding: 0 var(--gutter);
-  }
-
   .privacy-section {
-    padding: var(--space-3xl) 0 var(--space-4xl);
+    padding: var(--space-2xl) 0 var(--space-4xl);
   }
 
-  .page-header {
-    margin-bottom: var(--space-3xl);
+  .privacy-header {
+    max-width: 64ch;
+    margin-bottom: var(--space-xl);
   }
 
   .page-title {
-    font-size: var(--step-5);
-    color: var(--color-raw-parchment);
-    margin-bottom: var(--space-xs);
-    letter-spacing: -0.035em;
+    margin-top: var(--space-xs);
+    font-size: clamp(2.15rem, 1.7rem + 2.2vw, 3.35rem);
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-s);
   }
 
   .page-lead {
     font-size: var(--step-1);
     color: var(--text-secondary);
-    max-width: 52ch;
     line-height: var(--lh-body);
   }
 
-  .privacy-card-stack {
+  /* --- Summary Strip --- */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-m);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .summary-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: var(--space-l);
     display: flex;
     flex-direction: column;
-    gap: var(--space-xl);
+    gap: 6px;
   }
 
-  .privacy-block {
+  .summary-metric {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--accent-strong);
+    letter-spacing: -0.02em;
+  }
+
+  .summary-label {
+    font-family: var(--font-body);
+    font-size: 0.975rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .summary-note {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* --- Two-Column Layout --- */
+  .privacy-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .privacy-aside {
+    position: sticky;
+    top: 96px;
+  }
+
+  .aside-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .aside-heading {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .aside-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .aside-link {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .aside-link:hover {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+
+  .aside-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+    flex-shrink: 0;
+  }
+
+  .aside-divider {
+    height: 1px;
+    background-color: var(--border-hairline);
+    margin: var(--space-xs) 0;
+  }
+
+  .aside-contact-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .aside-email {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    word-break: break-word;
+  }
+
+  .aside-email:hover {
+    color: var(--accent-strong);
+    text-decoration: underline;
+  }
+
+  .aside-btn {
+    margin-top: 4px;
+    padding: 10px 16px;
+    font-size: 0.84rem;
+    width: 100%;
+  }
+
+  /* --- Main Cards --- */
+  .privacy-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+  }
+
+  .privacy-card {
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-hairline-bright);
-    padding: var(--space-2xl);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    scroll-margin-top: 96px;
   }
 
-  .block-title {
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: var(--space-s);
+  }
+
+  .card-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: var(--radius-tag);
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: var(--font-display);
     font-size: var(--step-2);
-    color: var(--color-raw-parchment);
-    margin-bottom: var(--space-xs);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
   }
 
-  .privacy-block p {
-    font-size: 0.9375rem;
-    color: var(--text-secondary);
-    line-height: var(--lh-body);
+  .card-summary {
+    font-size: 0.975rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.55;
     margin-bottom: var(--space-m);
   }
 
-  .privacy-block p:last-child {
+  .privacy-card p:last-child {
     margin-bottom: 0;
   }
 
-  .compliance-bullets {
-    margin: var(--space-m) 0 var(--space-l);
-    padding-left: var(--space-l);
+  .card-list {
+    padding-left: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: var(--space-xs);
+    gap: 8px;
   }
 
-  .compliance-bullets li {
-    font-size: 0.9375rem;
+  .card-list li {
+    font-size: 0.92rem;
     color: var(--text-secondary);
-    line-height: var(--lh-body);
+    line-height: 1.55;
   }
 
-  .compliance-bullets strong {
-    color: var(--color-raw-parchment);
+  .card-list code {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    padding: 1px 6px;
+    border-radius: var(--radius-tag);
+    color: var(--text-primary);
   }
 
-  .legal-disclaimer {
-    font-size: 0.8125rem !important;
-    color: var(--color-raw-ash) !important;
-    border-top: 1px dashed var(--border-hairline);
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+    margin-bottom: var(--space-m);
+  }
+
+  .framework-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: var(--space-m);
+  }
+
+  .framework-name {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .framework-box p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .legal-note {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    border-top: 1px solid var(--border-hairline);
     padding-top: var(--space-m);
-    margin-top: var(--space-m);
+  }
+
+  @media (max-width: 1024px) {
+    .summary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .privacy-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .privacy-aside {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .summary-grid,
+    .framework-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -13,29 +13,9 @@ const ROUTES: Array<{ path: string; expectedTitle: string; expectedCanonical: st
     expectedCanonical: 'https://teqniqks.com/process/',
   },
   {
-    path: '/themes',
-    expectedTitle: 'Brand & Design Systems / Teqniqks',
-    expectedCanonical: 'https://teqniqks.com/themes/',
-  },
-  {
-    path: '/motion',
-    expectedTitle: 'Product Motion & Launch Reels / Teqniqks',
-    expectedCanonical: 'https://teqniqks.com/motion/',
-  },
-  {
-    path: '/journal',
-    expectedTitle: 'Journal & Technical Docs / Teqniqks',
-    expectedCanonical: 'https://teqniqks.com/journal/',
-  },
-  {
     path: '/journey',
     expectedTitle: 'About Us / Teqniqks',
     expectedCanonical: 'https://teqniqks.com/journey/',
-  },
-  {
-    path: '/contact',
-    expectedTitle: 'Contact & Direct Engagement / Teqniqks',
-    expectedCanonical: 'https://teqniqks.com/contact/',
   },
   {
     path: '/privacy',

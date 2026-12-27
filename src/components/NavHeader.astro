@@ -72,13 +72,29 @@ const currentYear = new Date().getFullYear();
       <a href={withBase('/journey')} class="header-secondary-btn">
         About
       </a>
-      <a href={withBase('/contact')} class="header-primary-btn">
+      <a href={withBase('/#intake-heading')} class="header-primary-btn">
         <span class="btn-text-mask">
           <span class="btn-text-track">
-            <span>Start a Project</span>
-            <span aria-hidden="true">Start a Project</span>
+            <span>Let's Talk</span>
+            <span aria-hidden="true">Let's Talk</span>
           </span>
         </span>
+        <svg
+          class="talk-plane-icon"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </a>
     </div>
 
@@ -165,7 +181,7 @@ const currentYear = new Date().getFullYear();
         </li>
         <li>
           <a href={withBase('/process')} class="drawer-link">
-            SaaS &amp; Web Platforms
+            SaaS &amp; Web Engineering
           </a>
         </li>
         <li>
@@ -174,18 +190,22 @@ const currentYear = new Date().getFullYear();
           </a>
         </li>
         <li>
-          <a href={withBase('/journal')} class="drawer-link">
-            Journal
-          </a>
-        </li>
-        <li>
           <a href={withBase('/journey')} class="drawer-link">
             About
           </a>
         </li>
         <li>
-          <a href={withBase('/contact')} class="drawer-link is-accent">
-            Start a Project →
+          <a href={withBase('/#intake-heading')} class="drawer-link is-accent">
+            Let's Talk
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
           </a>
         </li>
       </ul>
@@ -457,6 +477,7 @@ const currentYear = new Date().getFullYear();
   .header-primary-btn {
     display: inline-flex;
     align-items: center;
+    gap: 8px;
     padding: 10px 20px;
     border-radius: var(--radius-pill);
     background-color: var(--accent-primary);
@@ -464,6 +485,15 @@ const currentYear = new Date().getFullYear();
     font-size: 0.875rem;
     font-weight: 600;
     transition: background-color 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .talk-plane-icon {
+    flex-shrink: 0;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .header-primary-btn:hover .talk-plane-icon {
+    transform: translate(2px, -2px);
   }
 
   .header-primary-btn:hover {
@@ -904,6 +934,9 @@ const currentYear = new Date().getFullYear();
   }
 
   .drawer-link.is-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     color: var(--accent-strong);
   }
 
