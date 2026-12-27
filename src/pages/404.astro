@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested page on Teqniqks could not be found."
+  canonicalPath="/404"
+  noIndex={true}
+>
+  <section class="not-found-section">
+    <div class="site-container">
+      <div class="not-found-card">
+        <span class="saas-eyebrow">ERROR 404 · ROUTE NOT FOUND</span>
+        <h1 class="not-found-title">
+          This route does not exist,
+          <span class="title-muted">or it has moved.</span>
+        </h1>
+        <p class="not-found-lead">
+          Check the URL for typos or jump directly to one of our core platform pages below.
+        </p>
+
+        <div class="not-found-actions">
+          <a href={withBase('/')} class="saas-btn-primary">
+            Back to Home
+          </a>
+          <a href={withBase('/process')} class="saas-btn-outline">
+            SaaS &amp; Web Engineering
+          </a>
+          <a href={withBase('/journal')} class="saas-btn-outline">
+            Engineering Journal
+          </a>
+          <a href={withBase('/contact')} class="saas-btn-outline">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-section {
+    padding: var(--space-3xl) 0 var(--space-4xl);
+    background-color: var(--bg-canvas);
+  }
+
+  .not-found-card {
+    max-width: 720px;
+    padding: var(--space-2xl);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+  }
+
+  .not-found-title {
+    margin: var(--space-s) 0 var(--space-m);
+    font-size: var(--step-4);
+    line-height: var(--lh-tight);
+  }
+
+  .title-muted {
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .not-found-lead {
+    max-width: 56ch;
+    margin-bottom: var(--space-xl);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+
+  @media (max-width: 640px) {
+    .not-found-card {
+      padding: var(--space-l);
+    }
+  }
+</style>

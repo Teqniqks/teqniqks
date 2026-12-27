@@ -2,12 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkshopBackBar from '../components/WorkshopBackBar.astro';
 import { withBase } from '../utils/url';
+import { buildServiceSchema } from '../utils/seo';
 ---
 
 <BaseLayout
   title="Brand & Design Systems"
-  description="Tokenized UI kits, brand identities, and marketing graphics built by Teqniqks."
+  description="Tokenized UI component libraries, flat brand identities, and SaaS design systems engineered by Teqniqks for global product teams."
   canonicalPath="/themes"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Brand & Design Systems', path: '/themes' },
+  ]}
+  jsonLd={buildServiceSchema({
+    name: 'Brand & Design Systems',
+    serviceType: 'UI/UX Design Systems & Brand Identity',
+    description:
+      'Tokenized UI kits, cohesive brand identities, and high-clarity marketing visuals engineered for SaaS platforms and modern web applications.',
+    canonicalPath: '/themes',
+  })}
 >
   <WorkshopBackBar href="/#solutions" label="Back to Solutions" />
 

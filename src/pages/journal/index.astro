@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { withBase } from '../../utils/url';
+import { toCanonicalUrl } from '../../utils/seo';
 
 const journalEntries = await getCollection('journal');
 journalEntries.sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedDate.getTime());
@@ -9,8 +10,19 @@ journalEntries.sort((a, b) => b.data.publishedDate.getTime() - a.data.publishedD
 
 <BaseLayout
   title="Journal & Technical Docs"
-  description="Engineering reflections, architectural docs, and craft essays by Teqniqks."
+  description="Engineering essays, zero-cookie web architecture docs, performance notes, and design system dispatches written by Teqniqks engineers."
   canonicalPath="/journal"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Journal', path: '/journal' },
+  ]}
+  jsonLd={{
+    '@type': 'CollectionPage',
+    '@id': `${toCanonicalUrl('/journal')}#webpage`,
+    url: toCanonicalUrl('/journal'),
+    name: 'Teqniqks Journal & Technical Docs',
+    isPartOf: { '@id': 'https://teqniqks.com/#website' },
+  }}
 >
   <section class="journal-section">
     <div class="site-container">
