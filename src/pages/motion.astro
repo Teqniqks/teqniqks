@@ -2,12 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkshopBackBar from '../components/WorkshopBackBar.astro';
 import { withBase } from '../utils/url';
+import { buildServiceSchema } from '../utils/seo';
 ---
 
 <BaseLayout
   title="Product Motion & Launch Reels"
-  description="60fps product walkthroughs, launch videos, and lightweight web motion loops by Teqniqks."
+  description="60fps SaaS product walkthroughs, launch reels, and lightweight web motion loops engineered under 1.5 MB by Teqniqks."
   canonicalPath="/motion"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Product Motion & Launch Reels', path: '/motion' },
+  ]}
+  jsonLd={buildServiceSchema({
+    name: 'Product Motion & Launch Reels',
+    serviceType: 'SaaS Product Motion Design & Launch Videos',
+    description:
+      '60fps UI walkthroughs, product launch reels, and lightweight web motion loops engineered for speed and clarity.',
+    canonicalPath: '/motion',
+  })}
 >
   <WorkshopBackBar href="/#solutions" label="Back to Solutions" />
 

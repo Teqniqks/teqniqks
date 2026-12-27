@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Teqniqks">
+  <rect width="512" height="512" rx="96" fill="#FF6C00" />
+  <g transform="translate(-850 -382) scale(1.55)" fill="#FFFFFF">
+    <path d="M722 303 H736 V318 H728 V332 H717 V348 H731 V365 H722 V377 H708 V389 H694 V397 H680 V383 H688 V368 H699 V353 H684 V336 H694 V324 H708 V312 H722 Z" />
+    <path fill-rule="evenodd" d="M614 415 H803 V429 H813 V472 H803 V486 H753 V500 H728 V520 H667 V500 H642 V472 H628 V444 H614 Z M762 435 H791 V466 H762 Z" />
+  </g>
+</svg>

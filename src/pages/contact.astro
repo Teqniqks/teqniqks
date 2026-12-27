@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TheFourDoors from '../components/TheFourDoors.astro';
 import { siteConfig } from '../config/site';
+import { toCanonicalUrl } from '../utils/seo';
 
 const { email, phone, github, linkedin } = siteConfig.contact;
 const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
@@ -9,8 +10,19 @@ const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 
 <BaseLayout
   title="Contact & Direct Engagement"
-  description="Direct communication channels with Teqniqks. Zero tracking forms, zero automated sales funnels."
+  description="Direct engineering communication with Teqniqks for global SaaS, web platform, and design system projects. Zero tracking forms or sales funnels."
   canonicalPath="/contact"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact' },
+  ]}
+  jsonLd={{
+    '@type': 'ContactPage',
+    '@id': `${toCanonicalUrl('/contact')}#webpage`,
+    url: toCanonicalUrl('/contact'),
+    name: 'Contact Teqniqks',
+    mainEntity: { '@id': 'https://teqniqks.com/#organization' },
+  }}
 >
   <section class="contact-page-section">
     <div class="site-container">

@@ -9,7 +9,25 @@ test.describe('Home page core flows', () => {
     const home = new HomePage(page);
     await home.goto();
 
-    await expect(page).toHaveTitle('Teqniqks · SaaS & Web Platform / Teqniqks');
+    await expect(page).toHaveTitle('Teqniqks · Custom SaaS Platforms & High-Speed Web Engineering');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://teqniqks.com/',
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      'content',
+      'https://teqniqks.com/og-image.png',
+    );
+    const jsonLdRaw = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(jsonLdRaw).toBeTruthy();
+    const parsedLd = JSON.parse(jsonLdRaw!);
+    const orgNode = parsedLd['@graph']?.find(
+      (node: Record<string, unknown>) => node['@type'] === 'Organization',
+    );
+    expect(orgNode?.areaServed).toBe('Worldwide');
+    expect(orgNode?.alternateName).toEqual(
+      expect.arrayContaining(['Teqniqs', 'Techniks', 'Techniques']),
+    );
     await expect(page.getByRole('heading', { name: /SaaS platforms and websites/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Start a Project/i })).toBeVisible();
 

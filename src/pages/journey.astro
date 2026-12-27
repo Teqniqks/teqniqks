@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../utils/url';
+import { toCanonicalUrl } from '../utils/seo';
 
 const pillars = [
   {
@@ -40,9 +41,20 @@ const audiences = [
 ---
 
 <BaseLayout
-  title="About Teqniqks"
-  description="How Teqniqks builds fast, privacy-first SaaS platforms and websites for companies, businesses, and founders."
+  title="About Us"
+  description="How Teqniqks engineers fast, zero-cookie SaaS platforms, design systems, and websites for companies, businesses, and founders worldwide."
   canonicalPath="/journey"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/journey' },
+  ]}
+  jsonLd={{
+    '@type': 'AboutPage',
+    '@id': `${toCanonicalUrl('/journey')}#webpage`,
+    url: toCanonicalUrl('/journey'),
+    name: 'About Teqniqks',
+    mainEntity: { '@id': 'https://teqniqks.com/#organization' },
+  }}
 >
   <section class="about-section">
     <div class="site-container">
@@ -53,8 +65,9 @@ const audiences = [
           <span class="title-muted">built for speed and clarity.</span>
         </h1>
         <p class="page-lead">
-          Teqniqks is an independent software and design platform helping companies, growing
-          businesses, and founders ship fast, reliable SaaS applications and websites.
+          Teqniqks (pronounced <em>&ldquo;techniques&rdquo;</em>) is an independent software and
+          design platform helping companies, growing businesses, and founders worldwide ship fast,
+          reliable SaaS applications and websites.
         </p>
       </div>
 

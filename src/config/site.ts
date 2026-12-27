@@ -3,6 +3,16 @@ export interface SiteConfig {
   tagline: string;
   description: string;
   url: string;
+  seo: {
+    defaultTitle: string;
+    defaultDescription: string;
+    alternateNames: string[];
+    ogImage: string;
+    ogImageAlt: string;
+    logoPng: string;
+    areaServed: string;
+    knowsAbout: string[];
+  };
   maintenance: {
     enabled: boolean;
     kicker: string;
@@ -45,6 +55,27 @@ export const siteConfig: SiteConfig = {
   description:
     'An independent engineering and craft dwelling. Web engineering, graphic systems, motion design, and open source tooling.',
   url: 'https://teqniqks.com',
+  seo: {
+    defaultTitle: 'Teqniqks · Custom SaaS Platforms & High-Speed Web Engineering',
+    defaultDescription:
+      'Teqniqks engineers custom SaaS platforms, client portals, design systems, and sub-second, zero-cookie websites for companies, businesses, and founders worldwide.',
+    alternateNames: ['TeQniqks', 'Teqniqs', 'Techniks', 'Techniqs', 'Teqniks', 'Techniques'],
+    ogImage: '/og-image.png',
+    ogImageAlt:
+      'Teqniqks — Custom SaaS platforms, design systems, and high-speed zero-cookie websites',
+    logoPng: '/icon-512.png',
+    areaServed: 'Worldwide',
+    knowsAbout: [
+      'SaaS Development',
+      'Custom Web Engineering',
+      'Design Systems',
+      'Frontend Performance Optimization',
+      'Zero-Cookie Web Architecture',
+      'Product Motion Design',
+      'Full-Stack Software Engineering',
+      'DevOps & Cloud Infrastructure',
+    ],
+  },
   /**
    * MAINTENANCE / REPAIR MODE:
    * Set `enabled: true` (or set env `PUBLIC_MAINTENANCE_MODE=true`) and deploy

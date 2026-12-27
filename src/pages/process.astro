@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkshopBackBar from '../components/WorkshopBackBar.astro';
 import { withBase } from '../utils/url';
+import { buildServiceSchema } from '../utils/seo';
 
 const workflow = [
   {
@@ -29,8 +30,19 @@ const workflow = [
 
 <BaseLayout
   title="SaaS & Web Engineering"
-  description="Custom SaaS platforms, business websites, and edge web applications engineered by Teqniqks."
+  description="Custom SaaS platforms, multi-tenant web applications, client portals, and edge-fast business websites engineered globally by Teqniqks."
   canonicalPath="/process"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'SaaS & Web Engineering', path: '/process' },
+  ]}
+  jsonLd={buildServiceSchema({
+    name: 'SaaS & Web Engineering',
+    serviceType: 'Custom SaaS & Full-Stack Web Development',
+    description:
+      'Custom SaaS platforms, multi-tenant web applications, client portals, and sub-second business websites engineered with zero tracking overhead.',
+    canonicalPath: '/process',
+  })}
 >
   <WorkshopBackBar href="/#solutions" label="Back to Home" />
 

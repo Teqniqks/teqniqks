@@ -5,9 +5,15 @@ import TechProofStrip from '../components/TechProofStrip.astro';
 import SolutionsByAudience from '../components/SolutionsByAudience.astro';
 import EngagementPackages from '../components/EngagementPackages.astro';
 import SaasCtaBanner from '../components/SaasCtaBanner.astro';
+import { siteConfig } from '../config/site';
 ---
 
-<BaseLayout title="Teqniqks · SaaS & Web Platform" canonicalPath="/">
+<BaseLayout
+  title={siteConfig.seo.defaultTitle}
+  description={siteConfig.seo.defaultDescription}
+  canonicalPath="/"
+  rawTitle={true}
+>
   <SaasHero />
   <TechProofStrip />
   <SolutionsByAudience />
