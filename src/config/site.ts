@@ -56,13 +56,13 @@ export const siteConfig: SiteConfig = {
     'An independent engineering and craft dwelling. Web engineering, graphic systems, motion design, and open source tooling.',
   url: 'https://teqniqks.com',
   seo: {
-    defaultTitle: 'Teqniqks · Custom SaaS Platforms & High-Speed Web Engineering',
+    defaultTitle: 'Teqniqks · Custom SaaS Platforms & Web Engineering',
     defaultDescription:
-      'Teqniqks engineers custom SaaS platforms, client portals, design systems, and sub-second, zero-cookie websites for companies, businesses, and founders worldwide.',
+      'Custom SaaS platforms, design systems, and zero-cookie websites engineered for speed and global scale.',
     alternateNames: ['TeQniqks', 'Teqniqs', 'Techniks', 'Techniqs', 'Teqniks', 'Techniques'],
     ogImage: '/og-image.png',
     ogImageAlt:
-      'Teqniqks — Custom SaaS platforms, design systems, and high-speed zero-cookie websites',
+      'Teqniqks: Custom SaaS platforms, design systems, and high-speed zero-cookie websites. Start a project.',
     logoPng: '/icon-512.png',
     areaServed: 'Worldwide',
     knowsAbout: [
