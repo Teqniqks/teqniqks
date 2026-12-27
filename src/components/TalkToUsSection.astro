@@ -1,0 +1,1016 @@
+---
+import { siteConfig } from '../config/site';
+import { withBase } from '../utils/url';
+
+interface Props {
+  idPrefix?: string;
+  variant?: 'surface' | 'orange';
+}
+
+const { idPrefix = 'talk', variant = 'surface' } = Astro.props;
+const { email, whatsapp } = siteConfig.contact;
+const whatsappDigits = whatsapp.replace(/\D/g, '').replace(/^940/, '94');
+const whatsappHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+  "Hi Teqniqks, I'd like to discuss a project.",
+)}`;
+
+const formEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || 'https://formspree.io/f/xjyrjqbo';
+
+const steps = [
+  {
+    num: '1',
+    title: 'We read it.',
+    desc: 'Every message goes to an engineer, not a sales queue.',
+  },
+  {
+    num: '2',
+    title: 'We reply.',
+    desc: 'Within 24 hours, with questions or a first view of the approach.',
+  },
+  {
+    num: '3',
+    title: 'We scope it together.',
+    desc: "If it's a fit, a call to agree the goals, the plan and what success looks like.",
+  },
+];
+
+const topics = [
+  'Custom SaaS',
+  'Business Website',
+  'MVP Launch',
+  'Customer Portal',
+  'API & Cloud',
+  'Platform Redesign',
+  'Something else',
+];
+---
+
+<div
+  class={`talk-grid ${variant === 'orange' ? 'is-orange' : ''}`}
+  data-talk-root
+  data-endpoint={formEndpoint}
+  data-inbox={email}
+>
+  <!-- Left Column: Process & Direct Channels -->
+  <div class="talk-info">
+    <div class="talk-info-top">
+      <span class="talk-eyebrow">
+        {variant === 'orange' ? 'START YOUR BUILD · DIRECT CONSULTATION' : 'Start a conversation'}
+      </span>
+      <h2 class="talk-heading">
+        {variant === 'orange' ? 'Start a Project Inquiry' : 'Tell us about your project.'}
+      </h2>
+
+      <ol class="talk-steps">
+        {steps.map((step) => (
+          <li class="talk-step">
+            <span class="step-badge" aria-hidden="true">
+              {step.num}
+            </span>
+            <p class="step-copy">
+              <strong>{step.title}</strong> {step.desc}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="talk-info-bottom">
+      <div class="talk-divider" aria-hidden="true"></div>
+
+      <div class="talk-direct">
+        <p class="direct-prompt">Prefer email or WhatsApp?</p>
+        <div class="direct-actions">
+          <button
+            type="button"
+            class="copy-pill-btn"
+            id={`${idPrefix}-copy-btn`}
+            data-copy-email={email}
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect
+                x="5.5"
+                y="5.5"
+                width="8"
+                height="8"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M10.5 3.5V2.5C10.5 1.95 10.05 1.5 9.5 1.5H2.5C1.95 1.5 1.5 1.95 1.5 2.5V9.5C1.5 10.05 1.95 10.5 2.5 10.5H3.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span data-copy-label>Copy {email}</span>
+          </button>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="wa-inline-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42ZM12.07 21.83h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.87 9.87 0 0 1-1.52-5.27c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.91 7.02c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>WhatsApp {whatsapp}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Column: SaaS Intake Form Card -->
+  <div class="talk-card">
+    <form class="talk-form" action={formEndpoint} method="POST" data-talk-form novalidate>
+      <!-- Honeypot against automated bots -->
+      <input
+        type="text"
+        name="_honey"
+        class="hp-field"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
+
+      <div class="form-field">
+        <label class="sr-only" for={`${idPrefix}-name`}>
+          Full name
+        </label>
+        <input
+          id={`${idPrefix}-name`}
+          name="name"
+          type="text"
+          placeholder="Full name"
+          autocomplete="name"
+          required
+          class="talk-input"
+        />
+      </div>
+
+      <div class="form-row-two">
+        <div class="form-field">
+          <label class="sr-only" for={`${idPrefix}-email`}>
+            Work email
+          </label>
+          <input
+            id={`${idPrefix}-email`}
+            name="email"
+            type="email"
+            placeholder="Work email"
+            autocomplete="email"
+            required
+            class="talk-input"
+          />
+        </div>
+        <div class="form-field">
+          <label class="sr-only" for={`${idPrefix}-phone`}>
+            Phone
+          </label>
+          <input
+            id={`${idPrefix}-phone`}
+            name="phone"
+            type="tel"
+            placeholder="Phone"
+            autocomplete="tel"
+            class="talk-input"
+          />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="sr-only" for={`${idPrefix}-website`}>
+          Company website (optional)
+        </label>
+        <input
+          id={`${idPrefix}-website`}
+          name="website"
+          type="url"
+          placeholder="Company website (optional)"
+          autocomplete="url"
+          class="talk-input"
+        />
+      </div>
+
+      <div class="topics-block">
+        <span class="topics-label" id={`${idPrefix}-topics-label`}>
+          What can we help with?
+        </span>
+        <div class="topics-grid" role="group" aria-labelledby={`${idPrefix}-topics-label`}>
+          {topics.map((topic) => (
+            <button
+              type="button"
+              class="topic-chip"
+              data-topic-chip
+              data-topic={topic}
+              aria-pressed="false"
+            >
+              {topic}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="sr-only" for={`${idPrefix}-message`}>
+          Tell us about your project
+        </label>
+        <textarea
+          id={`${idPrefix}-message`}
+          name="message"
+          rows="3"
+          placeholder="Tell us about your project"
+          required
+          class="talk-input talk-textarea"
+        ></textarea>
+        <p class="field-hint">
+          What you want to build, who it's for, and any timeline you're working to.
+        </p>
+      </div>
+
+      <div class="form-toast" data-form-status role="status" aria-live="polite" hidden>
+        <span class="toast-icon" data-toast-icon aria-hidden="true"></span>
+        <div class="toast-content">
+          <strong class="toast-title" data-toast-title></strong>
+          <div class="toast-body" data-toast-body></div>
+        </div>
+        <button
+          type="button"
+          class="toast-dismiss"
+          data-toast-dismiss
+          aria-label="Dismiss notification"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M4 4L12 12M12 4L4 12"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div class="form-footer">
+        <p class="form-legal">
+          By sending, you agree to our <a href={withBase('/privacy')}>Privacy Policy</a>. Zero
+          cookies, sent directly to our engineering inbox.
+        </p>
+        <button
+          type="submit"
+          class={`${variant === 'orange' ? 'saas-btn-dark' : 'saas-btn-primary'} talk-submit-btn`}
+          data-submit-btn
+        >
+          <span data-submit-label>Send message</span>
+          <svg
+            class="btn-arrow-icon"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function initTalkToUs() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-talk-root]');
+
+    roots.forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const endpoint = root.dataset.endpoint || '';
+      const inbox = root.dataset.inbox || 'contact@teqniqks.com';
+
+      const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-email]');
+      const copyLabel = copyBtn?.querySelector<HTMLElement>('[data-copy-label]');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', async () => {
+          const emailVal = copyBtn.dataset.copyEmail || inbox;
+          try {
+            await navigator.clipboard.writeText(emailVal);
+            copyLabel.textContent = 'Copied!';
+            window.setTimeout(() => {
+              copyLabel.textContent = `Copy ${emailVal}`;
+            }, 2000);
+          } catch {
+            window.location.href = `mailto:${emailVal}`;
+          }
+        });
+      }
+
+      const chips = root.querySelectorAll<HTMLButtonElement>('[data-topic-chip]');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-select-topic]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const topic = trigger.dataset.selectTopic;
+          if (!topic) return;
+          chips.forEach((chip) => {
+            if (chip.dataset.topic === topic) {
+              chip.setAttribute('aria-pressed', 'true');
+            }
+          });
+        });
+      });
+
+      const form = root.querySelector<HTMLFormElement>('[data-talk-form]');
+      const statusBox = root.querySelector<HTMLElement>('[data-form-status]');
+      const toastIcon = root.querySelector<HTMLElement>('[data-toast-icon]');
+      const toastTitle = root.querySelector<HTMLElement>('[data-toast-title]');
+      const toastBody = root.querySelector<HTMLElement>('[data-toast-body]');
+      const toastDismiss = root.querySelector<HTMLButtonElement>('[data-toast-dismiss]');
+      const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit-btn]');
+      const submitLabel = root.querySelector<HTMLElement>('[data-submit-label]');
+
+      if (
+        !form ||
+        !statusBox ||
+        !toastIcon ||
+        !toastTitle ||
+        !toastBody ||
+        !submitBtn ||
+        !submitLabel
+      )
+        return;
+
+      // Portal toast to document.body so ancestor transforms (e.g. [data-reveal])
+      // do not trap position: fixed inside the section container.
+      if (statusBox.parentElement !== document.body) {
+        document.body.appendChild(statusBox);
+      }
+
+      let statusTimer: number | undefined;
+
+      const clearStatus = () => {
+        if (statusTimer) {
+          window.clearTimeout(statusTimer);
+          statusTimer = undefined;
+        }
+        statusBox.hidden = true;
+      };
+
+      toastDismiss?.addEventListener('click', clearStatus);
+
+      const successSvg =
+        '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const errorSvg =
+        '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 4.5V8.5M8 11.5H8.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+      const showStatus = (type: 'success' | 'error', title: string, html: string) => {
+        clearStatus();
+        statusBox.className = `form-toast is-${type}`;
+        toastIcon.innerHTML = type === 'success' ? successSvg : errorSvg;
+        toastTitle.textContent = title;
+        toastBody.innerHTML = html;
+        statusBox.hidden = false;
+
+        if (type === 'success') {
+          statusTimer = window.setTimeout(() => {
+            statusBox.hidden = true;
+            statusTimer = undefined;
+          }, 7000);
+        }
+      };
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        clearStatus();
+
+        const formData = new FormData(form);
+        const honey = String(formData.get('_honey') || '').trim();
+        if (honey) return;
+
+        const name = String(formData.get('name') || '').trim();
+        const email = String(formData.get('email') || '').trim();
+        const phone = String(formData.get('phone') || '').trim();
+        const website = String(formData.get('website') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+
+        const selectedTopics = Array.from(chips)
+          .filter((c) => c.getAttribute('aria-pressed') === 'true')
+          .map((c) => c.dataset.topic || '')
+          .filter(Boolean);
+
+        if (!name || !email || !message) {
+          const firstMissing = !name ? 'name' : !email ? 'email' : 'message';
+          form.querySelector<HTMLElement>(`[name="${firstMissing}"]`)?.focus();
+          showStatus(
+            'error',
+            'Missing required fields',
+            'Please enter your full name, work email, and project details.',
+          );
+          return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          form.querySelector<HTMLElement>('[name="email"]')?.focus();
+          showStatus('error', 'Invalid email address', 'Please enter a valid work email address.');
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Sending...';
+
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              name,
+              email,
+              phone: phone || 'Not provided',
+              website: website || 'Not provided',
+              topics: selectedTopics.length > 0 ? selectedTopics.join(', ') : 'General Inquiry',
+              message,
+              _subject: `Teqniqks Project Inquiry from ${name}`,
+            }),
+          });
+
+          const result = await response.json().catch(() => null);
+          if (!response.ok) {
+            const apiError =
+              result && Array.isArray(result.errors)
+                ? result.errors
+                    .map((err: { message?: string }) => err.message)
+                    .filter(Boolean)
+                    .join(' ')
+                : '';
+            throw new Error(apiError || `HTTP ${response.status}`);
+          }
+
+          if (result && result.success === false) {
+            throw new Error(result.message || 'Submission declined');
+          }
+
+          form.reset();
+          chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+          showStatus(
+            'success',
+            'Message sent',
+            `Delivered to our engineering inbox. We'll reply to <strong>${email}</strong> within 24 hours.`,
+          );
+        } catch {
+          const mailtoSubject = encodeURIComponent(`Project Inquiry from ${name}`);
+          const mailtoBody = encodeURIComponent(
+            [
+              `Name: ${name}`,
+              `Email: ${email}`,
+              phone ? `Phone: ${phone}` : '',
+              website ? `Website: ${website}` : '',
+              selectedTopics.length ? `Topics: ${selectedTopics.join(', ')}` : '',
+              '',
+              message,
+            ]
+              .filter(Boolean)
+              .join('\n'),
+          );
+          showStatus(
+            'error',
+            'Delivery unavailable',
+            `Could not reach the mail relay. <a href="mailto:${inbox}?subject=${mailtoSubject}&body=${mailtoBody}">Open in email app</a> or message us on WhatsApp.`,
+          );
+        } finally {
+          window.clearTimeout(timeoutId);
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Send message';
+        }
+      });
+    });
+  }
+
+  initTalkToUs();
+  document.addEventListener('astro:after-swap', initTalkToUs);
+</script>
+
+<style>
+  .talk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 3.8vw, 3.5rem);
+    align-items: stretch;
+  }
+
+  .talk-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-xl);
+    padding: 4px 0;
+  }
+
+  .talk-eyebrow {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--accent-strong);
+    margin-bottom: var(--space-s);
+  }
+
+  .talk-heading {
+    font-size: clamp(2rem, 1.6rem + 1.8vw, 2.95rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-l);
+    max-width: 14ch;
+  }
+
+  .talk-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .talk-step {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .step-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-muted);
+    color: var(--accent-strong);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .step-copy {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .step-copy strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .talk-divider {
+    height: 1px;
+    background-color: var(--border-hairline);
+    margin-bottom: var(--space-m);
+  }
+
+  .direct-prompt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: var(--space-s);
+  }
+
+  .direct-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .copy-pill-btn,
+  .wa-inline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline-bright);
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .copy-pill-btn:hover,
+  .wa-inline-btn:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+  }
+
+  /* --- Right Form Card --- */
+  .talk-card {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-hairline-bright);
+    border-radius: var(--radius-lg);
+    padding: clamp(1.25rem, 2.2vw, 1.85rem);
+    box-shadow: 0 12px 36px rgba(17, 19, 24, 0.05);
+  }
+
+  .talk-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .form-row-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .talk-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-hairline-bright);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .talk-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .talk-input:focus {
+    outline: none;
+    background-color: var(--bg-canvas);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px var(--accent-muted);
+  }
+
+  .talk-textarea {
+    resize: vertical;
+    min-height: 92px;
+  }
+
+  .field-hint {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+
+  .topics-block {
+    padding: 2px 0;
+  }
+
+  .topics-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .topics-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .topic-chip {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .topic-chip:hover {
+    border-color: var(--border-hairline-bright);
+    background-color: var(--bg-subtle);
+  }
+
+  .topic-chip[aria-pressed='true'] {
+    background-color: var(--bg-inverse);
+    border-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+    font-weight: 600;
+  }
+
+  @keyframes toastSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .form-toast[hidden] {
+    display: none;
+  }
+
+  .form-toast {
+    position: fixed;
+    right: clamp(1rem, 2.5vw, 1.75rem);
+    bottom: clamp(1rem, 2.5vw, 1.75rem);
+    z-index: 95;
+    width: min(380px, calc(100vw - 2rem));
+    display: grid;
+    grid-template-columns: 28px 1fr 28px;
+    align-items: start;
+    gap: 12px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-inverse);
+    border: 1px solid var(--border-on-inverse);
+    box-shadow: 0 20px 48px rgba(17, 19, 24, 0.28);
+    color: var(--text-on-inverse);
+    animation: toastSlideIn 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @media (max-width: 640px) {
+    .form-toast {
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      width: auto;
+    }
+  }
+
+  .toast-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .form-toast.is-success .toast-icon {
+    background-color: var(--accent-primary);
+    color: var(--text-on-inverse);
+  }
+
+  .form-toast.is-error .toast-icon {
+    background-color: var(--bg-inverse-elevated);
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+  }
+
+  .toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .toast-title {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-on-inverse);
+  }
+
+  .toast-body {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--text-on-inverse-muted);
+  }
+
+  .toast-body strong {
+    color: var(--text-on-inverse);
+  }
+
+  .toast-body a {
+    color: var(--accent-primary);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  .toast-dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background-color: transparent;
+    color: var(--text-on-inverse-muted);
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .toast-dismiss:hover {
+    background-color: var(--bg-inverse-elevated);
+    color: var(--text-on-inverse);
+  }
+
+  .form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding-top: var(--space-xs);
+  }
+
+  .form-legal {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+    max-width: 34ch;
+  }
+
+  .form-legal a {
+    color: var(--accent-strong);
+    text-decoration: underline;
+  }
+
+  .talk-submit-btn {
+    flex-shrink: 0;
+  }
+
+  .talk-submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .talk-submit-btn:hover .btn-arrow-icon {
+    transform: translateX(3px);
+  }
+
+  .btn-arrow-icon {
+    transition: transform 160ms ease;
+  }
+
+  /* --- Orange Banner Variant (matches .inset-cta-banner) --- */
+  .talk-grid.is-orange .talk-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-on-inverse);
+    opacity: 0.92;
+  }
+
+  .talk-grid.is-orange .talk-heading {
+    color: var(--text-on-inverse);
+    font-size: clamp(2.15rem, 1.7rem + 2.2vw, 3.35rem);
+  }
+
+  .talk-grid.is-orange .step-badge {
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+  }
+
+  .talk-grid.is-orange .step-copy {
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .talk-grid.is-orange .step-copy strong {
+    color: var(--text-on-inverse);
+  }
+
+  .talk-grid.is-orange .talk-divider {
+    background-color: rgba(255, 255, 255, 0.28);
+  }
+
+  .talk-grid.is-orange .direct-prompt {
+    color: var(--text-on-inverse);
+    opacity: 0.92;
+  }
+
+  .talk-grid.is-orange .direct-email {
+    color: var(--text-on-inverse);
+  }
+
+  .talk-grid.is-orange .direct-email:hover {
+    color: var(--text-on-inverse);
+  }
+
+  .talk-grid.is-orange .copy-pill-btn {
+    background-color: var(--bg-canvas);
+    border-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  .talk-grid.is-orange .copy-pill-btn:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--bg-surface);
+    color: var(--text-primary);
+  }
+
+  .talk-grid.is-orange .wa-inline-btn {
+    background-color: var(--bg-inverse);
+    border-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+  }
+
+  .talk-grid.is-orange .wa-inline-btn:hover {
+    background-color: var(--bg-inverse-elevated);
+    border-color: var(--bg-inverse-elevated);
+    color: var(--text-on-inverse);
+  }
+
+  .talk-grid.is-orange .talk-card {
+    border-color: var(--border-hairline);
+    box-shadow: 0 24px 56px rgba(17, 19, 24, 0.18);
+  }
+
+  @media (max-width: 960px) {
+    .talk-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .talk-heading {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .form-row-two {
+      grid-template-columns: 1fr;
+    }
+
+    .form-footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .talk-submit-btn {
+      width: 100%;
+    }
+  }
+</style>

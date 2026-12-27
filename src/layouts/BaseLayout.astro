@@ -88,12 +88,6 @@ const structuredDataJson = safeJsonLd({
     <meta name="theme-color" content={activeTheme.colors.bgCanvas} />
     <meta name="robots" content={robotsContent} />
     {isIndexable && <link rel="canonical" href={fullCanonicalUrl} />}
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={`${siteConfig.name} Journal RSS Feed`}
-      href={withBase('/rss.xml')}
-    />
 
     <!-- Favicons (ICO, SVG, AVIF, Apple Touch) -->
     <link rel="icon" href={withBase('/favicon.ico')} sizes="48x48" />
