@@ -9,7 +9,7 @@ test.describe('Home page core flows', () => {
     const home = new HomePage(page);
     await home.goto();
 
-    await expect(page).toHaveTitle('Teqniqks · Custom SaaS Platforms & High-Speed Web Engineering');
+    await expect(page).toHaveTitle('Teqniqks · Custom SaaS Platforms & Web Engineering');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       'https://teqniqks.com/',

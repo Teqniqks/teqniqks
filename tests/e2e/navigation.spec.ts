@@ -4,7 +4,7 @@ import { HomePage } from './pages/HomePage';
 const ROUTES: Array<{ path: string; expectedTitle: string; expectedCanonical: string }> = [
   {
     path: '/',
-    expectedTitle: 'Teqniqks · Custom SaaS Platforms & High-Speed Web Engineering',
+    expectedTitle: 'Teqniqks · Custom SaaS Platforms & Web Engineering',
     expectedCanonical: 'https://teqniqks.com/',
   },
   {
