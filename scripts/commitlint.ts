@@ -43,11 +43,17 @@ export function validateCommitMessage(raw: string): {
     );
   }
 
-  if (header.length > MAX_HEADER_LENGTH) {
-    errors.push(`Header must be ${MAX_HEADER_LENGTH} characters or fewer (got ${header.length}).`);
+  // GitHub squash-merges append " (#<number>)" to the PR title, which can push
+  // a valid <= 72-character PR title over MAX_HEADER_LENGTH on main.
+  const headerWithoutPrRef = header.replace(/ \(#\d+\)$/, '');
+
+  if (headerWithoutPrRef.length > MAX_HEADER_LENGTH) {
+    errors.push(
+      `Header must be ${MAX_HEADER_LENGTH} characters or fewer (got ${headerWithoutPrRef.length}).`,
+    );
   }
 
-  if (header.endsWith('.')) {
+  if (headerWithoutPrRef.endsWith('.')) {
     errors.push('Header must not end with a trailing period.');
   }
 

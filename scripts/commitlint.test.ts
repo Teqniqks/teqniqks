@@ -86,6 +86,14 @@ describe('validateCommitMessage', () => {
     expect(validateCommitMessage(over72).valid).toBe(false);
   });
 
+  test('ignores trailing GitHub squash-merge PR suffix when checking max length', () => {
+    const base = 'feat(contact): add Talk to Us Formspree intake, WhatsApp, and privacy UI';
+    expect(base.length).toBe(72);
+    expect(validateCommitMessage(`${base} (#30)`).valid).toBe(true);
+    expect(validateCommitMessage(`${base}a (#30)`).valid).toBe(false);
+    expect(validateCommitMessage('fix(nav): align menu links. (#30)').valid).toBe(false);
+  });
+
   test('rejects trailing period on header', () => {
     const res = validateCommitMessage('fix(nav): align menu links.');
     expect(res.valid).toBe(false);
