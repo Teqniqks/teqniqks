@@ -2,7 +2,7 @@
 import { siteConfig } from '../config/site';
 import { withBase } from '../utils/url';
 
-const { email, phone, whatsapp, github, linkedin } = siteConfig.contact;
+const { email, phone, whatsapp, linkedin } = siteConfig.contact;
 const phoneHref = phone.replace(/\s+/g, '').replace(/^\+940/, '+94');
 const whatsappHref = `https://wa.me/${whatsapp.replace(/\D/g, '').replace(/^940/, '94')}?text=${encodeURIComponent(
   "Hi Teqniqks, I'd like to discuss a project.",
@@ -117,11 +117,6 @@ const currentYear = new Date().getFullYear();
           </li>
           <li>
             <a href={withBase('/privacy')}>Privacy &amp; Zero-Cookie Policy</a>
-          </li>
-          <li>
-            <a href={github} target="_blank" rel="noopener noreferrer">
-              GitHub ↗
-            </a>
           </li>
           {linkedin && (
             <li>
