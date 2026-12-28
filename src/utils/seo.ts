@@ -96,8 +96,8 @@ export function safeJsonLd(data: unknown): string {
 }
 
 export function buildOrganizationSchema(): Record<string, unknown> {
-  const sameAs = [siteConfig.contact.github, siteConfig.contact.linkedin].filter(
-    (entry): entry is string => Boolean(entry && entry.trim()),
+  const sameAs = [siteConfig.contact.linkedin].filter((entry): entry is string =>
+    Boolean(entry && entry.trim()),
   );
 
   return {
