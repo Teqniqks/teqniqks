@@ -15,9 +15,9 @@ const pillars = [
     body: 'Multi-tenant SaaS applications, role-based portals, and clean REST or webhook integrations with zero bloated templates.',
   },
   {
-    eyebrow: '03 · OWNERSHIP',
-    title: 'Edge Launch & Handover',
-    body: 'Sub-second static and edge deployments with 100% source code ownership, documentation, and zero vendor lock-in.',
+    eyebrow: '03 · DELIVERY',
+    title: 'Edge Launch & Licensing',
+    body: 'Sub-second static and edge deployments with commercial software licensing, documentation, and dedicated support.',
   },
 ];
 
@@ -75,10 +75,6 @@ const audiences = [
         <div class="metric-cell">
           <span class="metric-value">&lt; 0.8s</span>
           <span class="metric-label">4G edge first paint</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-value">100%</span>
-          <span class="metric-label">Source code ownership</span>
         </div>
         <div class="metric-cell">
           <span class="metric-value">0 KB</span>
@@ -207,7 +203,7 @@ const audiences = [
 
   .metrics-strip {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-m);
     margin-bottom: var(--space-3xl);
   }
@@ -306,7 +302,7 @@ const audiences = [
 
   @media (max-width: 900px) {
     .metrics-strip {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
     }
 
     .three-col-grid {
