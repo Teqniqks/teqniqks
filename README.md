@@ -49,11 +49,7 @@ The homepage (`src/pages/index.astro`) is composed of five modular sections insi
 Additional static routes in `src/pages/`:
 
 - `/process` (`process.astro`)
-- `/themes` (`themes.astro`)
-- `/motion` (`motion.astro`)
 - `/journey` (`journey.astro`)
-- `/journal` (`journal/`) - Zod-validated Markdown content collection
-- `/contact` (`contact.astro`)
 - `/privacy` (`privacy.astro`)
 
 **Maintenance Mode (`MaintenanceScreen.astro`):** Toggle `maintenance.enabled: true` in `src/config/site.ts` (or build with `PUBLIC_MAINTENANCE_MODE=true`) to render the status screen across all routes.
@@ -106,18 +102,15 @@ All components reference semantic CSS custom properties rather than arbitrary he
 │   ├── config/
 │   │   ├── site.ts                # Team profiles, maintenance mode & contact info
 │   │   └── theme.ts               # Architectural SaaS theme definition
-│   ├── content/
-│   │   └── journal/               # Zod-validated Markdown journal articles
 │   ├── data/                      # Build-time GitHub activity consumer & generated JSON snapshot
 │   ├── layouts/
 │   │   └── BaseLayout.astro       # Shared document shell, NavHeader, Footer & ThemeEngine
-│   ├── pages/                     # Static routes (/, /process, /themes, /motion, /journey, /journal, /contact, /privacy)
+│   ├── pages/                     # Static routes (/, /process, /journey, /privacy)
 │   ├── styles/
 │   │   └── tokens.css             # Base CSS custom properties & typography scale
-│   ├── utils/
-│   │   ├── copyEmail.ts           # Clipboard copy helper for contact email
-│   │   └── url.ts                 # withBase() internal path helper
-│   └── content.config.ts          # Astro Content Layer schema definitions
+│   └── utils/
+│       ├── copyEmail.ts           # Clipboard copy helper for contact email
+│       └── url.ts                 # withBase() internal path helper
 ├── tests/
 │   └── e2e/                       # Playwright end-to-end test suite
 ├── .gitignore

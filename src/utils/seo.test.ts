@@ -18,8 +18,8 @@ describe('SEO utilities', () => {
     expect(toCanonicalUrl('')).toBe('https://teqniqks.com/');
     expect(toCanonicalUrl('/contact')).toBe('https://teqniqks.com/contact/');
     expect(toCanonicalUrl('/contact/')).toBe('https://teqniqks.com/contact/');
-    expect(toCanonicalUrl('journal/why-flat-colors-win')).toBe(
-      'https://teqniqks.com/journal/why-flat-colors-win/',
+    expect(toCanonicalUrl('process/saas-engineering')).toBe(
+      'https://teqniqks.com/process/saas-engineering/',
     );
     expect(toCanonicalUrl('/sitemap.xml')).toBe('https://teqniqks.com/sitemap.xml');
   });
@@ -67,14 +67,14 @@ describe('SEO utilities', () => {
   test('Breadcrumb, Article, and Service schemas build valid Schema.org nodes', () => {
     const crumbs = buildBreadcrumbSchema([
       { name: 'Home', path: '/' },
-      { name: 'Journal', path: '/journal' },
+      { name: 'Engineering', path: '/process' },
     ]);
     expect(crumbs['@type']).toBe('BreadcrumbList');
 
     const article = buildArticleSchema({
       title: 'Zero-Cookie Systems',
       description: 'Privacy-first web engineering',
-      canonicalPath: '/journal/zero-cookie-architecture',
+      canonicalPath: '/process/zero-cookie-architecture',
       publishedDate: new Date('2026-11-20T00:00:00.000Z'),
       tags: ['Privacy', 'Architecture'],
       type: 'doc',
