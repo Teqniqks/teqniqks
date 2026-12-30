@@ -53,7 +53,7 @@ export const siteConfig: SiteConfig = {
   name: 'Teqniqks',
   tagline: 'Software & Design Dwelling',
   description:
-    'An independent engineering and craft dwelling. Web engineering, graphic systems, motion design, and open source tooling.',
+    'An independent engineering and craft dwelling. Web engineering, graphic systems, motion design, and proprietary software.',
   url: 'https://teqniqks.com',
   seo: {
     defaultTitle: 'Teqniqks · Custom SaaS Platforms & Web Engineering',
