@@ -43,7 +43,6 @@ export interface SiteConfig {
       previewUrl: string;
       motif: 'cinema' | 'synth' | 'orbit' | 'floppy' | 'flora';
     };
-    githubHandle: string;
     portrait: string;
     stack: string[];
   }>;
@@ -115,7 +114,6 @@ export const siteConfig: SiteConfig = {
           'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e0/1d/a4/e01da4a2-a75f-7ebf-9971-3d49e17efc57/mzaf_10500078769097048384.plus.aac.p.m4a',
         motif: 'cinema',
       },
-      githubHandle: 'judebevan',
       portrait: '/images/team/member-3-f1.avif',
       stack: ['Java', 'C++', 'Flutter', 'Docker'],
     },
@@ -137,7 +135,6 @@ export const siteConfig: SiteConfig = {
           'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/33/bb/1a/33bb1a1a-1448-3118-6891-639e61784145/mzaf_3810752549913623044.plus.aac.p.m4a',
         motif: 'synth',
       },
-      githubHandle: 'peenaka',
       portrait: '/images/team/member-4-f1.avif',
       stack: ['JavaScript', 'Java', 'Angular', 'C#'],
     },
@@ -159,7 +156,6 @@ export const siteConfig: SiteConfig = {
           'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/74/a2/d3/74a2d361-c6bb-9880-a8d1-d999833d2891/mzaf_15783493292556356203.plus.aac.p.m4a',
         motif: 'orbit',
       },
-      githubHandle: 'pathumsandeepa',
       portrait: '/images/team/member-2-f1.avif',
       stack: ['Go', 'TypeScript', 'Kubernetes', 'Docker'],
     },
@@ -181,7 +177,6 @@ export const siteConfig: SiteConfig = {
           'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/f0/d6/98f0d67e-f8bf-762d-cac7-1c6b3b6b35dd/mzaf_4543283896248560946.plus.aac.p.m4a',
         motif: 'flora',
       },
-      githubHandle: 'PramudithaN',
       portrait: '/images/team/member-1-f1.avif',
       stack: ['TypeScript', 'Rust', 'C#', 'Python'],
     },
@@ -203,7 +198,6 @@ export const siteConfig: SiteConfig = {
           'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/83/b1/5683b146-1bda-0f16-cce0-f71ee177ed92/mzaf_14341814493413112868.plus.aac.p.m4a',
         motif: 'floppy',
       },
-      githubHandle: 'sanszerif',
       portrait: '/images/team/member-5-f1.avif',
       stack: ['Astro', 'TypeScript', 'Python', 'Dart'],
     },
@@ -225,7 +219,6 @@ export const siteConfig: SiteConfig = {
           'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/45/fb/d245fbf9-8570-fdc0-5e6b-aa528c130486/mzaf_11947081694159530687.plus.aac.p.m4a',
         motif: 'orbit',
       },
-      githubHandle: 'gihanpandula',
       portrait: '/images/team/member-6-f1.avif',
       stack: ['Docker', 'Kubernetes', 'Terraform', 'Linux'],
     },
