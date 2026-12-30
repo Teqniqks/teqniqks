@@ -1,0 +1,264 @@
+---
+import { withBase } from '../utils/url';
+
+const upcomingTracks = [
+  {
+    code: '01',
+    status: 'COMING SOON',
+    title: 'Proprietary SaaS Platforms',
+    desc: 'Purpose-built, multi-tenant cloud software engineered, hosted, and commercially licensed directly by Teqniqks.',
+    tags: ['Cloud Native', 'Commercial License'],
+  },
+  {
+    code: '02',
+    status: 'COMING SOON',
+    title: 'Operational & Workflow Systems',
+    desc: 'High-speed internal tooling, automation portals, and business-grade dashboards designed for reliability and zero bloat.',
+    tags: ['Zero-Cookie', 'Proprietary IP'],
+  },
+  {
+    code: '03',
+    status: 'COMING SOON',
+    title: 'Developer & Design Systems',
+    desc: 'Production UI frameworks and engineering toolkits maintained under exclusive Teqniqks ownership and licensing.',
+    tags: ['All Rights Reserved', 'Teqniqks Owned'],
+  },
+];
+---
+
+<section class="products-section" id="products" aria-labelledby="products-heading">
+  <div class="site-container">
+    <div class="products-header" data-reveal>
+      <div class="products-header-top">
+        <span class="saas-eyebrow">OUR PRODUCTS</span>
+        <span class="coming-soon-pill">COMING SOON</span>
+      </div>
+      <h2 id="products-heading" class="products-title">
+        Proprietary software owned &amp; developed by Teqniqks.
+        <span class="title-muted">Launching soon.</span>
+      </h2>
+      <p class="products-lead">
+        Alongside custom client engineering, we build our own suite of commercially licensed
+        software products. Every platform is authored, owned, and maintained exclusively by
+        Teqniqks.
+      </p>
+    </div>
+
+    <div class="products-grid">
+      {upcomingTracks.map((item, idx) => (
+        <article class="product-card" data-reveal style={`--reveal-delay: ${idx * 80}ms;`}>
+          <div class="product-card-top">
+            <span class="product-code">{item.code}</span>
+            <span class="product-status-badge">{item.status}</span>
+          </div>
+
+          <h3 class="product-card-title">{item.title}</h3>
+          <p class="product-card-desc">{item.desc}</p>
+
+          <div class="product-tags">
+            {item.tags.map((tag) => (
+              <span class="product-tag">{tag}</span>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="products-footer-bar" data-reveal>
+      <div class="products-footer-copy">
+        <strong>Interested in early access or commercial licensing?</strong>
+        <span>
+          Join our release list or review our{' '}
+          <a href={withBase('/privacy#licenses')} class="inline-policy-link">
+            proprietary licensing policy
+          </a>
+          .
+        </span>
+      </div>
+      <a href={withBase('/#intake-heading')} class="saas-btn-outline products-cta">
+        Notify Me on Launch <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .products-section {
+    padding: var(--space-3xl) 0;
+    background-color: var(--bg-canvas);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .products-header {
+    max-width: 68ch;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .products-header-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .coming-soon-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent-muted);
+    color: var(--accent-strong);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .products-title {
+    margin-top: 10px;
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  }
+
+  .title-muted {
+    display: block;
+    color: var(--text-muted);
+  }
+
+  .products-lead {
+    margin-top: var(--space-m);
+    font-size: var(--step-1);
+    color: var(--text-secondary);
+    line-height: var(--lh-body);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .product-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xl);
+    padding: clamp(1.5rem, 2.8vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .product-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hairline-bright);
+  }
+
+  .product-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .product-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .product-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: var(--radius-tag);
+    background-color: var(--bg-inverse);
+    color: var(--text-on-inverse);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .product-card-title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .product-card-desc {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .product-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-tag);
+    padding: 3px 8px;
+  }
+
+  .products-footer-bar {
+    margin-top: var(--space-l);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: var(--space-l);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    flex-wrap: wrap;
+  }
+
+  .products-footer-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .products-footer-copy strong {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .products-footer-copy span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .inline-policy-link {
+    color: var(--accent-strong);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .products-cta {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

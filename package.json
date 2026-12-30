@@ -7,9 +7,8 @@
     "bun": ">=1.4.5"
   },
   "scripts": {
-    "dev": "bun scripts/sync-team-calendar.ts --if-missing && astro dev",
-    "sync:calendar": "bun scripts/sync-team-calendar.ts",
-    "build": "bun run sync:calendar && astro build",
+    "dev": "astro dev",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
