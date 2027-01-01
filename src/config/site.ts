@@ -26,6 +26,8 @@ export interface SiteConfig {
     whatsapp: string;
     github: string;
     linkedin?: string;
+    instagram?: string;
+    facebook?: string;
   };
   team: Array<{
     name: string;
@@ -96,7 +98,9 @@ export const siteConfig: SiteConfig = {
     phone: '+94 70 366 1664',
     whatsapp: '+94 72 305 2556',
     github: 'https://github.com/Teqniqks',
-    linkedin: '',
+    linkedin: 'https://www.linkedin.com/company/teqniqks',
+    instagram: 'https://www.instagram.com/teqniqks',
+    facebook: 'https://www.facebook.com/profile.php?id=61573570815241',
   },
   team: [
     {
