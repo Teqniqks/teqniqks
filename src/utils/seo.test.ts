@@ -58,6 +58,11 @@ describe('SEO utilities', () => {
     expect(org.alternateName).toEqual(
       expect.arrayContaining(['Teqniqs', 'Techniks', 'Techniques']),
     );
+    expect(org.sameAs).toEqual([
+      'https://www.linkedin.com/company/teqniqks',
+      'https://www.instagram.com/teqniqks',
+      'https://www.facebook.com/profile.php?id=61573570815241',
+    ]);
     expect(site['@type']).toBe('WebSite');
     expect(site.alternateName).toEqual(
       expect.arrayContaining(['Teqniqs', 'Techniks', 'Techniques']),
