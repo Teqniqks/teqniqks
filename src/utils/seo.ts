@@ -97,7 +97,6 @@ export function safeJsonLd(data: unknown): string {
 
 export function buildOrganizationSchema(): Record<string, unknown> {
   const sameAs = [
-    siteConfig.contact.github,
     siteConfig.contact.linkedin,
     siteConfig.contact.instagram,
     siteConfig.contact.facebook,

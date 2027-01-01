@@ -61,6 +61,11 @@ const currentYear = new Date().getFullYear();
           </a>
         </li>
         <li class="nav-item">
+          <a href={withBase('/#products')} class="nav-link">
+            Products
+          </a>
+        </li>
+        <li class="nav-item">
           <a href={withBase('/#packages')} class="nav-link">
             Packages
           </a>
@@ -152,11 +157,6 @@ const currentYear = new Date().getFullYear();
   <!-- Mega-Menu 2: Resources -->
   <div class="mega-panel" id="megaMenuResources" hidden>
     <div class="mega-inner mega-resources-grid">
-      <a href={withBase('/journal')} class="mega-resource-card">
-        <span class="saas-eyebrow">JOURNAL</span>
-        <strong>Engineering Notes</strong>
-        <span>Articles on flat design systems and zero-cookie web architecture.</span>
-      </a>
       <a href={withBase('/journey')} class="mega-resource-card">
         <span class="saas-eyebrow">COMPANY</span>
         <strong>About Teqniqks</strong>
@@ -177,6 +177,11 @@ const currentYear = new Date().getFullYear();
         <li>
           <a href={withBase('/#solutions')} class="drawer-link">
             Solutions
+          </a>
+        </li>
+        <li>
+          <a href={withBase('/#products')} class="drawer-link">
+            Products
           </a>
         </li>
         <li>
@@ -779,7 +784,7 @@ const currentYear = new Date().getFullYear();
 
   .mega-resources-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
 

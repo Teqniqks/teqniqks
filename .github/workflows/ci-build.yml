@@ -26,13 +26,9 @@ jobs:
         run: bun fmt --no-script --check
 
       - name: Test repo scripts
-        run: bun test scripts/commitlint.test.ts scripts/pr-check.test.ts scripts/sync-team-calendar.test.ts
+        run: bun test scripts/commitlint.test.ts scripts/pr-check.test.ts
 
       - name: Build production site
-        env:
-          CALENDAR_READ_TOKEN: ${{ secrets.CALENDAR_READ_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          ALLOW_OFFLINE_CALENDAR: ${{ github.event.pull_request.head.repo.fork == true }}
         run: bun run build
 
       - name: Type-check site & scripts
